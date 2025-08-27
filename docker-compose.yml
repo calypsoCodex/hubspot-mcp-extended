@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  hubspot-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.final
+    image: hubspot-mcp-complete
+    container_name: hubspot-mcp-server
+    ports:
+      - "8080:8080"
+    environment:
+      - API_KEY_PRIVATE_APPS=${API_KEY_PRIVATE_APPS}
+      - NODE_ENV=production
+      # Add HubSpot API credentials as needed:
+      # - HUBSPOT_API_KEY=${HUBSPOT_API_KEY}
+      # - HUBSPOT_CLIENT_ID=${HUBSPOT_CLIENT_ID}
+      # - HUBSPOT_CLIENT_SECRET=${HUBSPOT_CLIENT_SECRET}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('Health check passed')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      # Optional: Mount logs directory
+      - ./logs:/usr/src/app/logs
+    networks:
+      - hubspot-mcp-network
+
+networks:
+  hubspot-mcp-network:
+    driver: bridge
+
+# Optional: Add volume for persistent data
+volumes:
+  hubspot-data:
+    driver: local

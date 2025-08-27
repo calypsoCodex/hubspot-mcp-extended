@@ -1,0 +1,28 @@
+# Version control
+.git
+.gitignore
+
+# Documentation
+*.md
+docs/
+
+# Development files
+.vscode/
+.idea/
+*.log
+.DS_Store
+
+# Environment files (security)
+.env
+.env.local
+.env.*.local
+
+# Testing
+tests/
+coverage/
+*.test.js
+*.spec.js
+
+# Build artifacts that we handle manually
+# Note: We intentionally include node_modules and build/ 
+# because our Dockerfile.final copies them from local

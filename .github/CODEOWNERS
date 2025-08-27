@@ -1,0 +1,24 @@
+# CODEOWNERS - Automatic code review assignments
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Global owners for all files
+* @calypsoCodex
+
+# Security-sensitive files require additional review
+src/index.ts @calypsoCodex
+.env.example @calypsoCodex
+Dockerfile @calypsoCodex
+
+# Infrastructure and CI/CD
+.github/ @calypsoCodex
+scripts/ @calypsoCodex
+docker-compose.yml @calypsoCodex
+
+# Configuration files
+package.json @calypsoCodex
+tsconfig.json @calypsoCodex
+eslint.config.js @calypsoCodex
+
+# Documentation (can be more permissive)
+docs/ @calypsoCodex
+README.md @calypsoCodex
