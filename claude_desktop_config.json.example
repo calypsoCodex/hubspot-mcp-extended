@@ -2,14 +2,7 @@
   "mcpServers": {
     "hubspot-extended": {
       "command": "docker",
-      "args": [
-        "exec",
-        "-i", 
-        "hubspot-mcp-extended",
-        "node",
-        "build/index.js",
-        "--stdio"
-      ]
+      "args": ["exec", "-i", "hubspot-mcp-extended", "node", "build/index.js", "--stdio"]
     }
   }
 }

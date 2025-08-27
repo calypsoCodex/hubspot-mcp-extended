@@ -19,12 +19,14 @@ A secure, production-ready Model Context Protocol (MCP) server with 71 comprehen
 ## 🔧 Quick Start
 
 ### 1. Clone Repository
+
 ```bash
 git clone https://github.com/your-username/hubspot-mcp-extended.git
 cd hubspot-mcp-extended
 ```
 
 ### 2. Configure Environment
+
 ```bash
 # Copy environment template
 cp .env.example .env
@@ -34,6 +36,7 @@ cp .env.example .env
 ```
 
 ### 3. Deploy
+
 ```bash
 # Build and start the server
 ./deploy.sh
@@ -49,14 +52,7 @@ Add this configuration to your Claude Desktop MCP settings:
   "mcpServers": {
     "hubspot": {
       "command": "docker",
-      "args": [
-        "exec",
-        "-i", 
-        "hubspot-mcp-extended",
-        "node",
-        "build/index.js",
-        "--stdio"
-      ]
+      "args": ["exec", "-i", "hubspot-mcp-extended", "node", "build/index.js", "--stdio"]
     }
   }
 }
@@ -85,7 +81,7 @@ npm run test:integration
 ## 📚 Documentation
 
 - [API Coverage](docs/API_COVERAGE.md) - Complete list of supported HubSpot APIs
-- [Security Guide](docs/SECURITY.md) - Security configuration and best practices  
+- [Security Guide](docs/SECURITY.md) - Security configuration and best practices
 - [Technical Guide](docs/TECHNICAL_GUIDE.md) - Architecture and technical details
 - [Build Guide](BUILD_SUCCESS_GUIDE.md) - Detailed build and deployment information
 

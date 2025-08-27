@@ -36,9 +36,21 @@ function sanitizeResponseForLogging(data: any): any {
   }
 
   const sensitiveFields = [
-    'access_token', 'refresh_token', 'token', 'password', 'secret', 'key',
-    'authorization', 'auth', 'credential', 'bearer', 'api_key', 'private_key',
-    'client_secret', 'session_id', 'session_token'
+    'access_token',
+    'refresh_token',
+    'token',
+    'password',
+    'secret',
+    'key',
+    'authorization',
+    'auth',
+    'credential',
+    'bearer',
+    'api_key',
+    'private_key',
+    'client_secret',
+    'session_id',
+    'session_token',
   ];
 
   const sanitized = Array.isArray(data) ? [...data] : { ...data };
@@ -55,12 +67,13 @@ function sanitizeResponseForLogging(data: any): any {
     const result: any = {};
     for (const [key, value] of Object.entries(obj)) {
       const lowerKey = key.toLowerCase();
-      const isSensitive = sensitiveFields.some(field => lowerKey.includes(field));
-      
+      const isSensitive = sensitiveFields.some((field) => lowerKey.includes(field));
+
       if (isSensitive) {
-        result[key] = typeof value === 'string' && value.length > 0 
-          ? `[REDACTED:${value.substring(0, 4)}***]`
-          : '[REDACTED]';
+        result[key] =
+          typeof value === 'string' && value.length > 0
+            ? `[REDACTED:${value.substring(0, 4)}***]`
+            : '[REDACTED]';
       } else if (typeof value === 'object' && value !== null) {
         result[key] = sanitizeObject(value);
       } else {

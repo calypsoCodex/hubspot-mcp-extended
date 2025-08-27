@@ -8,7 +8,7 @@ services:
     image: hubspot-mcp-extended
     container_name: hubspot-mcp-extended
     ports:
-      - "8080:8080"
+      - '8080:8080'
     environment:
       - HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}
       - NODE_ENV=production
@@ -18,7 +18,7 @@ services:
       # - HUBSPOT_CLIENT_SECRET=${HUBSPOT_CLIENT_SECRET}
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "node", "-e", "console.log('Health check passed')"]
+      test: ['CMD', 'node', '-e', "console.log('Health check passed')"]
       interval: 30s
       timeout: 10s
       retries: 3

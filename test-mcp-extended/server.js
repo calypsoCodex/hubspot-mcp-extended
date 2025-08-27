@@ -2,12 +2,15 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 
-const server = new Server({
-  name: 'test-mcp-server',
-  version: '1.0.0'
-}, {
-  capabilities: { tools: {} }
-});
+const server = new Server(
+  {
+    name: 'test-mcp-server',
+    version: '1.0.0',
+  },
+  {
+    capabilities: { tools: {} },
+  }
+);
 
 // Generate 77 test tools
 const tools = [];
@@ -15,7 +18,7 @@ for (let i = 1; i <= 77; i++) {
   tools.push({
     name: `test_tool_${i}`,
     description: `Test tool number ${i}`,
-    inputSchema: { type: 'object', properties: {} }
+    inputSchema: { type: 'object', properties: {} },
   });
 }
 

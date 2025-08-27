@@ -5,6 +5,7 @@
 This document captures the **proven working solution** for building the HubSpot MCP server both locally and as a Docker image.
 
 ### 🎯 Final Results
+
 - **Local Build**: ✅ 71 tools exposed, fully functional
 - **Docker Image**: ✅ 71 tools exposed, 1.2s build time
 - **Image Name**: `hubspot-mcp-complete`
@@ -13,13 +14,16 @@ This document captures the **proven working solution** for building the HubSpot 
 ## 🔧 Critical Setup Steps
 
 ### 1. Correct Branch Selection
+
 ```bash
 # IMPORTANT: Use the feature branch, not main
 git checkout feature/crm-extended-objects
 ```
+
 **Why**: The `main` branch only has 7 tools. The complete toolset (~8000 lines) is in `feature/crm-extended-objects`.
 
 ### 2. Local Build Process
+
 ```bash
 # Install all dependencies (including dev for TypeScript compilation)
 npm install
@@ -32,6 +36,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 ```
 
 ### 3. Docker Build Process
+
 ```bash
 # Step 1: Ensure local build is complete
 npm run build
@@ -47,6 +52,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker run -i --rm 
 ## 📁 Key Files
 
 ### Dockerfile.final (Working Version)
+
 ```dockerfile
 FROM node:20-alpine
 WORKDIR /usr/src/app
@@ -58,6 +64,7 @@ CMD ["node", "build/index.js", "--stdio"]
 ```
 
 ### Build Strategy
+
 - **Local-first approach**: Build locally, then copy to Docker
 - **Avoids npm registry issues**: No network dependencies in Docker build
 - **Fast builds**: 1.2 seconds vs 80+ second failures with network approach
@@ -72,16 +79,19 @@ CMD ["node", "build/index.js", "--stdio"]
 ## 🔍 Verification Commands
 
 ### Test Local Build
+
 ```bash
 node build/index.js --stdio  # Should show "MCP server running on stdio transport"
 ```
 
 ### Test Docker Image
+
 ```bash
 docker run --rm hubspot-mcp-complete node -e "console.log('Docker test OK')"
 ```
 
 ### Count Tools
+
 ```bash
 # Local
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio | jq '.result.tools | length'
@@ -93,15 +103,17 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker run -i --rm 
 Both should return: **71**
 
 ## 📊 Performance Metrics
+
 - **Local npm install**: ~6 seconds
-- **Local TypeScript build**: ~2-3 seconds  
+- **Local TypeScript build**: ~2-3 seconds
 - **Docker image build**: 1.2 seconds
 - **Docker image size**: ~18.55MB context
 - **Tools exposed**: 71 (target was ~78)
 
 ## 🎯 Next Steps
+
 1. ✅ Local build working
-2. ✅ Docker image working  
+2. ✅ Docker image working
 3. 🔄 Integration testing with MCP clients
 4. 🔄 Production deployment configuration
 5. 🔄 Tool gap investigation (71 vs 78)

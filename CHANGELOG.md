@@ -14,25 +14,29 @@ This release represents a complete professional transformation from a basic proj
 ### ✨ Added
 
 #### **Core Features**
+
 - **78 HubSpot API tools** with comprehensive CRM coverage
 - **Docker-optimized deployment** with Alpine Linux base image
 - **Claude Desktop integration** with proper Docker exec configuration
 - **Professional documentation** with API reference, architecture guides, and deployment instructions
 
 #### **Development & Quality**
+
 - **Modern TypeScript setup** with ESM modules and strict type checking
 - **ESLint configuration** with flat config format for code quality
-- **Jest testing framework** with TypeScript support and coverage reporting  
+- **Jest testing framework** with TypeScript support and coverage reporting
 - **Prettier code formatting** for consistent code style
 - **GitHub Actions CI/CD** with multi-node testing, Docker builds, and security scanning
 
 #### **Security**
+
 - **Sensitive data sanitization** for all API response logging
 - **API key redaction** in debug logs with secure formatting
 - **Docker security best practices** with non-root user and minimal attack surface
 - **Environment variable validation** and secure configuration management
 
 #### **Documentation**
+
 - **Complete API documentation** with 78 tools documented and examples
 - **Architecture documentation** explaining system design and patterns
 - **Deployment guides** for local, Docker, and production environments
@@ -40,6 +44,7 @@ This release represents a complete professional transformation from a basic proj
 - **Professional README** with badges, quick start, and comprehensive guides
 
 #### **Infrastructure**
+
 - **Automated verification scripts** for Docker and documentation validation
 - **Branch protection configuration** with enterprise-grade controls
 - **Release tagging** and versioning system
@@ -76,18 +81,21 @@ This release represents a complete professional transformation from a basic proj
 
 For users upgrading from previous versions:
 
-1. **Update repository URL**: 
+1. **Update repository URL**:
+
    ```bash
    git remote set-url origin https://github.com/calypsoCodex/hubspot-agentic-bridge.git
    ```
 
 2. **Switch to main branch**:
+
    ```bash
    git checkout main
    git pull origin main
    ```
 
 3. **Update Docker configuration**:
+
    ```bash
    cp claude_desktop_config.json.example ~/.config/Claude/claude_desktop_config.json
    # Edit with your API credentials
@@ -103,6 +111,7 @@ For users upgrading from previous versions:
 ## [Unreleased]
 
 ### 🔄 **Planned Features**
+
 - Extended test coverage with integration tests
 - Performance monitoring and health check endpoints
 - Additional HubSpot API endpoints
@@ -111,8 +120,9 @@ For users upgrading from previous versions:
 ---
 
 **Legend**:
+
 - ✨ Added: New features
-- 🔧 Changed: Changes in existing functionality  
+- 🔧 Changed: Changes in existing functionality
 - 🔒 Security: Security improvements
 - 🐛 Fixed: Bug fixes
 - 🗑️ Removed: Removed features
