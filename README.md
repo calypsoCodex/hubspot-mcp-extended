@@ -1,6 +1,6 @@
-# HubSpot MCP Server
+# HubSpot MCP Extended
 
-A secure, production-ready Model Context Protocol (MCP) server that provides comprehensive HubSpot CRM integration for AI assistants like Claude Desktop.
+A secure, production-ready Model Context Protocol (MCP) server with 71 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
 
 ## 🚀 Features
 
@@ -20,8 +20,8 @@ A secure, production-ready Model Context Protocol (MCP) server that provides com
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/your-username/hubspot-mcp-server.git
-cd hubspot-mcp-server
+git clone https://github.com/your-username/hubspot-mcp-extended.git
+cd hubspot-mcp-extended
 ```
 
 ### 2. Configure Environment
@@ -52,7 +52,7 @@ Add this configuration to your Claude Desktop MCP settings:
       "args": [
         "exec",
         "-i", 
-        "hubspot-mcp-server",
+        "hubspot-mcp-extended",
         "node",
         "build/index.js",
         "--stdio"
@@ -117,8 +117,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🆘 Support
 
-- Create an [Issue](https://github.com/your-username/hubspot-mcp-server/issues) for bug reports
-- Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-server/issues) for enhancements
+- Create an [Issue](https://github.com/your-username/hubspot-mcp-extended/issues) for bug reports
+- Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-extended/issues) for enhancements
 - Check [Documentation](docs/) for detailed guides
 
 ---

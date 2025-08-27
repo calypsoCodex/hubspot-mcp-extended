@@ -1,19 +1,19 @@
 #!/bin/bash
 
-# HubSpot MCP Server Deployment Script
+# HubSpot MCP Extended Deployment Script
 # Following the proven build process documented in BUILD_SUCCESS_GUIDE.md
 
 set -e  # Exit on any error
 
-echo "🚀 Starting HubSpot MCP Server deployment..."
+echo "🚀 Starting HubSpot MCP Extended deployment..."
 
 # Step 1: Verify we're on the correct branch
 echo "📋 Checking branch..."
 CURRENT_BRANCH=$(git branch --show-current)
 if [ "$CURRENT_BRANCH" != "main" ]; then
-    echo "❌ ERROR: Must be on feature/crm-extended-objects branch"
+    echo "❌ ERROR: Must be on main branch"
     echo "   Current branch: $CURRENT_BRANCH"
-    echo "   Run: git checkout feature/crm-extended-objects"
+    echo "   Run: git checkout main"
     exit 1
 fi
 echo "✅ On correct branch: $CURRENT_BRANCH"

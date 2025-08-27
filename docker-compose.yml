@@ -4,13 +4,13 @@ services:
   hubspot-mcp:
     build:
       context: .
-      dockerfile: Dockerfile.final
-    image: hubspot-mcp-complete
-    container_name: hubspot-mcp-server
+      dockerfile: Dockerfile
+    image: hubspot-mcp-extended
+    container_name: hubspot-mcp-extended
     ports:
       - "8080:8080"
     environment:
-      - API_KEY_PRIVATE_APPS=${API_KEY_PRIVATE_APPS}
+      - HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}
       - NODE_ENV=production
       # Add HubSpot API credentials as needed:
       # - HUBSPOT_API_KEY=${HUBSPOT_API_KEY}

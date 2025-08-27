@@ -1,12 +1,14 @@
 {
   "mcpServers": {
-    "hubspot-crm-extended": {
+    "hubspot-extended": {
       "command": "docker",
       "args": [
-        "exec", "-i",
-        "-e", "API_KEY_PRIVATE_APPS=your-hubspot-token-here",
-        "hubspot-mcp-extended-server",
-        "node", "build/index.js", "--stdio"
+        "exec",
+        "-i", 
+        "hubspot-mcp-extended",
+        "node",
+        "build/index.js",
+        "--stdio"
       ]
     }
   }
