@@ -16,7 +16,7 @@ This project uses environment variables to manage sensitive configuration data s
 
    ```bash
    # Required: Your HubSpot Private App Token
-   API_KEY_PRIVATE_APPS=pat-eu1-your-actual-token-here
+   API_KEY_PRIVATE_APPS=your-hubspot-private-app-token-here
 
    # Optional: Logging level (error, warn, info, debug)
    LOG_LEVEL=info
@@ -48,7 +48,7 @@ To get your HubSpot Private App Token:
 
 ## Previous Security Issues Fixed
 
-- **FIXED**: Removed hardcoded API key `pat-eu1-3da49615-f367-4878-a759-2c27bfdbf270` from runner script
+- **FIXED**: Removed hardcoded API keys from configuration files
 - **FIXED**: Implemented secure environment variable loading
 - **FIXED**: Added credential masking in console output
 - **FIXED**: Enhanced `.gitignore` to prevent credential leaks
