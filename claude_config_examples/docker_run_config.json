@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "docker",
+      "args": [
+        "run", 
+        "-i", 
+        "--rm", 
+        "--env", "HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}",
+        "hubspot-mcp-extended", 
+        "node", 
+        "build/index.js", 
+        "--stdio"
+      ]
+    }
+  }
+}

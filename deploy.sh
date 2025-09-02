@@ -41,11 +41,11 @@ fi
 
 # Step 5: Build Docker image
 echo "🐳 Building Docker image..."
-docker build -f Dockerfile.final -t hubspot-mcp-complete .
+docker build -f Dockerfile -t hubspot-mcp-complete .
 
 # Step 6: Verify Docker image
 echo "🔍 Verifying Docker image..."
-DOCKER_TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker run -i --rm hubspot-mcp-complete | jq '.result.tools | length' || echo "0")
+DOCKER_TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker run -i --rm hubspot-mcp-complete node build/index.js --stdio | jq '.result.tools | length' || echo "0")
 if [ "$DOCKER_TOOL_COUNT" = "71" ]; then
     echo "✅ Docker image verified: $DOCKER_TOOL_COUNT tools"
 else
@@ -64,7 +64,7 @@ echo "  - Image name: hubspot-mcp-complete"
 echo ""
 echo "🚀 Next steps:"
 echo "  Run locally:  node build/index.js --stdio"
-echo "  Run Docker:   docker run -i --rm hubspot-mcp-complete"
+echo "  Run Docker:   docker run -i --rm hubspot-mcp-complete node build/index.js --stdio"
 echo "  Use compose:  docker-compose up -d"
 echo ""
 
