@@ -55,8 +55,7 @@ Location of the settings file:
 
 - macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
 - Windows: %APPDATA%/Claude/claude_desktop_config.json
-- 
-Add this configuration to your Claude Desktop MCP settings:
+- Add this configuration to your Claude Desktop MCP settings:
 
 ```json
 {
@@ -64,20 +63,23 @@ Add this configuration to your Claude Desktop MCP settings:
     "hubspot": {
       "command": "docker",
       "args": [
-        "run", 
-        "-i", 
-        "--rm", 
-        "--env", "HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}",
-        "hubspot-mcp-extended", 
-        "node", 
-        "build/index.js", 
+        "run",
+        "-i",
+        "--rm",
+        "--env",
+        "HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}",
+        "hubspot-mcp-extended",
+        "node",
+        "build/index.js",
         "--stdio"
       ]
     }
   }
 }
 ```
+
 ##### Important notes:
+
 - Make sure Docker is running before starting Claude Desktop
 - The <b>${HUBSPOT_ACCESS_TOKEN}</b> environment variable should be available in your system
 - Restart Claude Desktop after adding this configuration
