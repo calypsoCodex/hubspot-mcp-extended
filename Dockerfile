@@ -35,4 +35,4 @@ COPY package.json .
 EXPOSE 3000
 
 # The command to run the application
-CMD ["node", "build/index.js"]
+CMD ["node", "build/index.js", "--stdio"]
