@@ -86,7 +86,7 @@ Location of the settings file:
 ##### Important notes:
 
 - Make sure Docker is running before starting Claude Desktop
-- The `${HUBSPOT_ACCESS_TOKEN}` environment variable should be available in your system
+- The ${HUBSPOT_ACCESS_TOKEN} environment variable should be available in your system
 - Restart Claude Desktop after adding this configuration
 - You can verify the connection by asking Claude to list your HubSpot contacts or companies
 
