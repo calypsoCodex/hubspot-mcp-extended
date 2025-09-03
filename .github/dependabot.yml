@@ -3,74 +3,74 @@
 version: 2
 updates:
   # Enable version updates for npm (Node.js dependencies)
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "UTC"
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'UTC'
     open-pull-requests-limit: 5
     assignees:
-      - "Jpsanchezasmalljob"
+      - 'Jpsanchezasmalljob'
     reviewers:
-      - "calypsoCodex/maintainers"
+      - 'calypsoCodex/maintainers'
     commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
+      prefix: 'chore(deps)'
+      include: 'scope'
     labels:
-      - "dependencies"
-      - "npm"
-      - "security"
+      - 'dependencies'
+      - 'npm'
+      - 'security'
     # Group minor and patch updates together
     groups:
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
   # Enable version updates for GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "UTC"
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'UTC'
     open-pull-requests-limit: 3
     assignees:
-      - "Jpsanchezasmalljob"
+      - 'Jpsanchezasmalljob'
     reviewers:
-      - "calypsoCodex/maintainers"
+      - 'calypsoCodex/maintainers'
     commit-message:
-      prefix: "ci(deps)"
-      include: "scope"
+      prefix: 'ci(deps)'
+      include: 'scope'
     labels:
-      - "dependencies"
-      - "github-actions"
-      - "security"
+      - 'dependencies'
+      - 'github-actions'
+      - 'security'
   # Enable version updates for Docker (if needed)
-  - package-ecosystem: "docker"
-    directory: "/"
+  - package-ecosystem: 'docker'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "UTC"
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'UTC'
     open-pull-requests-limit: 2
     assignees:
-      - "Jpsanchezasmalljob"
+      - 'Jpsanchezasmalljob'
     reviewers:
-      - "calypsoCodex/maintainers"
+      - 'calypsoCodex/maintainers'
     commit-message:
-      prefix: "chore(deps)"
-      include: "scope"
+      prefix: 'chore(deps)'
+      include: 'scope'
     labels:
-      - "dependencies"
-      - "docker"
-      - "security"
+      - 'dependencies'
+      - 'docker'
+      - 'security'
