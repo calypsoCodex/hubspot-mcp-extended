@@ -1,6 +1,5 @@
 # Dependabot configuration for automated dependency updates
 # Enables weekly security updates for npm and GitHub Actions
-
 version: 2
 updates:
   # Enable version updates for npm (Node.js dependencies)
@@ -35,7 +34,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-
   # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -56,7 +54,6 @@ updates:
       - "dependencies"
       - "github-actions"
       - "security"
-
   # Enable version updates for Docker (if needed)
   - package-ecosystem: "docker"
     directory: "/"
