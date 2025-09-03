@@ -1,5 +1,4 @@
-[![CI/CD Pipeline](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml)
+[![CI/CD Pipeline](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml) [![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml)
 
 # HubSpot MCP Extended
 
@@ -56,6 +55,7 @@ docker compose up -d
 To integrate this MCP server with Claude Desktop, you need to add the configuration to your Claude Desktop MCP settings file.
 
 Location of the settings file:
+
 - macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
 - Windows: %APPDATA%/Claude/claude_desktop_config.json
 - Add this configuration to your Claude Desktop MCP settings:
@@ -119,22 +119,22 @@ npm run test:integration
 
 This server provides 71 HubSpot tools across multiple categories:
 
-- **Contacts** - Create, read, update, delete contact records
-- **Companies** - Manage company information and associations
-- **Deals** - Track sales pipeline and deal progression
-- **Tickets** - Handle customer service requests
-- **Products** - Manage product catalog
-- **Quotes** - Generate and manage sales quotes
-- **And much more...**
+- Contacts - Create, read, update, delete contact records
+- Companies - Manage company information and associations
+- Deals - Track sales pipeline and deal progression
+- Tickets - Handle customer service requests
+- Products - Manage product catalog
+- Quotes - Generate and manage sales quotes
+- And much more...
 
 See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list.
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+2. Create your feature branch (git checkout -b feature/amazing-feature)
+3. Commit your changes (git commit -m 'Add amazing feature')
+4. Push to the branch (git push origin feature/amazing-feature)
 5. Open a Pull Request
 
 ## 📄 License
