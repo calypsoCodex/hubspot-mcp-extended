@@ -1,4 +1,6 @@
-[![CI/CD Pipeline](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml) [![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml)
+[![CI/CD Pipeline](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml) [![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml) [![Codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended)
+
+> **Note**: Coverage reporting will be available after setting up Codecov token and app integration.
 
 # HubSpot MCP Extended
 
