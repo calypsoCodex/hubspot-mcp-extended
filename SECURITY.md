@@ -27,9 +27,10 @@ We take security seriously. If you discover a security vulnerability in this pro
 
 Alternatively, you can report security vulnerabilities by email to:
 
-**security@calypso.top**
+[security@calypso.top](mailto:security@calypso.top)
 
 Please include the following information:
+
 - Description of the vulnerability
 - Steps to reproduce
 - Affected versions
@@ -65,8 +66,8 @@ This project includes:
 
 ## Contact
 
-For general security questions or concerns, contact us at security@calypso.top
+For general security questions or concerns, contact us at [security@calypso.top](mailto:security@calypso.top)
 
 ---
 
-*This security policy is effective as of September 2025 and may be updated periodically.*
+_This security policy is effective as of September 2025 and may be updated periodically._
