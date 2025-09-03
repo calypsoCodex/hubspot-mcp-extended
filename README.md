@@ -1,3 +1,6 @@
+[![CI/CD Pipeline](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml)
+
 # HubSpot MCP Extended
 
 A secure, production-ready Model Context Protocol (MCP) server with 71 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
@@ -51,8 +54,8 @@ docker compose up -d
 ### 4. Connect to Claude Desktop
 
 To integrate this MCP server with Claude Desktop, you need to add the configuration to your Claude Desktop MCP settings file.
-Location of the settings file:
 
+Location of the settings file:
 - macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
 - Windows: %APPDATA%/Claude/claude_desktop_config.json
 - Add this configuration to your Claude Desktop MCP settings:
@@ -81,13 +84,13 @@ Location of the settings file:
 ##### Important notes:
 
 - Make sure Docker is running before starting Claude Desktop
-- The <b>${HUBSPOT_ACCESS_TOKEN}</b> environment variable should be available in your system
+- The `${HUBSPOT_ACCESS_TOKEN}` environment variable should be available in your system
 - Restart Claude Desktop after adding this configuration
 - You can verify the connection by asking Claude to list your HubSpot contacts or companies
 
 ## 🔐 Security
 
-- All sensitive data is stored in `.env` file (git-ignored)
+- All sensitive data is stored in .env file (git-ignored)
 - No hardcoded API keys or secrets
 - Secure environment variable loading
 - Production-grade Docker configuration
@@ -124,7 +127,7 @@ This server provides 71 HubSpot tools across multiple categories:
 - **Quotes** - Generate and manage sales quotes
 - **And much more...**
 
-See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list.
+See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list.
 
 ## 🤝 Contributing
 
@@ -142,8 +145,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - Create an [Issue](https://github.com/your-username/hubspot-mcp-extended/issues) for bug reports
 - Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-extended/issues) for enhancements
-- Check [Documentation](docs/) for detailed guides
+- Check [Documentation](docs) for detailed guides
 
----
-
-**Built with ❤️ for the AI and automation community**
+Built with ❤️ for the AI and automation community
