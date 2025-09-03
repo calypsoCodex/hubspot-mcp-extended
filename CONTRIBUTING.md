@@ -16,23 +16,27 @@ Before contributing, ensure you have the following installed:
 ## Development Setup
 
 1. **Fork and Clone**
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/hubspot-mcp-extended.git
    cd hubspot-mcp-extended
    ```
 
 2. **Install Dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Environment Configuration**
+
    ```bash
    cp .env.example .env
    # Edit .env with your HubSpot API credentials
    ```
 
 4. **Build the Project**
+
    ```bash
    npm run build
    ```
@@ -115,6 +119,7 @@ npm run test:watch
 We follow the [Conventional Commits](https://conventionalcommits.org/) specification:
 
 ### Format
+
 ```
 <type>[optional scope]: <description>
 
@@ -124,6 +129,7 @@ We follow the [Conventional Commits](https://conventionalcommits.org/) specifica
 ```
 
 ### Types
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -136,7 +142,8 @@ We follow the [Conventional Commits](https://conventionalcommits.org/) specifica
 - `security`: Security improvements
 
 ### Examples
-```bash
+
+```
 feat(contacts): add bulk contact update functionality
 fix(api): handle rate limiting correctly
 docs(readme): update installation instructions
@@ -148,35 +155,37 @@ chore(deps): update dependencies to latest versions
 
 ### Before Submitting
 
-- [ ] **Create a feature branch** from `main`
-- [ ] **Write descriptive commit messages** following our guidelines
-- [ ] **Add tests** for new functionality
-- [ ] **Update documentation** if needed
-- [ ] **Run the full test suite** (`npm test`)
-- [ ] **Check code quality** (`npm run lint`)
-- [ ] **Format your code** (`npm run format`)
-- [ ] **Verify TypeScript compilation** (`npm run build`)
-- [ ] **Test with Docker** (`docker compose up --build`)
+- [ ] Create a feature branch from main
+- [ ] Write descriptive commit messages following our guidelines
+- [ ] Add tests for new functionality
+- [ ] Update documentation if needed
+- [ ] Run the full test suite (`npm test`)
+- [ ] Check code quality (`npm run lint`)
+- [ ] Format your code (`npm run format`)
+- [ ] Verify TypeScript compilation (`npm run build`)
+- [ ] Test with Docker (`docker compose up --build`)
 
 ### PR Checklist
 
 When opening a pull request, ensure:
 
-- [ ] **Clear title and description** explaining the changes
-- [ ] **Link to related issues** (use "Fixes #123" or "Closes #123")
-- [ ] **Screenshots/recordings** for UI changes (if applicable)
-- [ ] **Breaking changes** are clearly documented
-- [ ] **Security implications** are considered and documented
-- [ ] **Performance impact** is minimal or justified
-- [ ] **Backward compatibility** is maintained unless breaking change is necessary
+- [ ] Clear title and description explaining the changes
+- [ ] Link to related issues (use "Fixes #123" or "Closes #123")
+- [ ] Screenshots/recordings for UI changes (if applicable)
+- [ ] Breaking changes are clearly documented
+- [ ] Security implications are considered and documented
+- [ ] Performance impact is minimal or justified
+- [ ] Backward compatibility is maintained unless breaking change is necessary
 
 ### PR Template
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change
@@ -185,12 +194,14 @@ Brief description of changes
 - [ ] Security enhancement
 
 ## Testing
+
 - [ ] Unit tests pass
 - [ ] Integration tests pass
 - [ ] Manual testing completed
 - [ ] Docker build successful
 
 ## Checklist
+
 - [ ] Code follows style guidelines
 - [ ] Self-review completed
 - [ ] Tests added/updated
@@ -224,7 +235,7 @@ As a reviewer, check for:
 
 - **GitHub Issues** - For bug reports and feature requests
 - **GitHub Discussions** - For questions and community discussion
-- **Security Issues** - Email security@calypso.top
+- **Security Issues** - Email [security@calypso.top](mailto:security@calypso.top)
 - **Documentation** - Check the `/docs` directory
 
 ## License
