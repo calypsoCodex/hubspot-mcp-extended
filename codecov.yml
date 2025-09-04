@@ -1,0 +1,30 @@
+# Basic Codecov configuration
+coverage:
+  status:
+    project:
+      default:
+        target: 0%
+        threshold: 1%
+    patch:
+      default:
+        threshold: 1%
+
+  ignore:
+    - "docs/**/*"
+    - "test*/**/*"
+    - "*.test.*"
+    - "**/*.test.*"
+
+# Flags for different areas of codebase
+flags:
+  unit:
+    paths:
+      - src/
+  integration:
+    paths:
+      - test*/
+
+# Coverage comparison settings
+comment:
+  layout: "header, diff, flags, components"
+  behavior: default
