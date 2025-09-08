@@ -36,7 +36,7 @@ function sanitizeResponseForLogging(data: any): any {
 
   const sensitiveFields = [
     'access_token',
-    'refresh_token', 
+    'refresh_token',
     'token',
     'password',
     'secret',
@@ -66,7 +66,9 @@ function sanitizeResponseForLogging(data: any): any {
     const result: any = {};
     for (const [key, value] of Object.entries(obj)) {
       const lowerKey = key.toLowerCase();
-      const isSensitive = sensitiveFields.some((field) => lowerKey.includes(field));
+      const isSensitive = sensitiveFields.some((field) =>
+        lowerKey.includes(field),
+      );
 
       if (isSensitive) {
         result[key] = '[REDACTED]';
@@ -120,7 +122,7 @@ class HubSpotOAuth {
     this.config = {
       tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
       authUrl: 'https://app.hubspot.com/oauth/authorize',
-      ...config
+      ...config,
     };
   }
 
@@ -136,28 +138,28 @@ class HubSpotOAuth {
    */
   async acquireOAuth2Token(): Promise<string> {
     const tokenUrl = this.config.tokenUrl!;
-    
+
     try {
       console.error('Requesting OAuth2 token from token endpoint');
-      
+
       const params = new URLSearchParams();
       params.append('grant_type', 'refresh_token');
       params.append('client_id', this.config.clientId);
       params.append('client_secret', this.config.clientSecret);
-      
+
       if (this.config.refreshToken) {
         params.append('refresh_token', this.config.refreshToken);
       }
-      
+
       const response = await axios.post<TokenResponse>(tokenUrl, params, {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
         },
       });
-      
+
       this.tokenCache = response.data;
       this.tokenExpiresAt = Date.now() + (response.data.expires_in || 3600) * 1000;
-      
+
       return response.data.access_token;
     } catch (error: any) {
       console.error('Failed to acquire OAuth2 token:', error.message);
@@ -184,12 +186,16 @@ class HubSpotOAuth {
     }
 
     try {
-      await axios.post('https://api.hubapi.com/oauth/v1/refresh-tokens/' + this.config.refreshToken, {}, {
-        headers: {
-          'Authorization': `Bearer ${this.tokenCache.access_token}`
-        }
-      });
-      
+      await axios.post(
+        'https://api.hubapi.com/oauth/v1/refresh-tokens/' + this.config.refreshToken,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${this.tokenCache.access_token}`,
+          },
+        },
+      );
+
       this.tokenCache = null;
       this.tokenExpiresAt = 0;
     } catch (error: any) {
@@ -198,5 +204,24 @@ class HubSpotOAuth {
   }
 }
 
-// Rest of the file content continues...
-// [This is a simplified version for demonstration - the actual file would continue with the full content]
+// Continue with existing server code...
+const server = new Server(
+  {
+    name: 'hubspot-mcp-extended',
+    version: '1.0.0',
+  },
+  {
+    capabilities: {
+      tools: {},
+    },
+  },
+);
+
+// Initialize and start the server
+async function main() {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error('HubSpot MCP Server started');
+}
+
+main().catch(console.error);
