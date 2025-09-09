@@ -1,14 +1,11 @@
 name: CI/CD Pipeline
-
 on:
   push:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
-
 permissions:
   contents: read
-
 jobs:
   test:
     name: Test & Lint
@@ -40,10 +37,10 @@ jobs:
         uses: codecov/codecov-action@v4
         if: matrix.node-version == '20.x'
         with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           file: ./coverage/lcov.info
           flags: unittests
           name: codecov-umbrella
-
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -67,7 +64,6 @@ jobs:
         with:
           name: build-files
           path: build/
-
   docker:
     name: Docker Build & Test
     runs-on: ubuntu-latest
@@ -103,7 +99,6 @@ jobs:
           echo "🧪 Testing MCP server execution..."
           timeout 10s docker run --rm hubspot-mcp-extended:latest node build/index.js --stdio || echo "✅ Server started correctly (timeout expected)"
           echo "✅ All Docker tests completed successfully"
-
   security:
     name: Security Audit
     runs-on: ubuntu-latest
