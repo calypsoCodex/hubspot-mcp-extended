@@ -79,12 +79,14 @@ Repository administrators should configure the following branch protection rules
 ## Security Policies
 
 ### Secret Management
+
 - No secrets, API keys, or sensitive data in the repository
 - All secrets must be stored in environment variables or secure storage
 - Gitleaks scan will automatically block merges if secrets are detected
 - See [SECURITY.md](./SECURITY.md) for detailed security policies
 
 ### Dependency Management
+
 - Dependabot automatically creates PRs for dependency updates
 - Security updates should be prioritized and merged promptly
 - All dependencies are audited during CI/CD pipeline
