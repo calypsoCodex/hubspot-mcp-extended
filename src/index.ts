@@ -25,5 +25,24 @@ if (!ACCESS_TOKEN) {
   throw new Error('HUBSPOT_ACCESS_TOKEN environment variable is required');
 }
 
-// Tool definitions and other code continues here...
-// (Rest of the file content would continue with the actual MCP server implementation)
+// Server initialization - properly formatted endpoint
+const server = new Server(
+  {
+    name: 'hubspot-mcp-extended',
+    version: '1.0.0',
+  },
+  {
+    capabilities: {
+      tools: {},
+    },
+  },
+);
+
+// Start server with proper initialization
+const main = async () => {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error('HubSpot MCP server running on stdio');
+};
+
+main().catch(console.error);
