@@ -23,6 +23,7 @@ This project uses environment variables to manage sensitive configuration data s
    ```
 
 3. **Run the setup script:**
+
    ```bash
    ./scripts/setup.sh
    ```
@@ -48,7 +49,7 @@ To get your HubSpot Private App Token:
 
 ## Previous Security Issues Fixed
 
-- **FIXED**: Removed hardcoded API keys from configuration files
+- **FIXED**: Removed hardcoded API key `HUBSPOT_API_KEY_PLACEHOLDER` from runner script
 - **FIXED**: Implemented secure environment variable loading
 - **FIXED**: Added credential masking in console output
 - **FIXED**: Enhanced `.gitignore` to prevent credential leaks
