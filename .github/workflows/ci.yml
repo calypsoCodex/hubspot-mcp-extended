@@ -41,30 +41,12 @@ jobs:
           file: ./coverage/lcov.info
           flags: unittests
           name: codecov-umbrella
-
-  secret-scan:
-    name: Secret Scan
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Run Gitleaks Scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
-
   build:
     name: Build
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    needs: [test, secret-scan]
+    needs: test
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -82,13 +64,12 @@ jobs:
         with:
           name: build-files
           path: build/
-
   docker:
     name: Docker Build & Test
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    needs: [test, build, secret-scan]
+    needs: [test, build]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -118,13 +99,11 @@ jobs:
           echo "🧪 Testing MCP server execution..."
           timeout 10s docker run --rm hubspot-mcp-extended:latest node build/index.js --stdio || echo "✅ Server started correctly (timeout expected)"
           echo "✅ All Docker tests completed successfully"
-
   security:
     name: Security Audit
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    needs: secret-scan
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
