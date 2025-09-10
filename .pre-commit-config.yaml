@@ -1,6 +1,5 @@
 # Pre-commit configuration for gitleaks secret detection
 # https://pre-commit.com/hooks.html
-
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.4
@@ -11,7 +10,6 @@ repos:
         entry: gitleaks protect --verbose --redact --staged
         language: golang
         pass_filenames: false
-
   # Optional: Add other useful pre-commit hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.4.0
@@ -23,5 +21,4 @@ repos:
       - id: check-added-large-files
         args: ['--maxkb=1000']
       - id: check-merge-conflict
-
 # Configuration can be extended by adding more repos and hooks
