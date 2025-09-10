@@ -8,10 +8,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-} from '@modelcontextprotocol/sdk/types.js';
+import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import axios from 'axios';
 // HubSpot API configuration
@@ -30,7 +27,7 @@ const server = new Server(
     capabilities: {
       tools: {},
     },
-  },
+  }
 );
 // Start server with proper initialization
 const main = async () => {
