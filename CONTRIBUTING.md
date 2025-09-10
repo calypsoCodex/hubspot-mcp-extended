@@ -16,17 +16,20 @@ Before contributing, ensure you have the following installed:
 ## Development Setup
 
 1. **Fork and Clone**
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/hubspot-mcp-extended.git
    cd hubspot-mcp-extended
    ```
 
 2. **Install Dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Environment Configuration**
+
    ```bash
    cp .env.example .env
    # Edit .env with your HubSpot API credentials
