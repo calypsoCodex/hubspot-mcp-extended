@@ -16,30 +16,85 @@ Before contributing, ensure you have the following installed:
 ## Development Setup
 
 1. **Fork and Clone**
-
    ```bash
    git clone https://github.com/YOUR_USERNAME/hubspot-mcp-extended.git
    cd hubspot-mcp-extended
    ```
 
 2. **Install Dependencies**
-
    ```bash
    npm install
    ```
 
 3. **Environment Configuration**
-
    ```bash
    cp .env.example .env
    # Edit .env with your HubSpot API credentials
    ```
 
 4. **Build the Project**
-
    ```bash
    npm run build
    ```
+
+## Security Setup (Pre-commit Hooks)
+
+To ensure code security and prevent accidental commits of sensitive information, we use pre-commit hooks with gitleaks:
+
+### Install Pre-commit
+
+```bash
+# Install pre-commit (choose one method):
+
+# Option 1: Using pip
+pip install pre-commit
+
+# Option 2: Using Homebrew (macOS)
+brew install pre-commit
+
+# Option 3: Using Conda
+conda install -c conda-forge pre-commit
+```
+
+### Setup Pre-commit Hooks
+
+After cloning the repository and installing pre-commit:
+
+```bash
+# Install the git hook scripts
+pre-commit install
+
+# (Optional) Run against all files to test
+pre-commit run --all-files
+```
+
+### What the Pre-commit Hook Does
+
+Our `.pre-commit-config.yaml` is configured to:
+
+- **Gitleaks**: Scans for hardcoded secrets, API keys, tokens, and credentials
+- **Code Quality**: Checks trailing whitespace, file endings, YAML syntax
+- **Large Files**: Prevents committing files larger than 1MB
+- **Merge Conflicts**: Detects unresolved merge conflict markers
+
+### If Gitleaks Finds Secrets
+
+If gitleaks detects potential secrets:
+
+1. **Review the findings** - Check if it's a real secret or false positive
+2. **Remove real secrets** - Never commit actual credentials
+3. **Use environment variables** - Store secrets in `.env` files (git-ignored)
+4. **Use placeholders** - Replace with examples like `your-api-key-here`
+5. **Update .gitleaks.toml** - If needed, add legitimate exceptions
+
+### Bypassing Pre-commit (Emergency Only)
+
+```bash
+# Only use in emergencies - NOT recommended
+git commit --no-verify -m "emergency fix"
+```
+
+**Important**: Always investigate and fix security issues rather than bypassing checks.
 
 ## NPM Scripts
 
@@ -68,7 +123,7 @@ We use ESLint with TypeScript support. Key rules:
 - No unused variables or imports
 - Consistent naming conventions (camelCase for variables, PascalCase for classes)
 - Proper error handling with try/catch blocks
-- No hardcoded secrets or API keys
+- **No hardcoded secrets or API keys** (enforced by pre-commit hooks)
 
 ### Formatting Rules
 
@@ -149,6 +204,7 @@ fix(api): handle rate limiting correctly
 docs(readme): update installation instructions
 test(deals): add integration tests for deal creation
 chore(deps): update dependencies to latest versions
+security(pre-commit): add gitleaks secret scanning
 ```
 
 ## Pull Request Process
@@ -164,6 +220,7 @@ chore(deps): update dependencies to latest versions
 - [ ] Format your code (`npm run format`)
 - [ ] Verify TypeScript compilation (`npm run build`)
 - [ ] Test with Docker (`docker compose up --build`)
+- [ ] **Ensure pre-commit hooks pass** (`pre-commit run --all-files`)
 
 ### PR Checklist
 
@@ -199,6 +256,7 @@ Brief description of changes
 - [ ] Integration tests pass
 - [ ] Manual testing completed
 - [ ] Docker build successful
+- [ ] Pre-commit hooks pass
 
 ## Checklist
 
@@ -207,6 +265,7 @@ Brief description of changes
 - [ ] Tests added/updated
 - [ ] Documentation updated
 - [ ] No hardcoded secrets
+- [ ] Gitleaks scan passes
 ```
 
 ## Development Workflow
@@ -214,11 +273,12 @@ Brief description of changes
 1. **Create an Issue** - Discuss the change before starting work
 2. **Fork the Repository** - Work in your own fork
 3. **Create a Feature Branch** - Use descriptive names
-4. **Make Changes** - Follow coding standards
-5. **Test Thoroughly** - Run all tests and add new ones
-6. **Submit PR** - Follow our PR template
-7. **Address Feedback** - Collaborate on improvements
-8. **Merge** - Maintainers will merge approved PRs
+4. **Setup Pre-commit** - Install and configure security hooks
+5. **Make Changes** - Follow coding standards
+6. **Test Thoroughly** - Run all tests and add new ones
+7. **Submit PR** - Follow our PR template
+8. **Address Feedback** - Collaborate on improvements
+9. **Merge** - Maintainers will merge approved PRs
 
 ## Code Review Guidelines
 
@@ -230,6 +290,7 @@ As a reviewer, check for:
 - **Maintainability** - Clean, readable, well-documented
 - **Testing** - Adequate test coverage
 - **Compatibility** - Works with existing features
+- **Pre-commit Compliance** - Security hooks are properly configured
 
 ## Getting Help
 
