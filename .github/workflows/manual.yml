@@ -16,35 +16,35 @@ jobs:
   fix-formatting:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
-    
+
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-    # Checks-out your repository under $GITHUB_WORKSPACE
-    - uses: actions/checkout@v4
-      with:
-        ref: ${{ inputs.branch }}
-        token: ${{ secrets.GITHUB_TOKEN }}
-        
-    # Setup Node.js
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
-        
-    # Install dependencies
-    - name: Install dependencies
-      run: npm ci
-      
-    # Run Prettier to fix formatting
-    - name: Fix formatting with Prettier
-      run: npm run format
-      
-    # Commit and push changes
-    - name: Commit formatting fixes
-      run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add -A
-        git diff --staged --quiet || git commit -m "style: fix Prettier formatting on config and docs"
-        git push
+      # Checks-out your repository under $GITHUB_WORKSPACE
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Run Prettier to fix formatting
+      - name: Fix formatting with Prettier
+        run: npm run format
+
+      # Commit and push changes
+      - name: Commit formatting fixes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git diff --staged --quiet || git commit -m "style: fix Prettier formatting on config and docs"
+          git push
