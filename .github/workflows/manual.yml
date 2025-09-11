@@ -1,6 +1,5 @@
 # Manual workflow to fix Prettier formatting issues
 name: Fix Prettier Formatting
-
 # Controls when the action will run. Workflow runs when manually triggered
 on:
   workflow_dispatch:
@@ -11,12 +10,14 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: write
+
 # A workflow run is made up of one or more jobs
 jobs:
   fix-formatting:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
-
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE
@@ -24,22 +25,18 @@ jobs:
         with:
           ref: ${{ inputs.branch }}
           token: ${{ secrets.GITHUB_TOKEN }}
-
       # Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-
       # Install dependencies
       - name: Install dependencies
         run: npm ci
-
       # Run Prettier to fix formatting
       - name: Fix formatting with Prettier
         run: npm run format
-
       # Commit and push changes
       - name: Commit formatting fixes
         run: |
