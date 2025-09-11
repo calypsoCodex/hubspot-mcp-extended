@@ -17,6 +17,8 @@ services:
       # - HUBSPOT_CLIENT_ID=${HUBSPOT_CLIENT_ID}
       # - HUBSPOT_CLIENT_SECRET=${HUBSPOT_CLIENT_SECRET}
     restart: unless-stopped
+    # Override the default command to keep container running
+    command: ['sleep', 'infinity']
     healthcheck:
       test: ['CMD', 'node', '-e', "console.log('Health check passed')"]
       interval: 30s
