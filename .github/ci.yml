@@ -1,0 +1,53 @@
+name: CI — Build, Test, Docker Verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Run unit/integration tests
+        run: npm test
+
+      - name: Build TypeScript
+        run: npm run build
+
+      - name: Build Docker image
+        run: docker build -t hubspot-mcp-extended:test .
+
+      - name: Start container (fake token)
+        run: |
+          docker run -d --rm \
+            --name hubspot-mcp-extended \
+            -e HUBSPOT_ACCESS_TOKEN=fake-test-token \
+            -p 3000:3000 \
+            hubspot-mcp-extended:test
+          # opcional: esperar a que el proceso principal arranque
+          sleep 2
+
+      - name: Verify MCP via stdio tools/list
+        run: |
+          echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f hubspot-mcp-extended
