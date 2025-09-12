@@ -3,13 +3,17 @@
  * MCP Server generated from OpenAPI spec for hubspot-crm-complete-api vv3-v4-crm-complete
  * Generated on: 2025-08-21T15:06:26.291Z
  */
+
 // Load environment variables from .env file
 import dotenv from 'dotenv';
 dotenv.config();
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import {
+  CallToolRequestSchema,
+  ListToolsRequestSchema,
+} from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import axios from 'axios';
 
@@ -34,11 +38,10 @@ interface ToolRaw {
 function deterministicName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-
   // Extract meaningful operation name from endpoint
   const parts = cleanEndpoint.split('/');
-  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-
+  const operation =
+    parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
   // Combine method and operation for deterministic naming
   return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
 }
@@ -57,7 +60,10 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Tipo de objeto CRM (contacts, companies, deals, etc.)',
         },
-        body: { type: 'object', description: 'Datos para la lectura por lotes' },
+        body: {
+          type: 'object',
+          description: 'Datos para la lectura por lotes',
+        },
       },
       required: ['objectType', 'body'],
     },
@@ -69,11 +75,26 @@ const toolsRaw: ToolRaw[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM' },
-        objectId: { type: 'string', description: 'ID del objeto' },
-        properties: { type: 'string', description: 'Propiedades a incluir (separadas por coma)' },
-        propertiesWithHistory: { type: 'string', description: 'Propiedades con historial' },
-        associations: { type: 'string', description: 'Asociaciones a incluir' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM',
+        },
+        objectId: {
+          type: 'string',
+          description: 'ID del objeto',
+        },
+        properties: {
+          type: 'string',
+          description: 'Propiedades a incluir (separadas por coma)',
+        },
+        propertiesWithHistory: {
+          type: 'string',
+          description: 'Propiedades con historial',
+        },
+        associations: {
+          type: 'string',
+          description: 'Asociaciones a incluir',
+        },
       },
       required: ['objectType', 'objectId'],
     },
@@ -85,8 +106,14 @@ const toolsRaw: ToolRaw[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM' },
-        objectId: { type: 'string', description: 'ID del objeto a archivar' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM',
+        },
+        objectId: {
+          type: 'string',
+          description: 'ID del objeto a archivar',
+        },
       },
       required: ['objectType', 'objectId'],
     },
@@ -98,9 +125,18 @@ const toolsRaw: ToolRaw[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM' },
-        objectId: { type: 'string', description: 'ID del objeto' },
-        body: { type: 'object', description: 'Datos de actualización' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM',
+        },
+        objectId: {
+          type: 'string',
+          description: 'ID del objeto',
+        },
+        body: {
+          type: 'object',
+          description: 'Datos de actualización',
+        },
       },
       required: ['objectType', 'objectId', 'body'],
     },
@@ -108,12 +144,19 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/archive',
-    description: '(API v3) Archiva múltiples {objectType} por ID (máx. 100 registros)',
+    description:
+      '(API v3) Archiva múltiples {objectType} por ID (máx. 100 registros)',
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM' },
-        body: { type: 'object', description: 'IDs de objetos a archivar' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM',
+        },
+        body: {
+          type: 'object',
+          description: 'IDs de objetos a archivar',
+        },
       },
       required: ['objectType', 'body'],
     },
@@ -125,8 +168,14 @@ const toolsRaw: ToolRaw[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM' },
-        body: { type: 'object', description: 'Propiedades del nuevo objeto' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM',
+        },
+        body: {
+          type: 'object',
+          description: 'Propiedades del nuevo objeto',
+        },
       },
       required: ['objectType', 'body'],
     },
@@ -138,12 +187,30 @@ const toolsRaw: ToolRaw[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM' },
-        limit: { type: 'string', description: 'Número máximo de resultados' },
-        after: { type: 'string', description: 'Token de paginación' },
-        properties: { type: 'string', description: 'Propiedades a incluir' },
-        propertiesWithHistory: { type: 'string', description: 'Propiedades con historial' },
-        associations: { type: 'string', description: 'Asociaciones a incluir' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM',
+        },
+        limit: {
+          type: 'string',
+          description: 'Número máximo de resultados',
+        },
+        after: {
+          type: 'string',
+          description: 'Token de paginación',
+        },
+        properties: {
+          type: 'string',
+          description: 'Propiedades a incluir',
+        },
+        propertiesWithHistory: {
+          type: 'string',
+          description: 'Propiedades con historial',
+        },
+        associations: {
+          type: 'string',
+          description: 'Asociaciones a incluir',
+        },
       },
       required: ['objectType'],
     },
@@ -172,9 +239,11 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 }));
 
 // Function to substitute path parameters in endpoint template
-function substituteEndpoint(template: string, params: Record<string, any>): string {
+function substituteEndpoint(
+  template: string,
+  params: Record<string, any>
+): string {
   let endpoint = template;
-
   // Replace path parameters like {objectType}, {objectId}, etc.
   Object.keys(params).forEach((key) => {
     const placeholder = `{${key}}`;
@@ -182,7 +251,6 @@ function substituteEndpoint(template: string, params: Record<string, any>): stri
       endpoint = endpoint.replace(new RegExp(placeholder, 'g'), params[key]);
     }
   });
-
   return endpoint;
 }
 
@@ -227,7 +295,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     // Use metadata to build the request
     const { method, endpointTemplate } = tool.meta;
-    const endpoint = substituteEndpoint(endpointTemplate, args as Record<string, any>);
+    const endpoint = substituteEndpoint(
+      endpointTemplate,
+      args as Record<string, any>
+    );
     const fullUrl = `${HUBSPOT_API_BASE_URL}${endpoint}`;
 
     // Prepare request config
@@ -270,7 +341,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       ],
     };
   } catch (error: any) {
-    const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
+    const errorMessage =
+      error.response?.data?.message || error.message || 'Unknown error';
     const errorDetails = error.response?.data || {};
 
     return {
