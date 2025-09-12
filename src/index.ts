@@ -9,10 +9,7 @@ dotenv.config();
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-} from '@modelcontextprotocol/sdk/types.js';
+import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import axios from 'axios';
 
@@ -37,11 +34,11 @@ interface ToolRaw {
 function deterministicName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-  
+
   // Extract meaningful operation name from endpoint
   const parts = cleanEndpoint.split('/');
   const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-  
+
   // Combine method and operation for deterministic naming
   return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
 }
@@ -51,11 +48,15 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/read',
-    description: '(API v3) Lee múltiples {objectType} por ID o propiedades únicas (máx. 100 registros)',
+    description:
+      '(API v3) Lee múltiples {objectType} por ID o propiedades únicas (máx. 100 registros)',
     inputSchema: {
       type: 'object',
       properties: {
-        objectType: { type: 'string', description: 'Tipo de objeto CRM (contacts, companies, deals, etc.)' },
+        objectType: {
+          type: 'string',
+          description: 'Tipo de objeto CRM (contacts, companies, deals, etc.)',
+        },
         body: { type: 'object', description: 'Datos para la lectura por lotes' },
       },
       required: ['objectType', 'body'],
@@ -173,7 +174,7 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 // Function to substitute path parameters in endpoint template
 function substituteEndpoint(template: string, params: Record<string, any>): string {
   let endpoint = template;
-  
+
   // Replace path parameters like {objectType}, {objectId}, etc.
   Object.keys(params).forEach((key) => {
     const placeholder = `{${key}}`;
@@ -181,7 +182,7 @@ function substituteEndpoint(template: string, params: Record<string, any>): stri
       endpoint = endpoint.replace(new RegExp(placeholder, 'g'), params[key]);
     }
   });
-  
+
   return endpoint;
 }
 
@@ -271,7 +272,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   } catch (error: any) {
     const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
     const errorDetails = error.response?.data || {};
-    
+
     return {
       content: [
         {
