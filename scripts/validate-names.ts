@@ -4,7 +4,6 @@
  * - Names must match pattern ^[a-zA-Z0-9_-]{1,64}$
  * - Names must be unique
  */
-
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -31,13 +30,11 @@ function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
   try {
     const indexPath = join(__dirname, '..', 'build', 'index.js');
     const indexContent = readFileSync(indexPath, 'utf-8');
-
     // Extract hubspotTools array from the built file
     const match = indexContent.match(/const hubspotTools = (\[[\s\S]*?\]);/);
     if (!match) {
       throw new Error('Could not find hubspotTools array in built index.js');
     }
-
     // Safely evaluate the array
     const toolsArray = eval(`(${match[1]})`);
     return toolsArray;
@@ -60,7 +57,9 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
 
     // Check pattern compliance
     if (!NAME_PATTERN.test(name)) {
-      errors.push(`Tool ${i + 1}: "${name}" does not match pattern ^[a-zA-Z0-9_-]{1,64}$`);
+      errors.push(
+        `Tool ${i + 1}: "${name}" does not match pattern ^[a-zA-Z0-9_-]{1,64}$`
+      );
     }
 
     // Check uniqueness
@@ -75,35 +74,29 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
     console.error('\n❌ Tool name validation failed:');
     errors.forEach((error) => console.error(`  ${error}`));
     console.error(`\nFound ${errors.length} validation error(s).`);
-
     // Show examples of valid names
     console.log('\n✅ Examples of valid tool names:');
     console.log('  - crm_contacts_create');
     console.log('  - batch-read-companies');
     console.log('  - hubspot_deals_search');
     console.log('  - v3_objects_update');
-
     return false;
   }
 
   console.log('\n✅ All tool names are valid!');
   console.log(`  - ${tools.length} unique names`);
   console.log('  - All names match ^[a-zA-Z0-9_-]{1,64}$ pattern');
-
   return true;
 }
 
 function main() {
   console.log('🔍 HubSpot MCP Tool Name Validator');
   console.log('==================================');
-
   const tools = loadHubSpotTools();
   const isValid = validateToolNames(tools);
-
   if (!isValid) {
     process.exit(1);
   }
-
   console.log('\n🎉 Tool name validation passed!');
 }
 
