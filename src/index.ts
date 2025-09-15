@@ -38,10 +38,12 @@ interface ToolRaw {
 function deterministicName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
+
   // Extract meaningful operation name from endpoint
   const parts = cleanEndpoint.split('/');
   const operation =
     parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
+
   // Combine method and operation for deterministic naming
   return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
 }
@@ -244,6 +246,7 @@ function substituteEndpoint(
   params: Record<string, any>
 ): string {
   let endpoint = template;
+
   // Replace path parameters like {objectType}, {objectId}, etc.
   Object.keys(params).forEach((key) => {
     const placeholder = `{${key}}`;
@@ -251,6 +254,7 @@ function substituteEndpoint(
       endpoint = endpoint.replace(new RegExp(placeholder, 'g'), params[key]);
     }
   });
+
   return endpoint;
 }
 
