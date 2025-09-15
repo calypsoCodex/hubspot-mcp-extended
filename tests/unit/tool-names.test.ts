@@ -9,6 +9,7 @@ function substituteEndpoint(
   params: Record<string, any>
 ): string {
   let endpoint = template;
+
   // Replace path parameters like {objectType}, {objectId}, etc.
   Object.keys(params).forEach((key) => {
     const placeholder = `{${key}}`;
@@ -16,6 +17,7 @@ function substituteEndpoint(
       endpoint = endpoint.replace(new RegExp(placeholder, 'g'), params[key]);
     }
   });
+
   return endpoint;
 }
 
@@ -99,7 +101,6 @@ describe('Tool Name Generation', () => {
         'PATCH',
         '/crm/v3/objects/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}/{associationType}'
       );
-
       expect(name).toBe(
         'patch-/crm/v3/objects/{objectType}/{objectId}/associations/{toObjectType}/{toObjectId}/{associationType}_{associationType}'
       );
