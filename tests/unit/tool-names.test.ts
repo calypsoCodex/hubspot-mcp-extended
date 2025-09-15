@@ -60,9 +60,8 @@ describe('Tool Name Generation', () => {
     it('should handle endpoints with trailing slashes', () => {
       const name1 = deterministicName('GET', '/crm/v3/objects/{objectType}/');
       const name2 = deterministicName('GET', '/crm/v3/objects/{objectType}');
-
       // Both should resolve to same operation name
-      expect(name1).toBe('get-/crm/v3/objects/{objectType}/_unknown');
+      expect(name1).toBe('get-/crm/v3/objects/{objectType}/_{objectType}');
       expect(name2).toBe('get-/crm/v3/objects/{objectType}_{objectType}');
     });
 
