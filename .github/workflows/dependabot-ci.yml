@@ -1,6 +1,7 @@
 name: Dependabot CI Fix
 # This workflow fixes the Dependabot runner queue issue by ensuring
 # Dependabot-triggered workflows use GitHub-hosted runners with proper timeouts
+
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -12,15 +13,18 @@ on:
       - ".github/dependabot.yml"
   # Also trigger on workflow dispatch for manual testing
   workflow_dispatch:
+
 # Set minimal permissions
 permissions:
   contents: read
   pull-requests: write
   actions: read
+
 # Ensure concurrency limits to prevent multiple runs
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   # Dependabot validation job
   dependabot-validation:
