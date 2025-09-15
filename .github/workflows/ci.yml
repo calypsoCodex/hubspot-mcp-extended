@@ -1,14 +1,11 @@
 name: CI/CD Pipeline
-
 on:
   push:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
-
 permissions:
   contents: read
-
 jobs:
   test:
     name: Test & Lint
@@ -36,6 +33,8 @@ jobs:
         run: npm run typecheck
       - name: Run tests
         run: npm run test:coverage
+      - name: Build project
+        run: npm run build
       - name: Validate tool names
         run: npm run validate:names
       - name: Upload coverage reports
@@ -46,7 +45,6 @@ jobs:
           file: ./coverage/lcov.info
           flags: unittests
           name: codecov-umbrella
-
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -70,7 +68,6 @@ jobs:
         with:
           name: build-files
           path: build/
-
   docker:
     name: Docker Build & Test
     runs-on: ubuntu-latest
@@ -93,3 +90,9 @@ jobs:
           docker build -t hubspot-mcp-extended:latest .
           echo "✅ Docker build completed"
           echo "🔍 Verifying image was created..."
+          docker images | grep hubspot-mcp-extended || echo "⚠️ Image not found"
+      - name: Test Docker image
+        run: |
+          echo "🧪 Testing Docker image..."
+          docker run --rm --entrypoint=/bin/sh hubspot-mcp-extended:latest -c "echo 'Container works'"
+          echo "✅ Docker test completed"
