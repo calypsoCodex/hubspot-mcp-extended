@@ -7,10 +7,10 @@ on:
     types: [opened, synchronize, reopened]
     # Only run on Dependabot PRs
     paths:
-      - "package*.json"
-      - "Dockerfile"
-      - ".github/workflows/*.yml"
-      - ".github/dependabot.yml"
+      - 'package*.json'
+      - 'Dockerfile'
+      - '.github/workflows/*.yml'
+      - '.github/dependabot.yml'
   # Also trigger on workflow dispatch for manual testing
   workflow_dispatch:
 
@@ -49,8 +49,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
-          cache: "npm"
+          node-version: '20.x'
+          cache: 'npm'
         timeout-minutes: 5
 
       - name: Validate package.json changes

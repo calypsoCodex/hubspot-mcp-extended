@@ -59,9 +59,7 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
 
     // Check pattern compliance
     if (!NAME_PATTERN.test(name)) {
-      errors.push(
-        `Tool ${i + 1}: "${name}" does not match pattern ^[a-zA-Z0-9_-]{1,64}$`
-      );
+      errors.push(`Tool ${i + 1}: "${name}" does not match pattern ^[a-zA-Z0-9_-]{1,64}$`);
     }
 
     // Check uniqueness

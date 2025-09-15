@@ -4,10 +4,7 @@
 import { deterministicName } from '../../src/index';
 
 // Mock function to test endpoint substitution logic
-function substituteEndpoint(
-  template: string,
-  params: Record<string, any>
-): string {
+function substituteEndpoint(template: string, params: Record<string, any>): string {
   let endpoint = template;
 
   // Replace path parameters like {objectType}, {objectId}, etc.
@@ -29,9 +26,7 @@ describe('Tool Name Generation', () => {
       const name1 = deterministicName(method, endpoint);
       const name2 = deterministicName(method, endpoint);
       expect(name1).toBe(name2);
-      expect(name1).toBe(
-        'get-/crm/v3/objects/{objectType}/{objectId}_{objectId}'
-      );
+      expect(name1).toBe('get-/crm/v3/objects/{objectType}/{objectId}_{objectId}');
     });
 
     it('should generate different names for different methods', () => {
@@ -46,29 +41,20 @@ describe('Tool Name Generation', () => {
 
       expect(getName).toBe('get-/crm/v3/objects/{objectType}_{objectType}');
       expect(postName).toBe('post-/crm/v3/objects/{objectType}_{objectType}');
-      expect(deleteName).toBe(
-        'delete-/crm/v3/objects/{objectType}_{objectType}'
-      );
+      expect(deleteName).toBe('delete-/crm/v3/objects/{objectType}_{objectType}');
     });
 
     it('should generate different names for different endpoints', () => {
       const method = 'POST';
-      const batchReadName = deterministicName(
-        method,
-        '/crm/v3/objects/{objectType}/batch/read'
-      );
+      const batchReadName = deterministicName(method, '/crm/v3/objects/{objectType}/batch/read');
       const batchArchiveName = deterministicName(
         method,
         '/crm/v3/objects/{objectType}/batch/archive'
       );
 
       expect(batchReadName).not.toBe(batchArchiveName);
-      expect(batchReadName).toBe(
-        'post-/crm/v3/objects/{objectType}/batch/read_read'
-      );
-      expect(batchArchiveName).toBe(
-        'post-/crm/v3/objects/{objectType}/batch/archive_archive'
-      );
+      expect(batchReadName).toBe('post-/crm/v3/objects/{objectType}/batch/read_read');
+      expect(batchArchiveName).toBe('post-/crm/v3/objects/{objectType}/batch/archive_archive');
     });
 
     it('should handle endpoints with trailing slashes', () => {
@@ -86,10 +72,7 @@ describe('Tool Name Generation', () => {
     });
 
     it('should remove base URL if present', () => {
-      const name1 = deterministicName(
-        'GET',
-        'https://api.hubapi.com/crm/v3/objects/{objectType}'
-      );
+      const name1 = deterministicName('GET', 'https://api.hubapi.com/crm/v3/objects/{objectType}');
       const name2 = deterministicName('GET', '/crm/v3/objects/{objectType}');
 
       expect(name1).toBe(name2);
@@ -180,9 +163,7 @@ describe('Endpoint Substitution', () => {
         objectId: 'id-with-dashes_and_underscores',
       };
       const result = substituteEndpoint(template, params);
-      expect(result).toBe(
-        '/crm/v3/objects/custom-object_type/id-with-dashes_and_underscores'
-      );
+      expect(result).toBe('/crm/v3/objects/custom-object_type/id-with-dashes_and_underscores');
     });
 
     it('should handle numeric parameter values', () => {
@@ -204,9 +185,7 @@ describe('Endpoint Substitution', () => {
 
       // Generate deterministic name
       const toolName = deterministicName(method, template);
-      expect(toolName).toBe(
-        'get-/crm/v3/objects/{objectType}/{objectId}_{objectId}'
-      );
+      expect(toolName).toBe('get-/crm/v3/objects/{objectType}/{objectId}_{objectId}');
 
       // Substitute endpoint
       const actualEndpoint = substituteEndpoint(template, params);

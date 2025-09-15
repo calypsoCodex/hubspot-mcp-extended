@@ -10,10 +10,7 @@ dotenv.config();
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-} from '@modelcontextprotocol/sdk/types.js';
+import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import axios from 'axios';
 
@@ -41,8 +38,7 @@ function deterministicName(method: string, endpointTemplate: string): string {
 
   // Extract meaningful operation name from endpoint
   const parts = cleanEndpoint.split('/');
-  const operation =
-    parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
+  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
 
   // Combine method and operation for deterministic naming
   return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
@@ -146,8 +142,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/archive',
-    description:
-      '(API v3) Archiva múltiples {objectType} por ID (máx. 100 registros)',
+    description: '(API v3) Archiva múltiples {objectType} por ID (máx. 100 registros)',
     inputSchema: {
       type: 'object',
       properties: {
@@ -241,10 +236,7 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 }));
 
 // Function to substitute path parameters in endpoint template
-function substituteEndpoint(
-  template: string,
-  params: Record<string, any>
-): string {
+function substituteEndpoint(template: string, params: Record<string, any>): string {
   let endpoint = template;
 
   // Replace path parameters like {objectType}, {objectId}, etc.
@@ -299,10 +291,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     // Use metadata to build the request
     const { method, endpointTemplate } = tool.meta;
-    const endpoint = substituteEndpoint(
-      endpointTemplate,
-      args as Record<string, any>
-    );
+    const endpoint = substituteEndpoint(endpointTemplate, args as Record<string, any>);
     const fullUrl = `${HUBSPOT_API_BASE_URL}${endpoint}`;
 
     // Prepare request config
@@ -345,8 +334,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       ],
     };
   } catch (error: any) {
-    const errorMessage =
-      error.response?.data?.message || error.message || 'Unknown error';
+    const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
     const errorDetails = error.response?.data || {};
 
     return {
