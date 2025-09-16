@@ -1,19 +1,21 @@
 name: Auto Format Code
-
 on:
   workflow_dispatch:
-
+  pull_request:
+    types: [labeled]
 permissions:
   contents: write
-
+  pull-requests: read
 jobs:
   format:
+    if: contains(github.event.label.name, 'documentation') || contains(github.event.label.name, 'docs')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ github.event.pull_request.head.ref }}
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
