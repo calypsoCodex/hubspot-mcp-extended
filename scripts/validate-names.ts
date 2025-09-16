@@ -30,19 +30,16 @@ function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
     const builtIndexPath = join(__dirname, '..', 'build', 'index.js');
     const built = require(builtIndexPath);
     const tools = built.hubspotTools || built.default?.hubspotTools;
-
     if (!tools) {
       throw new Error(
-        'hubspotTools not found in built module. Expected built.hubspotTools or built.default.hubspotTools to be defined.'
+        'hubspotTools not found in built module. Expected built.hubspotTools or built.default.hubspotTools to be defined.',
       );
     }
-
     if (!Array.isArray(tools)) {
       throw new Error(
-        `hubspotTools is not an array. Got type: ${typeof tools}, value: ${tools}`
+        `hubspotTools is not an array. Got type: ${typeof tools}, value: ${tools}`,
       );
     }
-
     return tools;
   } catch (error) {
     console.error('Error loading tools from built index:', error);
@@ -78,6 +75,7 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
     console.error('\n❌ Tool name validation failed:');
     errors.forEach((error) => console.error(`  ${error}`));
     console.error(`\nFound ${errors.length} validation error(s).`);
+
     // Show examples of valid names
     console.log('\n✅ Examples of valid tool names:');
     console.log('  - crm_contacts_create');
@@ -96,11 +94,14 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
 function main() {
   console.log('🔍 HubSpot MCP Tool Name Validator');
   console.log('==================================');
+
   const tools = loadHubSpotTools();
   const isValid = validateToolNames(tools);
+
   if (!isValid) {
     process.exit(1);
   }
+
   console.log('\n🎉 Tool name validation passed!');
 }
 
