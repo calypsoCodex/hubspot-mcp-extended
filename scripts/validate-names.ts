@@ -29,20 +29,20 @@ function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
   try {
     const builtIndexPath = join(__dirname, '..', 'build', 'index.js');
     const built = require(builtIndexPath);
-    const tools = built.hubspotTools || (built.default?.hubspotTools);
-    
+    const tools = built.hubspotTools || built.default?.hubspotTools;
+
     if (!tools) {
       throw new Error(
         'hubspotTools not found in built module. Expected built.hubspotTools or built.default.hubspotTools to be defined.'
       );
     }
-    
+
     if (!Array.isArray(tools)) {
       throw new Error(
         `hubspotTools is not an array. Got type: ${typeof tools}, value: ${tools}`
       );
     }
-    
+
     return tools;
   } catch (error) {
     console.error('Error loading tools from built index:', error);
@@ -63,7 +63,9 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
 
     // Check pattern compliance
     if (!NAME_PATTERN.test(name)) {
-      errors.push(`Tool ${i + 1}: "${name}" does not match pattern ^[a-zA-Z0-9_-]{1,64}$`);
+      errors.push(
+        `Tool ${i + 1}: "${name}" does not match pattern ^[a-zA-Z0-9_-]{1,64}$`
+      );
     }
 
     // Check uniqueness
