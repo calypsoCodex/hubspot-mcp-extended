@@ -1,3 +1,4 @@
+<!-- Smoke test: Auto-merge and auto-format CI validation -->
 ![CI/CD](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg) ![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg) ![codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)
 
 > **Note**: Coverage reporting will be available after setting up Codecov token and app integration.
@@ -108,13 +109,13 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubs
 
 To integrate this MCP server with Claude Desktop, you need to add the configuration to your Claude Desktop MCP settings file.
 
-Location of the settings file:
+**Location of the settings file**:
 
-- macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
-- Windows: %APPDATA%/Claude/claude_desktop_config.json
+- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 - Add this configuration to your Claude Desktop MCP settings:
 
-#### **Option 1: Docker Compose (Recommended)**
+#### Option 1: Docker Compose (Recommended)
 
 This method uses the running Docker container:
 
@@ -129,14 +130,14 @@ This method uses the running Docker container:
 }
 ```
 
-**Advantages:**
+**Advantages**:
 
 - ✅ No need for local file paths
 - ✅ Uses the persistent container from `docker compose up -d`
 - ✅ Environment variables already configured
 - ✅ Faster startup (container already running)
 
-#### **Option 2: Docker Run (Alternative)**
+#### Option 2: Docker Run (Alternative)
 
 If you prefer to run without Docker Compose:
 
@@ -161,9 +162,9 @@ If you prefer to run without Docker Compose:
 }
 ```
 
-**Replace** `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
+Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
 
-#### **Option 3: Direct Node.js (Development)**
+#### Option 3: Direct Node.js (Development)
 
 For development or if you prefer not to use Docker:
 
@@ -183,23 +184,23 @@ For development or if you prefer not to use Docker:
 
 ### Important Setup Notes:
 
-**For Docker Compose (Option 1 - Recommended):**
+**For Docker Compose (Option 1 - Recommended)**:
 
 1. ✅ Make sure the Docker container is running: `docker compose ps`
 2. ✅ Container should show status "Up" (not "Restarting")
 3. ✅ Environment variables are automatically loaded from `.env`
 4. ✅ Use exactly `hubspot-mcp-extended` as the container name
 
-**For all configurations:**
+**For all configurations**:
 
 - **Docker Required**: Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
 - **Restart Claude**: Restart Claude Desktop after adding this configuration
 - **Verification**: You can verify the connection by asking Claude to list your HubSpot contacts or companies
-- **Tool Count**: This server provides exactly **71 tools** - if you see fewer tools, check your deployment logs
+- **Tool Count**: This server provides exactly 71 tools - if you see fewer tools, check your deployment logs
 
 ## 🔐 Security
 
-- All sensitive data is stored in .env file (git-ignored)
+- All sensitive data is stored in `.env` file (git-ignored)
 - No hardcoded API keys or secrets
 - Secure environment variable loading
 - Production-grade Docker configuration
@@ -237,7 +238,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 #### "timeout: command not found" (macOS)
 
-- **Status**: ✅ **FIXED** - Deployment script now works natively on macOS
+- **Status**: ✅ FIXED - Deployment script now works natively on macOS
 - **Previous Issue**: Original deployment script required GNU coreutils
 - **Current Solution**: Uses Node.js-based timeout handling for cross-platform compatibility
 
@@ -286,7 +287,7 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 🛠 Available Tools
 
-**This server provides exactly 71 HubSpot tools** across multiple CRM categories:
+This server provides exactly 71 HubSpot tools across multiple CRM categories:
 
 ### Core CRM Objects
 
@@ -305,14 +306,14 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 71 tools.
+See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list of all 71 tools.
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create your feature branch (git checkout -b feature/amazing-feature)
-3. Commit your changes (git commit -m 'Add amazing feature')
-4. Push to the branch (git push origin feature/amazing-feature)
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
 ## 📄 License
@@ -323,6 +324,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - Create an [Issue](https://github.com/your-username/hubspot-mcp-extended/issues) for bug reports
 - Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-extended/issues) for enhancements
-- Check [Documentation](docs) for detailed guides
+- Check [Documentation](docs/) for detailed guides
 
 Built with ❤️ for the AI and automation community
