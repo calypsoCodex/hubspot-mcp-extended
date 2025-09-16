@@ -1,0 +1,76 @@
+name: Auto-merge Dependabot PRs
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-latest
+    if: github.actor == 'dependabot[bot]'
+    steps:
+      - name: Wait for checks to complete
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number
+            });
+            
+            // Wait for required checks to pass
+            let checksPassed = false;
+            let attempts = 0;
+            const maxAttempts = 30; // Wait up to 15 minutes (30 * 30s)
+            
+            while (!checksPassed && attempts < maxAttempts) {
+              const { data: checks } = await github.rest.checks.listForRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: pr.head.sha
+              });
+              
+              const { data: statuses } = await github.rest.repos.listCommitStatusesForRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: pr.head.sha
+              });
+              
+              // Check if all checks are completed and successful
+              const allChecksComplete = checks.check_runs.every(check => 
+                check.status === 'completed' && check.conclusion === 'success'
+              );
+              
+              const allStatusesSuccess = statuses.every(status => 
+                status.state === 'success'
+              );
+              
+              if (allChecksComplete && (statuses.length === 0 || allStatusesSuccess)) {
+                checksPassed = true;
+              } else {
+                attempts++;
+                await new Promise(resolve => setTimeout(resolve, 30000)); // Wait 30 seconds
+              }
+            }
+            
+            if (!checksPassed) {
+              throw new Error('Required checks did not pass within the timeout period');
+            }
+            
+      - name: Enable auto-merge
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.pulls.merge({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              merge_method: 'squash'
+            });
+            
+            console.log('Successfully auto-merged dependabot PR #' + context.issue.number);
