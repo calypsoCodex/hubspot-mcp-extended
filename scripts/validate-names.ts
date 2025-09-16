@@ -4,7 +4,6 @@
  * - Names must match pattern ^[a-zA-Z0-9_-]{1,64}$
  * - Names must be unique
  */
-import { readFileSync } from 'fs';
 import { join } from 'path';
 
 interface Tool {
@@ -25,21 +24,26 @@ interface ToolWithMeta {
 
 const NAME_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
 
-// Load tools from built index.js
+// Load tools from built index.js by requiring the module
 function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
   try {
-    const indexPath = join(__dirname, '..', 'build', 'index.js');
-    const indexContent = readFileSync(indexPath, 'utf-8');
-
-    // Extract hubspotTools array from the built file
-    const match = indexContent.match(/const hubspotTools = (\[[\s\S]*?\]);/);
-    if (!match) {
-      throw new Error('Could not find hubspotTools array in built index.js');
+    const builtIndexPath = join(__dirname, '..', 'build', 'index.js');
+    const built = require(builtIndexPath);
+    const tools = built.hubspotTools || (built.default?.hubspotTools);
+    
+    if (!tools) {
+      throw new Error(
+        'hubspotTools not found in built module. Expected built.hubspotTools or built.default.hubspotTools to be defined.'
+      );
     }
-
-    // Safely evaluate the array
-    const toolsArray = eval(`(${match[1]})`);
-    return toolsArray;
+    
+    if (!Array.isArray(tools)) {
+      throw new Error(
+        `hubspotTools is not an array. Got type: ${typeof tools}, value: ${tools}`
+      );
+    }
+    
+    return tools;
   } catch (error) {
     console.error('Error loading tools from built index:', error);
     console.error('Make sure to run `npm run build` first');
@@ -74,7 +78,6 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
     console.error('\n❌ Tool name validation failed:');
     errors.forEach((error) => console.error(`  ${error}`));
     console.error(`\nFound ${errors.length} validation error(s).`);
-
     // Show examples of valid names
     console.log('\n✅ Examples of valid tool names:');
     console.log('  - crm_contacts_create');
@@ -93,14 +96,11 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
 function main() {
   console.log('🔍 HubSpot MCP Tool Name Validator');
   console.log('==================================');
-
   const tools = loadHubSpotTools();
   const isValid = validateToolNames(tools);
-
   if (!isValid) {
     process.exit(1);
   }
-
   console.log('\n🎉 Tool name validation passed!');
 }
 
