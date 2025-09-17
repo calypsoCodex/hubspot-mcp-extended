@@ -16,60 +16,6 @@ let content = fs.readFileSync(filePath, 'utf8');
 console.log('📋 Current file loaded');
 
 // Function to create shorter deterministic names
-function createShortName(method, endpointTemplate) {
-  const cleanEndpoint = endpointTemplate.replace('https://api.hubapi.com', '');
-  
-  // Extract key components
-  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
-  const version = parts.find(p => p.match(/v\d+/)) || 'v3';
-  const pathSegments = parts.filter(p => !p.match(/v\d+/) && !p.startsWith('{'));
-  
-  // Create a mapping for common long patterns
-  const shortMappings = {
-    'associations': 'assoc',
-    'definitions': 'def',
-    'configurations': 'config',
-    'batch': 'b',
-    'objects': 'obj',
-    'properties': 'props',
-    'schemas': 'schema',
-    'enablement': 'enable',
-    'library': 'lib',
-    'default': 'def'
-  };
-  
-  // Shorten segments
-  const shortSegments = pathSegments.map(segment => {
-    // Apply mappings
-    if (shortMappings[segment]) {
-      return shortMappings[segment];
-    }
-    
-    // Keep first 8 chars for unknowns
-    if (segment.length > 8) {
-      return segment.substring(0, 8);
-    }
-    
-    return segment;
-  }).slice(0, 4); // Limit to 4 segments max
-  
-  // Build short name
-  const methodShort = method.toLowerCase();
-  const versionShort = version;
-  const pathShort = shortSegments.join('_');
-  
-  let shortName = `${methodShort}_${versionShort}_${pathShort}`;
-  
-  // If still too long, truncate further
-  if (shortName.length > 60) {
-    shortName = shortName.substring(0, 60);
-  }
-  
-  // Clean up any trailing underscores
-  shortName = shortName.replace(/_+$/, '');
-  
-  return shortName;
-}
 
 // Update the deterministicName function in the source
 const updatedDeterministicNameFunction = `// Generates deterministic tool names from method and endpoint template
