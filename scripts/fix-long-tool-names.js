@@ -82,7 +82,7 @@ content = content.replace(
 );
 
 // Write the updated file
-fs.writeFileSync(filePath, content);
+// Remove lines 19-72: function createShortName(method, endpointTemplate) { ... }
 
 console.log('✅ Updated deterministicName function with short name logic');
 console.log('🔧 Rebuilding...');
