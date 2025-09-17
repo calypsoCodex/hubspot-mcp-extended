@@ -1,4 +1,5 @@
 <!-- Smoke test: Auto-merge and auto-format CI validation -->
+
 ![CI/CD](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg) ![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg) ![codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)
 
 > **Note**: Coverage reporting will be available after setting up Codecov token and app integration.
@@ -78,9 +79,9 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 docker compose up -d
 ```
 
-**macOS Users**: The deployment script has been optimized for macOS compatibility and will work without requiring additional tools like `timeout`.
+**macOS Users:** The deployment script has been optimized for macOS compatibility and will work without requiring additional tools like `timeout`.
 
-**Deployment Verification**: The script automatically:
+**Deployment Verification:** The script automatically:
 
 - ✅ Builds the TypeScript code
 - ✅ Verifies exactly 71 tools are available
@@ -101,9 +102,9 @@ docker compose logs
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio
 ```
 
-**Important**: The container is configured with `command: ["sleep", "infinity"]` to stay running for `docker exec` access.
+**Important:** The container is configured with `command: ["sleep", "infinity"]` to stay running for docker exec access.
 
-**Expected Status**: Container should show "Up" (not "Restarting"). If restarting, check your `.env` file.
+**Expected Status:** Container should show "Up" (not "Restarting"). If restarting, check your .env file.
 
 ### 4. Connect to Claude Desktop
 
@@ -111,10 +112,10 @@ To integrate this MCP server with Claude Desktop, you need to add the configurat
 
 **Location of the settings file:**
 
-- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%/Claude/claude_desktop_config.json`
 
-- Add this configuration to your Claude Desktop MCP settings:
+**Add this configuration to your Claude Desktop MCP settings:**
 
 #### Option 1: Docker Compose (Recommended)
 
@@ -163,7 +164,7 @@ If you prefer to run without Docker Compose:
 }
 ```
 
-Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
+**Replace** `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
 
 #### Option 3: Direct Node.js (Development)
 
@@ -194,10 +195,10 @@ For development or if you prefer not to use Docker:
 
 **For all configurations:**
 
-- **Docker Required**: Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
-- **Restart Claude**: Restart Claude Desktop after adding this configuration
-- **Verification**: You can verify the connection by asking Claude to list your HubSpot contacts or companies
-- **Tool Count**: This server provides exactly 71 tools - if you see fewer tools, check your deployment logs
+- **Docker Required:** Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
+- **Restart Claude:** Restart Claude Desktop after adding this configuration
+- **Verification:** You can verify the connection by asking Claude to list your HubSpot contacts or companies
+- **Tool Count:** This server provides exactly 71 tools - if you see fewer tools, check your deployment logs
 
 ## 🔐 Security
 
@@ -228,40 +229,40 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 #### "Expected 71 tools, got: 0"
 
-- **Cause**: Missing or invalid `HUBSPOT_ACCESS_TOKEN` OR missing `timeout` on macOS
-- **Solution**: Check your `.env` file and ensure the token is valid; the deploy script now handles macOS without `timeout`
-- **Note**: Server can start without token for tool listing, but API calls require authentication
+- **Cause:** Missing or invalid `HUBSPOT_ACCESS_TOKEN` OR missing timeout on macOS
+- **Solution:** Check your `.env` file and ensure the token is valid; the deploy script now handles macOS without timeout
+- **Note:** Server can start without token for tool listing, but API calls require authentication
 
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 
-- **Cause**: `.env` file uses a different variable name (e.g., `API_KEY_PRIVATE_APPS`)
-- **Solution**: Ensure `.env` contains `HUBSPOT_ACCESS_TOKEN=your-token` exactly
+- **Cause:** `.env` file uses a different variable name (e.g., `API_KEY_PRIVATE_APPS`)
+- **Solution:** Ensure `.env` contains `HUBSPOT_ACCESS_TOKEN=your-token` exactly
 
 #### "timeout: command not found" (macOS)
 
-- **Status**: ✅ **FIXED** - Deployment script now works natively on macOS
-- **Previous Issue**: Original deployment script required GNU coreutils
-- **Current Solution**: Uses Node.js-based timeout handling for cross-platform compatibility
+- **Status:** ✅ **FIXED** - Deployment script now works natively on macOS
+- **Previous Issue:** Original deployment script required GNU coreutils
+- **Current Solution:** Uses Node.js-based timeout handling for cross-platform compatibility
 
 #### "Cannot connect to the Docker daemon"
 
-- **Cause**: Docker Desktop is not running
-- **Solution**: Start Docker Desktop before running `./deploy.sh`
-- **Alternative**: Use direct Node.js configuration (see above)
+- **Cause:** Docker Desktop is not running
+- **Solution:** Start Docker Desktop before running `./deploy.sh`
+- **Alternative:** Use direct Node.js configuration (see above)
 
 #### Container shows "Restarting" status
 
-- **Cause**: Missing or invalid `HUBSPOT_ACCESS_TOKEN` in `.env` file
-- **Solution**: Verify `.env` contains `HUBSPOT_ACCESS_TOKEN=your-actual-token`
-- **Fix**: Run `docker compose down && docker compose up -d` after fixing `.env`
-- **Expected**: Container should show "Up" status for `docker exec` to work
+- **Cause:** Missing or invalid `HUBSPOT_ACCESS_TOKEN` in `.env` file
+- **Solution:** Verify `.env` contains `HUBSPOT_ACCESS_TOKEN=your-actual-token`
+- **Fix:** Run `docker compose down && docker compose up -d` after fixing `.env`
+- **Expected:** Container should show "Up" status for docker exec to work
 
 #### "Tool count mismatch"
 
-- **Expected**: Exactly 71 tools should be available
-- **Debug**: Check deployment logs for JSON parsing errors
-- **Verify Local**: Run `npm run build && node build/index.js --stdio` manually
-- **Verify Docker**: Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
+- **Expected:** Exactly 71 tools should be available
+- **Debug:** Check deployment logs for JSON parsing errors
+- **Verify Local:** Run `npm run build && node build/index.js --stdio` manually
+- **Verify Docker:** Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
 
 ### Development Mode
 
@@ -281,10 +282,10 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 📚 Documentation
 
-- [API Coverage](docs/API_COVERAGE.md) - Complete list of supported HubSpot APIs
-- [Security Guide](docs/SECURITY.md) - Security configuration and best practices
-- [Technical Guide](docs/TECHNICAL_GUIDE.md) - Architecture and technical details
-- [Build Guide](BUILD_SUCCESS_GUIDE.md) - Detailed build and deployment information
+- [API Coverage](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/API_COVERAGE.md) - Complete list of supported HubSpot APIs
+- [Security Guide](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/SECURITY.md) - Security configuration and best practices
+- [Technical Guide](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/TECHNICAL_GUIDE.md) - Architecture and technical details
+- [Build Guide](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/BUILD_SUCCESS_GUIDE.md) - Detailed build and deployment information
 
 ## 🛠 Available Tools
 
@@ -307,7 +308,7 @@ This server provides exactly 71 HubSpot tools across multiple CRM categories:
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list of all 71 tools.
+See [Tool Manifest](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/TOOL_MANIFEST.md) for the complete list of all 71 tools.
 
 ## 🤝 Contributing
 
@@ -319,14 +320,14 @@ See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list of all 71 tools
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/LICENSE) file for details.
 
 ## 🆘 Support
 
 - Create an [Issue](https://github.com/your-username/hubspot-mcp-extended/issues) for bug reports
 - Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-extended/issues) for enhancements
-- Check [Documentation](docs) for detailed guides
+- Check [Documentation](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs) for detailed guides
+
+---
 
 Built with ❤️ for the AI and automation community
-
-<!-- CI refreshed: September 17, 2025, 3:38 PM CEST -->
