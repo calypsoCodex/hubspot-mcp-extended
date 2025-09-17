@@ -1,26 +1,19 @@
 #!/usr/bin/env node
-
 const fs = require('fs');
-
-console.log('🚀 Generando herramientas MCP desde especificación OpenAPI...');
-
+console.log('🚀 Generating MCP tools from OpenAPI specification...');
 const INPUT_SPEC_PATH = 'hubspot-crm-extended-spec.json';
-
 if (!fs.existsSync(INPUT_SPEC_PATH)) {
-  console.error(`❌ Error: No se encontró el archivo ${INPUT_SPEC_PATH}`);
-  console.error('   Ejecuta primero: node scripts/combine-crm-extended.js');
+  console.error(`❌ Error: File not found: ${INPUT_SPEC_PATH}`);
+  console.error('   Run first: node scripts/combine-crm-extended.js');
   process.exit(1);
 }
-
 const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, 'utf8'));
-
-console.log(`📋 Especificación cargada: ${INPUT_SPEC_PATH}`);
+console.log(`📋 Specification loaded: ${INPUT_SPEC_PATH}`);
 console.log(`📊 Total paths: ${Object.keys(spec.paths).length}`);
 
-// Generar herramientas desde paths
+// Generate tools from paths
 const tools = [];
 let toolCount = 0;
-
 for (const [path, methods] of Object.entries(spec.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
     if (['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) {
@@ -37,35 +30,33 @@ for (const [path, methods] of Object.entries(spec.paths)) {
     }
   }
 }
+console.log(`✅ ${toolCount} tools generated`);
 
-console.log(`✅ ${toolCount} herramientas generadas`);
-
-// Generar función para determinar nombre de herramienta
-
+// Generate function to determine input schema
 function generateInputSchema(operation, path) {
   const properties = {};
   const required = [];
   
-  // Extraer parámetros del path
+  // Extract path parameters
   const pathParams = path.match(/{(\w+)}/g);
   if (pathParams) {
     pathParams.forEach(param => {
       const paramName = param.slice(1, -1);
       properties[paramName] = {
         type: 'string',
-        description: `Parámetro ${paramName} del path`
+        description: `Path parameter ${paramName}`
       };
       required.push(paramName);
     });
   }
   
-  // Parámetros de query desde la operación
+  // Query parameters from operation
   if (operation.parameters) {
     operation.parameters.forEach(param => {
       if (param.in === 'query') {
         properties[param.name] = {
           type: param.schema?.type || 'string',
-          description: param.description || `Parámetro ${param.name}`
+          description: param.description || `Parameter ${param.name}`
         };
         if (param.required) {
           required.push(param.name);
@@ -74,11 +65,11 @@ function generateInputSchema(operation, path) {
     });
   }
   
-  // Body para POST/PUT/PATCH
+  // Body for POST/PUT/PATCH
   if (['POST', 'PUT', 'PATCH'].includes(operation.method?.toUpperCase())) {
     properties.body = {
       type: 'object',
-      description: 'Datos del body de la petición'
+      description: 'Request body data'
     };
     if (!required.includes('body')) {
       required.push('body');
@@ -92,7 +83,7 @@ function generateInputSchema(operation, path) {
   };
 }
 
-// Generar código TypeScript para src/index.ts
+// Generate TypeScript code for src/index.ts
 const toolsCode = tools.map((tool, index) => `  {
     method: '${tool.method}',
     endpointTemplate: '${tool.endpointTemplate}',
@@ -134,19 +125,6 @@ interface ToolRaw {
   inputSchema: any;
 }
 
-// Generates deterministic tool names from method and endpoint template
-function deterministicName(method: string, endpointTemplate: string): string {
-  // Remove API base URL if present
-  const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-
-  // Extract meaningful operation name from endpoint
-  const parts = cleanEndpoint.split('/');
-  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-
-  // Combine method and operation for deterministic naming
-  return \`\${method.toLowerCase()}-\${cleanEndpoint}_\${operation}\`;
-}
-
 // Define all HubSpot tools with raw metadata
 const toolsRaw: ToolRaw[] = [
 ${toolsCode}
@@ -164,7 +142,7 @@ interface HubSpotTool {
 }
 
 const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
-  name: deterministicName(tool.method, tool.endpointTemplate),
+  name: generateToolName(tool.method, tool.endpointTemplate),
   description: tool.description,
   inputSchema: tool.inputSchema,
   meta: {
@@ -173,10 +151,20 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
   },
 }));
 
+// Generate deterministic tool names from method and endpoint template
+function generateToolName(method: string, endpointTemplate: string): string {
+  // Remove API base URL if present
+  const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
+  // Extract meaningful operation name from endpoint
+  const parts = cleanEndpoint.split('/');
+  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
+  // Combine method and operation for deterministic naming
+  return \`\${method.toLowerCase()}-\${cleanEndpoint}_\${operation}\`;
+}
+
 // Function to substitute path parameters in endpoint template
 function substituteEndpoint(template: string, params: Record<string, any>): string {
   let endpoint = template;
-
   // Replace path parameters like {objectType}, {objectId}, etc.
   Object.keys(params).forEach((key) => {
     const placeholder = \`{\${key}}\`;
@@ -184,7 +172,6 @@ function substituteEndpoint(template: string, params: Record<string, any>): stri
       endpoint = endpoint.replace(new RegExp(placeholder, 'g'), params[key]);
     }
   });
-
   return endpoint;
 }
 
@@ -262,7 +249,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     // Make the API request
     const response = await axios(config);
-
     return {
       content: [
         {
@@ -310,12 +296,11 @@ if (require.main === module) {
 }
 
 // Export for validation script
-export { toolsRaw, deterministicName, hubspotTools };
+export { toolsRaw, hubspotTools };
 `;
 
-// Escribir el archivo index.ts
+// Write the index.ts file
 fs.writeFileSync('src/index.ts', newIndexContent);
-
-console.log('✅ Archivo src/index.ts generado exitosamente');
-console.log(`📊 Total herramientas implementadas: ${toolCount}`);
-console.log('🔧 Ahora ejecuta: npm run build && npm run test');
+console.log('✅ src/index.ts file generated successfully');
+console.log(`📊 Total tools implemented: ${toolCount}`);
+console.log('🔧 Now run: npm run build && npm run test');
