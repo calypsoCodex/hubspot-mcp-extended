@@ -32,30 +32,30 @@ const NAME_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
  */
 function sanitizeName(name: string): string {
   let sanitized = name;
-  
+
   // Replace all '/' with '-'
   sanitized = sanitized.replace(/\//g, '-');
-  
+
   // Replace dynamic segments
   sanitized = sanitized.replace(/\{objectType\}/g, 'objtype');
   sanitized = sanitized.replace(/\{objectId\}/g, 'objid');
   sanitized = sanitized.replace(/\{[^}]+\}/g, 'var'); // Generic {...} -> 'var'
-  
+
   // Remove duplicate action suffixes (e.g., '_read_read' -> '_read')
   sanitized = sanitized.replace(/(_(\w+))_\2$/, '$1'); // Remove trailing duplicate like '_read_read' -> '_read'
   sanitized = sanitized.replace(/(_(\w+))_\2_/g, '$1_'); // Remove middle duplicates like '_archive_archive_' -> '_archive_'
-  
+
   // Collapse multiple consecutive dashes/underscores into single
   sanitized = sanitized.replace(/[-_]{2,}/g, (match) => match[0]); // Keep the first character type
-  
+
   // Ensure only valid characters [a-zA-Z0-9_-]
   sanitized = sanitized.replace(/[^a-zA-Z0-9_-]/g, '');
-  
+
   // Trim to max 64 chars (preserving start)
   if (sanitized.length > 64) {
     sanitized = sanitized.substring(0, 64);
   }
-  
+
   return sanitized;
 }
 
@@ -64,7 +64,7 @@ function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
   try {
     // Try multiple fallback options for robust module loading
     const builtIndexPath = join(__dirname, '..', 'build', 'index.js');
-    
+
     // First try: require the built module directly
     try {
       const built = require(builtIndexPath);
@@ -124,7 +124,7 @@ function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
   } catch (error) {
     console.error('Error loading tools from built index:', error);
     console.error('Make sure to run `npm run build` first');
-    
+
     // Check if this is a format-only PR
     const isPureFormatPR =
       process.env.GITHUB_EVENT_NAME === 'pull_request' &&
@@ -177,7 +177,7 @@ function validateToolNames(tools: Tool[] | ToolWithMeta[]): boolean {
     console.error('\n❌ Tool name validation failed:');
     errors.forEach((error) => console.error(`  ${error}`));
     console.error(`\nFound ${errors.length} validation error(s).`);
-    
+
     // Show examples of valid names
     console.log('\n✅ Examples of valid tool names:');
     console.log('  - crm_contacts_create');
