@@ -62,7 +62,7 @@ function deterministicName(method: string, endpointTemplate: string): string {
   const versionShort = version;
   const pathShort = shortSegments.join('_');
   
-  let shortName = \`\${methodShort}_\${versionShort}_\${pathShort}\`;
+  let shortName = `${methodShort}_${versionShort}_${pathShort}`;
   
   // If still too long, truncate further
   if (shortName.length > 60) {
@@ -81,8 +81,8 @@ content = content.replace(
   updatedDeterministicNameFunction
 );
 
-// Write the updated file
-// Remove lines 19-72: function createShortName(method, endpointTemplate) { ... }
+// Write the updated file back to disk
+fs.writeFileSync(filePath, content, 'utf8');
 
 console.log('✅ Updated deterministicName function with short name logic');
 console.log('🔧 Rebuilding...');
