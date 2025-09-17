@@ -35,7 +35,18 @@ jobs:
         run: npm run test:coverage
       - name: Build project
         run: npm run build
+      - name: Set PR context
+        id: pr_context
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "is_pr=true" >> $GITHUB_OUTPUT
+            echo "Running on PR: detected pull request"
+          else
+            echo "is_pr=false" >> $GITHUB_OUTPUT
+            echo "Running on push: detected direct push"
+          fi
       - name: Detect changed files
+        if: steps.pr_context.outputs.is_pr == 'true'
         id: changes
         uses: actions/github-script@v7
         with:
@@ -47,7 +58,7 @@ jobs:
             });
             
             const codePatterns = [
-              /^src\//,
+              /^src\//, 
               /^scripts\//,
               /^package\.json$/,
               /^package-lock\.json$/,
@@ -61,8 +72,11 @@ jobs:
             
             core.setOutput('changed_code', changedCode.toString());
             console.log(`Changed code files detected: ${changedCode}`);
-      - name: Validate tool names
-        if: steps.changes.outputs.changed_code == 'true'
+      - name: Validate tool names (PR)
+        if: steps.pr_context.outputs.is_pr == 'true' && steps.changes.outputs.changed_code == 'true'
+        run: npm run validate:names
+      - name: Validate tool names (push)
+        if: steps.pr_context.outputs.is_pr == 'false'
         run: npm run validate:names
       - name: Upload coverage reports
         uses: codecov/codecov-action@v4
