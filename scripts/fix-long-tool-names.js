@@ -22,12 +22,12 @@ const updatedDeterministicNameFunction = `// Generates deterministic tool names 
 function deterministicName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-  
+ 
   // For long names, use abbreviated format
   const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
   const version = parts.find(p => p.match(/v\\d+/)) || 'v3';
   const pathSegments = parts.filter(p => !p.match(/v\\d+/) && !p.startsWith('{'));
-  
+ 
   // Create a mapping for common long patterns
   const shortMappings: Record<string, string> = {
     'associations': 'assoc',
@@ -41,37 +41,37 @@ function deterministicName(method: string, endpointTemplate: string): string {
     'library': 'lib',
     'default': 'def'
   };
-  
+ 
   // Shorten segments
   const shortSegments = pathSegments.map(segment => {
     // Apply mappings
     if (shortMappings[segment]) {
       return shortMappings[segment];
     }
-    
+ 
     // Keep first 8 chars for unknowns
     if (segment.length > 8) {
       return segment.substring(0, 8);
     }
-    
+ 
     return segment;
   }).slice(0, 4); // Limit to 4 segments max
-  
+ 
   // Build short name
   const methodShort = method.toLowerCase();
   const versionShort = version;
   const pathShort = shortSegments.join('_');
-  
-  let shortName = `${methodShort}_${versionShort}_${pathShort}`;
-  
+ 
+  let shortName = \`\${methodShort}_\${versionShort}_\${pathShort}\`;
+ 
   // If still too long, truncate further
   if (shortName.length > 60) {
     shortName = shortName.substring(0, 60);
   }
-  
+ 
   // Clean up any trailing underscores
   shortName = shortName.replace(/_+$/, '');
-  
+ 
   return shortName;
 }`;
 
@@ -81,10 +81,17 @@ content = content.replace(
   updatedDeterministicNameFunction
 );
 
-// Write the updated file back to disk
-fs.writeFileSync(filePath, content, 'utf8');
+// Write the updated file back to disk using atomic write pattern
+const tmpFile = filePath + '.tmp';
+try {
+  fs.writeFileSync(tmpFile, content, 'utf8');
+  fs.renameSync(tmpFile, filePath);
+  console.log('✅ Updated deterministicName function with short name logic');
+} catch (error) {
+  console.error('❌ Error writing file:', error.message);
+  process.exit(1);
+}
 
-console.log('✅ Updated deterministicName function with short name logic');
 console.log('🔧 Rebuilding...');
 
 // Rebuild the project
