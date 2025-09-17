@@ -1,7 +1,7 @@
 {
   "name": "hubspot-mcp-extended",
   "version": "1.0.0",
-  "description": "HubSpot MCP Extended Server - Professional alternative to basic HubSpot MCP with 71 comprehensive tools for complete CRM integration",
+  "description": "HubSpot MCP Extended Server - Professional alternative to basic HubSpot MCP with 95 comprehensive tools for complete CRM integration",
   "private": true,
   "main": "build/index.js",
   "files": [
@@ -29,6 +29,7 @@
     "axios": "^1.9.0",
     "dotenv": "^16.4.5",
     "json-schema-to-zod": "^2.6.1",
+    "openapi-mcp-generator": "^3.2.0",
     "zod": "^3.24.3"
   },
   "devDependencies": {

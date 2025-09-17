@@ -6,12 +6,12 @@
 
 # HubSpot MCP Extended
 
-A secure, production-ready Model Context Protocol (MCP) server with 71 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
+A secure, production-ready Model Context Protocol (MCP) server with 95 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
 
 ## 🆕 Recent Improvements
 
 - ✅ **Fixed macOS Compatibility**: Deployment script now works natively on macOS without requiring GNU coreutils
-- ✅ **Complete Tool Implementation**: All 71 HubSpot tools are now fully implemented and verified
+- ✅ **Complete Tool Implementation**: All 95 HubSpot tools are now fully implemented and verified
 - ✅ **Docker Compose Integration**: Optimized for persistent container with `docker exec` access
 - ✅ **Enhanced Deployment Verification**: Automatic validation of tool count and JSON response integrity
 - ✅ **Improved Error Handling**: Graceful handling of missing environment variables during deployment
@@ -19,7 +19,7 @@ A secure, production-ready Model Context Protocol (MCP) server with 71 comprehen
 
 ## 🚀 Features
 
-- **71 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, and more
+- **95 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, and more
 - **Docker Support** - Containerized deployment for consistent environments
 - **Security First** - Environment variable-based configuration, no hardcoded secrets
 - **Production Ready** - Comprehensive error handling, logging, and testing
