@@ -5,10 +5,10 @@ This document provides a comprehensive overview of all available API tools in th
 ## Summary
 
 - **Total Services**: 1 (Monolithic Architecture)
-- **Total API Tools**: 78
+- **Total API Tools**: 95
 - **Service Type**: Extended CRM + Basic CMS functionality
 
-## HubSpot MCP Extended Service (78 tools)
+## HubSpot MCP Extended Service (95 tools)
 
 The service provides comprehensive access to HubSpot's API including CRM operations, content management, and advanced features in a single containerized MCP server.
 

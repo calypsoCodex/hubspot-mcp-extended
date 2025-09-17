@@ -36,13 +36,57 @@ interface ToolRaw {
 function deterministicName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-
-  // Extract meaningful operation name from endpoint
-  const parts = cleanEndpoint.split('/');
-  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-
-  // Combine method and operation for deterministic naming
-  return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
+  
+  // For long names, use abbreviated format
+  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
+  const version = parts.find(p => p.match(/v\d+/)) || 'v3';
+  const pathSegments = parts.filter(p => !p.match(/v\d+/) && !p.startsWith('{'));
+  
+  // Create a mapping for common long patterns
+  const shortMappings: Record<string, string> = {
+    'associations': 'assoc',
+    'definitions': 'def', 
+    'configurations': 'config',
+    'batch': 'b',
+    'objects': 'obj',
+    'properties': 'props',
+    'schemas': 'schema',
+    'enablement': 'enable',
+    'library': 'lib',
+    'default': 'def'
+  };
+  
+  // Shorten segments
+  const shortSegments = pathSegments.map(segment => {
+    // Apply mappings
+    if (shortMappings[segment]) {
+      return shortMappings[segment];
+    }
+    
+    // Keep first 8 chars for unknowns
+    if (segment.length > 8) {
+      return segment.substring(0, 8);
+    }
+    
+    return segment;
+  }).slice(0, 4); // Limit to 4 segments max
+  
+  // Build short name
+  const methodShort = method.toLowerCase();
+  const versionShort = version;
+  const pathShort = shortSegments.join('_');
+  
+  let shortName = `${methodShort}_${versionShort}_${pathShort}`;
+  
+  // If still too long, truncate further
+  if (shortName.length > 60) {
+    shortName = shortName.substring(0, 60);
+  }
+  
+  // Clean up any trailing underscores
+  shortName = shortName.replace(/_+$/, '');
+  
+  return shortName;
 }
 
 // Define all HubSpot tools with raw metadata
@@ -1928,15 +1972,32 @@ interface HubSpotTool {
   };
 }
 
-const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
-  name: deterministicName(tool.method, tool.endpointTemplate),
-  description: tool.description,
-  inputSchema: tool.inputSchema,
-  meta: {
-    method: tool.method,
-    endpointTemplate: tool.endpointTemplate,
-  },
-}));
+const hubspotTools: HubSpotTool[] = (() => {
+  const tools: HubSpotTool[] = [];
+  const nameCount: Record<string, number> = {};
+  
+  return toolsRaw.map((tool) => {
+    let baseName = deterministicName(tool.method, tool.endpointTemplate);
+    
+    // Handle duplicates by adding suffix
+    if (nameCount[baseName]) {
+      nameCount[baseName]++;
+      baseName = `${baseName}_${nameCount[baseName]}`;
+    } else {
+      nameCount[baseName] = 1;
+    }
+    
+    return {
+      name: baseName,
+      description: tool.description,
+      inputSchema: tool.inputSchema,
+      meta: {
+        method: tool.method,
+        endpointTemplate: tool.endpointTemplate,
+      },
+    };
+  });
+})();
 
 // Function to substitute path parameters in endpoint template
 function substituteEndpoint(template: string, params: Record<string, any>): string {

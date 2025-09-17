@@ -302,6 +302,73 @@ As a reviewer, check for:
 - **Security Issues** - Email [security@calypso.top](mailto:security@calypso.top)
 - **Documentation** - Check the `/docs` directory
 
+## Tool Regeneration
+
+### When to Regenerate Tools
+
+If HubSpot updates their APIs or you need to add new endpoints, follow these steps to regenerate the complete tool set:
+
+1. **Update HubSpot Specifications**
+   ```bash
+   rm -rf hubspot-specs
+   git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
+   ```
+
+2. **Run Generation Pipeline**
+   ```bash
+   # Step 1: Combine base specifications
+   node scripts/combine-crm-complete.js
+   
+   # Step 2: Add extended specifications  
+   node scripts/combine-crm-extended.js
+   
+   # Step 3: Generate tools from combined spec
+   node scripts/generate-tools-from-spec.js
+   
+   # Step 4: Fix long tool names
+   node scripts/fix-long-tool-names.js
+   ```
+
+3. **Verify and Test**
+   ```bash
+   npm run build
+   npm run test
+   ./deploy.sh --allow-non-main
+   ```
+
+4. **Update Documentation**
+   ```bash
+   # Regenerate tool manifest
+   node scripts/generate-tool-manifest.js
+   ```
+
+### Current Tool Count
+
+The project currently exposes **95 HubSpot tools**. If your regeneration produces a different number:
+
+1. Check if HubSpot has added/removed API endpoints
+2. Verify all specification files are properly included
+3. Update `deploy.sh` expectations if the count legitimately changed
+4. Update all documentation to reflect the new count
+
+### Testing Tool Changes
+
+After regeneration, always run the complete test suite:
+
+```bash
+# Schema and name validation
+node test-schemas.js
+
+# Tool call functionality  
+node test-real-tool-call.js
+
+# URL construction logic
+node test-url-construction.js
+
+# Full deployment test
+./deploy.sh --allow-non-main
+```
+
 ## License
 
 By contributing, you agree that your contributions will be licensed under the MIT License.
