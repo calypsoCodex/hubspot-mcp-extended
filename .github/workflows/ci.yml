@@ -35,7 +35,34 @@ jobs:
         run: npm run test:coverage
       - name: Build project
         run: npm run build
+      - name: Detect changed files
+        id: changes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number
+            });
+            
+            const codePatterns = [
+              /^src\//,
+              /^scripts\//,
+              /^package\.json$/,
+              /^package-lock\.json$/,
+              /^tsconfig.*\.json$/,
+              /^jest\.config\./
+            ];
+            
+            const changedCode = files.some(file => 
+              codePatterns.some(pattern => pattern.test(file.filename))
+            );
+            
+            core.setOutput('changed_code', changedCode.toString());
+            console.log(`Changed code files detected: ${changedCode}`);
       - name: Validate tool names
+        if: steps.changes.outputs.changed_code == 'true'
         run: npm run validate:names
       - name: Upload coverage reports
         uses: codecov/codecov-action@v4
