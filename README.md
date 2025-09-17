@@ -1,5 +1,4 @@
 <!-- Smoke test: Auto-merge and auto-format CI validation -->
-
 ![CI/CD](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg) ![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg) ![codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)
 
 > **Note**: Coverage reporting will be available after setting up Codecov token and app integration.
@@ -62,12 +61,12 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 
 **NOT** `API_KEY_PRIVATE_APPS` or any other variable name.
 
-**Get your HubSpot token**:
+**Get your HubSpot token:**
 
 1. Go to HubSpot Developer Account → Private Apps
 2. Create a new private app with required scopes (Contacts, Companies, Deals, etc.)
 3. Copy the access token
-4. Paste it in your `.env` file
+4. Paste it in your .env file
 
 ### 3. Deploy
 
@@ -89,7 +88,7 @@ docker compose up -d
 - ✅ Builds the Docker image
 - ✅ Tests the Docker container
 
-**After successful deployment**:
+**After successful deployment:**
 
 ```bash
 # Verify the container is running (should show "Up" status)
@@ -110,10 +109,11 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubs
 
 To integrate this MCP server with Claude Desktop, you need to add the configuration to your Claude Desktop MCP settings file.
 
-**Location of the settings file**:
+**Location of the settings file:**
 
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
+
 - Add this configuration to your Claude Desktop MCP settings:
 
 #### Option 1: Docker Compose (Recommended)
@@ -131,7 +131,7 @@ This method uses the running Docker container:
 }
 ```
 
-**Advantages**:
+**Advantages:**
 
 - ✅ No need for local file paths
 - ✅ Uses the persistent container from `docker compose up -d`
@@ -185,14 +185,14 @@ For development or if you prefer not to use Docker:
 
 ### Important Setup Notes:
 
-**For Docker Compose (Option 1 - Recommended)**:
+**For Docker Compose (Option 1 - Recommended):**
 
 1. ✅ Make sure the Docker container is running: `docker compose ps`
 2. ✅ Container should show status "Up" (not "Restarting")
 3. ✅ Environment variables are automatically loaded from `.env`
 4. ✅ Use exactly `hubspot-mcp-extended` as the container name
 
-**For all configurations**:
+**For all configurations:**
 
 - **Docker Required**: Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
 - **Restart Claude**: Restart Claude Desktop after adding this configuration
@@ -239,7 +239,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 #### "timeout: command not found" (macOS)
 
-- **Status**: ✅ FIXED - Deployment script now works natively on macOS
+- **Status**: ✅ **FIXED** - Deployment script now works natively on macOS
 - **Previous Issue**: Original deployment script required GNU coreutils
 - **Current Solution**: Uses Node.js-based timeout handling for cross-platform compatibility
 
@@ -325,6 +325,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - Create an [Issue](https://github.com/your-username/hubspot-mcp-extended/issues) for bug reports
 - Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-extended/issues) for enhancements
-- Check [Documentation](docs/) for detailed guides
+- Check [Documentation](docs) for detailed guides
 
 Built with ❤️ for the AI and automation community
+
+<!-- CI refreshed: September 17, 2025, 3:38 PM CEST -->
