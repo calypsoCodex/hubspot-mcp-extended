@@ -88,7 +88,7 @@ function loadHubSpotTools(): Tool[] | ToolWithMeta[] {
     }
 
     throw new Error(
-      'hubspotTools not found in any built module. Expected built.hubspotTools or built.default.hubspotTools to be defined.',
+      'hubspotTools not found in any built module. Expected built.hubspotTools or built.default.hubspotTools to be defined.'
     );
   } catch (error) {
     console.error('Error loading tools from built index:', error);
