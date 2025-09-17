@@ -72,7 +72,7 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 ### 3. Deploy
 
 ```bash
-# Build and verify the MCP server (includes 71 tools verification)
+# Build and verify the MCP server (includes 95 tools verification)
 ./deploy.sh
 
 # If deployment completes successfully, start with Docker Compose
@@ -84,7 +84,7 @@ docker compose up -d
 **Deployment Verification:** The script automatically:
 
 - ✅ Builds the TypeScript code
-- ✅ Verifies exactly 71 tools are available
+- ✅ Verifies exactly 95 tools are available
 - ✅ Tests the MCP server locally
 - ✅ Builds the Docker image
 - ✅ Tests the Docker container
@@ -95,7 +95,7 @@ docker compose up -d
 # Verify the container is running (should show "Up" status)
 docker compose ps
 
-# Check logs (should show "71 tools")
+# Check logs (should show "95 tools")
 docker compose logs
 
 # Test the MCP server through Docker exec
@@ -195,10 +195,10 @@ For development or if you prefer not to use Docker:
 
 **For all configurations:**
 
-- **Docker Required:** Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
-- **Restart Claude:** Restart Claude Desktop after adding this configuration
-- **Verification:** You can verify the connection by asking Claude to list your HubSpot contacts or companies
-- **Tool Count:** This server provides exactly 71 tools - if you see fewer tools, check your deployment logs
+- **Docker Required**: Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
+- **Restart Claude**: Restart Claude Desktop after adding this configuration
+- **Verification**: You can verify the connection by asking Claude to list your HubSpot contacts or companies
+- **Tool Count**: This server provides exactly **95 tools** - if you see fewer tools, check your deployment logs
 
 ## 🔐 Security
 
@@ -216,7 +216,7 @@ npm test
 # Run integration tests
 npm run test:integration
 
-# Test MCP server locally (verify 71 tools)
+# Test MCP server locally (verify 95 tools)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 
 # Test Docker deployment
@@ -227,7 +227,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 ### Common Issues
 
-#### "Expected 71 tools, got: 0"
+#### "Expected 95 tools, got: 0"
 
 - **Cause:** Missing or invalid `HUBSPOT_ACCESS_TOKEN` OR missing timeout on macOS
 - **Solution:** Check your `.env` file and ensure the token is valid; the deploy script now handles macOS without timeout
@@ -259,10 +259,10 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 #### "Tool count mismatch"
 
-- **Expected:** Exactly 71 tools should be available
-- **Debug:** Check deployment logs for JSON parsing errors
-- **Verify Local:** Run `npm run build && node build/index.js --stdio` manually
-- **Verify Docker:** Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
+- **Expected**: Exactly 95 tools should be available
+- **Debug**: Check deployment logs for JSON parsing errors
+- **Verify Local**: Run `npm run build && node build/index.js --stdio` manually
+- **Verify Docker**: Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
 
 ### Development Mode
 
@@ -289,7 +289,7 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 🛠 Available Tools
 
-This server provides exactly 71 HubSpot tools across multiple CRM categories:
+**This server provides exactly 95 HubSpot tools** across multiple CRM categories:
 
 ### Core CRM Objects
 
@@ -308,7 +308,39 @@ This server provides exactly 71 HubSpot tools across multiple CRM categories:
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/TOOL_MANIFEST.md) for the complete list of all 71 tools.
+See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 95 tools.
+
+## 🔄 Tool Regeneration
+
+This server's tools are automatically generated from HubSpot's official OpenAPI specifications. To regenerate tools when HubSpot updates their APIs:
+
+### Quick Regeneration
+```bash
+npm run regenerate:all
+```
+
+### Manual Step-by-Step
+```bash
+# 1. Update HubSpot specs (if needed)
+rm -rf hubspot-specs
+git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
+
+# 2. Generate tools
+npm run regenerate:specs
+npm run regenerate:tools  
+
+# 3. Test and verify
+npm run test:tools
+./deploy.sh --allow-non-main
+
+# 4. Update documentation
+npm run regenerate:manifest
+```
+
+### Current Status
+- **Tools**: 95 (regenerated 2024-09-17)
+- **Source**: HubSpot official OpenAPI specs
+- **Compatibility**: Claude Desktop (names < 64 chars)
 
 ## 🤝 Contributing
 

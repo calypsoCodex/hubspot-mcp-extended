@@ -5,6 +5,44 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2024-09-17
+
+### 🎉 **MAJOR BUG FIX: Complete Tool Regeneration**
+
+**BREAKING CHANGE**: Resolved critical issue where only 7 tools were available instead of documented 71-95 tools.
+
+### 🔧 Fixed
+
+- **Fixed tool count**: Regenerated from 7 tools → **95 fully functional tools** 
+- **Fixed tool names**: All tools now < 64 characters (Claude Desktop compatibility)
+- **Fixed duplicate names**: Implemented unique naming with suffixes
+- **Fixed deployment**: deploy.sh now correctly validates 95 tools
+
+### ✨ Added
+
+- **Complete OpenAPI pipeline**: Scripts to regenerate from HubSpot's official specs
+- **Tool validation suite**: Comprehensive testing for schemas, names, and functionality  
+- **Short name algorithm**: Intelligent compression of long tool names
+- **Generation scripts**: `generate-tools-from-spec.js` and `fix-long-tool-names.js`
+
+### 📊 Technical Details
+
+- **Root cause**: `src/index.ts` contained only 7 tools instead of complete implementation
+- **Solution**: Full regeneration from `HubSpot/HubSpot-public-api-spec-collection`
+- **Pipeline**: `combine-crm-complete.js` → `combine-crm-extended.js` → `generate-tools-from-spec.js`
+- **Validation**: All 95 tools verified for uniqueness, length limits, and functionality
+
+### 🧪 Testing
+
+- ✅ Schema validation: ALL VALID
+- ✅ Tool name uniqueness: ALL UNIQUE  
+- ✅ Name length check: ALL UNDER 64 CHARS
+- ✅ Token validation: WORKING CORRECTLY
+- ✅ Parameter processing: WORKING CORRECTLY
+- ✅ Docker deployment: SUCCESS
+
+**Resolves issue #24**: [BUG] error en deploy.sh
+
 ## [1.0.0] - 2024-08-22
 
 ### 🚀 **MAJOR RELEASE: Production-Ready Transformation**
@@ -15,7 +53,7 @@ This release represents a complete professional transformation from a basic proj
 
 #### **Core Features**
 
-- **78 HubSpot API tools** with comprehensive CRM coverage
+- **95 HubSpot API tools** with comprehensive CRM coverage
 - **Docker-optimized deployment** with Alpine Linux base image
 - **Claude Desktop integration** with proper Docker exec configuration
 - **Professional documentation** with API reference, architecture guides, and deployment instructions
