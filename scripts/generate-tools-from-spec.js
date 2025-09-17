@@ -41,23 +41,6 @@ for (const [path, methods] of Object.entries(spec.paths)) {
 console.log(`✅ ${toolCount} herramientas generadas`);
 
 // Generar función para determinar nombre de herramienta
-function deterministicName(method, endpointTemplate) {
-  const cleanEndpoint = endpointTemplate.replace('https://api.hubapi.com', '');
-  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
-  
-  // Tomar version, recurso y acción
-  const version = parts.find(p => p.match(/v\d+/)) || '';
-  const resource = parts.find(p => !p.match(/v\d+/) && !p.startsWith('{')) || '';
-  const action = parts[parts.length - 1] || '';
-  
-  // Crear nombre limpio
-  let name = `${method.toLowerCase()}-${cleanEndpoint}`;
-  if (action && !action.startsWith('{')) {
-    name += `_${action}`;
-  }
-  
-  return name;
-}
 
 function generateInputSchema(operation, path) {
   const properties = {};
