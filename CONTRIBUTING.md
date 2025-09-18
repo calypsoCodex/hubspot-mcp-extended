@@ -36,6 +36,7 @@ Before contributing, ensure you have the following installed:
    ```
 
 4. **Build the Project**
+
    ```bash
    npm run build
    ```
@@ -86,7 +87,7 @@ If gitleaks detects potential secrets:
 
 1. **Review the findings** - Check if it's a real secret or false positive
 2. **Remove real secrets** - Never commit actual credentials
-3. **Use environment variables** - Store secrets in `.env` files (git-ignored)
+3. **Use environment variables** - Store secrets in .env files (git-ignored)
 4. **Use placeholders** - Replace with examples like `your-api-key-here`
 5. **Update .gitleaks.toml** - If needed, add legitimate exceptions
 
@@ -126,7 +127,7 @@ We use ESLint with TypeScript support. Key rules:
 - No unused variables or imports
 - Consistent naming conventions (camelCase for variables, PascalCase for classes)
 - Proper error handling with try/catch blocks
-- **No hardcoded secrets or API keys** (enforced by pre-commit hooks)
+- No hardcoded secrets or API keys (enforced by pre-commit hooks)
 
 ### Formatting Rules
 
@@ -201,7 +202,7 @@ We follow the [Conventional Commits](https://conventionalcommits.org/) specifica
 
 ### Examples
 
-```
+```bash
 feat(contacts): add bulk contact update functionality
 fix(api): handle rate limiting correctly
 docs(readme): update installation instructions
@@ -223,7 +224,7 @@ security(pre-commit): add gitleaks secret scanning
 - [ ] Format your code (`npm run format`)
 - [ ] Verify TypeScript compilation (`npm run build`)
 - [ ] Test with Docker (`docker compose up --build`)
-- [ ] **Ensure pre-commit hooks pass** (`pre-commit run --all-files`)
+- [ ] Ensure pre-commit hooks pass (`pre-commit run --all-files`)
 
 ### PR Checklist
 
@@ -301,6 +302,77 @@ As a reviewer, check for:
 - **GitHub Discussions** - For questions and community discussion
 - **Security Issues** - Email [security@calypso.top](mailto:security@calypso.top)
 - **Documentation** - Check the `/docs` directory
+
+## Tool Regeneration
+
+### When to Regenerate Tools
+
+If HubSpot updates their APIs or you need to add new endpoints, follow these steps to regenerate the complete tool set:
+
+1. **Update HubSpot Specifications**
+
+   ```bash
+   rm -rf hubspot-specs
+   git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
+   ```
+
+2. **Run Generation Pipeline**
+
+   ```bash
+   # Step 1: Combine base specifications
+   node scripts/combine-crm-complete.js
+
+   # Step 2: Add extended specifications
+   node scripts/combine-crm-extended.js
+
+   # Step 3: Generate tools from combined spec
+   node scripts/generate-tools-from-spec.js
+
+   # Step 4: Fix long tool names
+   node scripts/fix-long-tool-names.js
+   ```
+
+3. **Verify and Test**
+
+   ```bash
+   npm run build
+   npm run test
+   ./deploy.sh --allow-non-main
+   ```
+
+4. **Update Documentation**
+
+   ```bash
+   # Regenerate tool manifest
+   node scripts/generate-tool-manifest.js
+   ```
+
+### Current Tool Count
+
+The project currently exposes **95 HubSpot tools**. If your regeneration produces a different number:
+
+1. Check if HubSpot has added/removed API endpoints
+2. Verify all specification files are properly included
+3. Update `deploy.sh` expectations if the count legitimately changed
+4. Update all documentation to reflect the new count
+
+### Testing Tool Changes
+
+After regeneration, always run the complete test suite:
+
+```bash
+# Schema and name validation
+node test-schemas.js
+
+# Tool call functionality
+node test-real-tool-call.js
+
+# URL construction logic
+node test-url-construction.js
+
+# Full deployment test
+./deploy.sh --allow-non-main
+```
 
 ## License
 

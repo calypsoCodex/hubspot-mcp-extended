@@ -65,3 +65,9 @@ Thumbs.db
 
 # Local environment variables
 .env
+
+# Generated specs
+hubspot-specs/
+hubspot-crm-complete-spec.json
+hubspot-crm-extended-spec.json
+hubspot-crm-extended-refined-final-spec.json

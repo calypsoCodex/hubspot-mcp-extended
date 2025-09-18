@@ -200,10 +200,10 @@ fi
 TOOL_COUNT=$(count_tools "$MCP_RESPONSE")
 echo "   Debug: Extracted tool count: $TOOL_COUNT"
 
-if [ "$TOOL_COUNT" = "71" ]; then
+if [ "$TOOL_COUNT" = "95" ]; then
     echo "✅ Local build verified: $TOOL_COUNT tools"
 else
-    echo "❌ ERROR: Local build failed. Expected 71 tools, got: $TOOL_COUNT"
+    echo "❌ ERROR: Local build failed. Expected 95 tools, got: $TOOL_COUNT"
     echo "   Debug: Full MCP response:"
     echo "   $MCP_RESPONSE" | head -c 500
     if [ ${#MCP_RESPONSE} -gt 500 ]; then
@@ -271,10 +271,10 @@ echo "   Debug: Docker response length: ${#DOCKER_RESPONSE} characters"
 DOCKER_TOOL_COUNT=$(count_tools "$DOCKER_RESPONSE")
 echo "   Debug: Extracted Docker tool count: $DOCKER_TOOL_COUNT"
 
-if [ "$DOCKER_TOOL_COUNT" = "71" ]; then
+if [ "$DOCKER_TOOL_COUNT" = "95" ]; then
     echo "✅ Docker image verified: $DOCKER_TOOL_COUNT tools"
 else
-    echo "❌ ERROR: Docker image failed. Expected 71 tools, got: $DOCKER_TOOL_COUNT"
+    echo "❌ ERROR: Docker image failed. Expected 95 tools, got: $DOCKER_TOOL_COUNT"
     echo "   Debug: Full Docker response:"
     echo "   $DOCKER_RESPONSE" | head -c 500
     if [ ${#DOCKER_RESPONSE} -gt 500 ]; then

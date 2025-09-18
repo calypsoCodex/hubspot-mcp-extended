@@ -6,8 +6,8 @@ This document captures the **proven working solution** for deploying the HubSpot
 
 ### 🎯 Final Results (September 2024)
 
-- **Local Build**: ✅ 71 tools exposed, fully functional
-- **Docker Compose**: ✅ 71 tools exposed, persistent container
+- **Local Build**: ✅ 95 tools exposed, fully functional
+- **Docker Compose**: ✅ 95 tools exposed, persistent container
 - **macOS Compatibility**: ✅ Native deployment script without GNU coreutils
 - **Branch Used**: `main` (fully functional with complete implementation)
 - **Container Status**: "Up" (stable, not restarting)
@@ -37,7 +37,7 @@ docker compose up -d
 
 **What deploy.sh does:**
 
-- ✅ Builds TypeScript (71 tools)
+- ✅ Builds TypeScript (95 tools)
 - ✅ Tests local server
 - ✅ Builds Docker image
 - ✅ Verifies container functionality
@@ -52,7 +52,7 @@ npm install
 # Step 2: Build TypeScript
 npm run build
 
-# Step 3: Test locally (should show 71 tools)
+# Step 3: Test locally (should show 95 tools)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 
 # Step 4: Docker Compose
@@ -100,7 +100,7 @@ services:
 - **Docker Compose approach**: Persistent container with `docker exec` access
 - **macOS native deployment**: No GNU coreutils dependencies
 - **Environment variable isolation**: Secure token handling via .env
-- **Automatic verification**: 71 tools validated during deployment
+- **Automatic verification**: 95 tools validated during deployment
 
 ## 🙅 Common Pitfalls to Avoid
 
@@ -132,18 +132,18 @@ docker compose ps
 ### Test Local Build
 
 ```bash
-# Should show: "HubSpot MCP Extended server running with 71 tools"
+# Should show: "HubSpot MCP Extended server running with 95 tools"
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 ```
 
 ### Test Docker Container
 
 ```bash
-# Should show: "HubSpot MCP Extended server running with 71 tools"
+# Should show: "HubSpot MCP Extended server running with 95 tools"
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio
 ```
 
-### Count Tools (Both Should Return 71)
+### Count Tools (Both Should Return 95)
 
 ```bash
 # Local tool count

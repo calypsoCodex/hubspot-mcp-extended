@@ -42,7 +42,7 @@ During development, several critical issues were identified with the auto-genera
 ## 3. Current Architecture: Optimized Monolithic MCP
 
 - **Evolution:** After initial multi-MCP experiments, the architecture evolved to a single, optimized MCP server providing comprehensive HubSpot API coverage.
-- **Solution:** The current implementation successfully manages 78 tools by:
+- **Solution:** The current implementation successfully manages 95 tools by:
   - Efficient tool naming (under 64 characters)
   - Optimized API call patterns
   - Proper error handling and resource management

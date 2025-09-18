@@ -1,17 +1,15 @@
-<!-- Smoke test: Auto-merge and auto-format CI validation -->
-
 ![CI/CD](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg) ![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg) ![codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)
 
 > **Note**: Coverage reporting will be available after setting up Codecov token and app integration.
 
 # HubSpot MCP Extended
 
-A secure, production-ready Model Context Protocol (MCP) server with 71 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
+A secure, production-ready Model Context Protocol (MCP) server with 95 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
 
 ## 🆕 Recent Improvements
 
 - ✅ **Fixed macOS Compatibility**: Deployment script now works natively on macOS without requiring GNU coreutils
-- ✅ **Complete Tool Implementation**: All 71 HubSpot tools are now fully implemented and verified
+- ✅ **Complete Tool Implementation**: All 95 HubSpot tools are now fully implemented and verified
 - ✅ **Docker Compose Integration**: Optimized for persistent container with `docker exec` access
 - ✅ **Enhanced Deployment Verification**: Automatic validation of tool count and JSON response integrity
 - ✅ **Improved Error Handling**: Graceful handling of missing environment variables during deployment
@@ -19,7 +17,7 @@ A secure, production-ready Model Context Protocol (MCP) server with 71 comprehen
 
 ## 🚀 Features
 
-- **71 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, and more
+- **95 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, and more
 - **Docker Support** - Containerized deployment for consistent environments
 - **Security First** - Environment variable-based configuration, no hardcoded secrets
 - **Production Ready** - Comprehensive error handling, logging, and testing
@@ -72,19 +70,19 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 ### 3. Deploy
 
 ```bash
-# Build and verify the MCP server (includes 71 tools verification)
+# Build and verify the MCP server (includes 95 tools verification)
 ./deploy.sh
 
 # If deployment completes successfully, start with Docker Compose
 docker compose up -d
 ```
 
-**macOS Users:** The deployment script has been optimized for macOS compatibility and will work without requiring additional tools like `timeout`.
+**macOS Users**: The deployment script has been optimized for macOS compatibility and will work without requiring additional tools like timeout.
 
-**Deployment Verification:** The script automatically:
+**Deployment Verification**: The script automatically:
 
 - ✅ Builds the TypeScript code
-- ✅ Verifies exactly 71 tools are available
+- ✅ Verifies exactly 95 tools are available
 - ✅ Tests the MCP server locally
 - ✅ Builds the Docker image
 - ✅ Tests the Docker container
@@ -95,16 +93,16 @@ docker compose up -d
 # Verify the container is running (should show "Up" status)
 docker compose ps
 
-# Check logs (should show "71 tools")
+# Check logs (should show "95 tools")
 docker compose logs
 
 # Test the MCP server through Docker exec
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio
 ```
 
-**Important:** The container is configured with `command: ["sleep", "infinity"]` to stay running for docker exec access.
+**Important**: The container is configured with `command: ["sleep", "infinity"]` to stay running for docker exec access.
 
-**Expected Status:** Container should show "Up" (not "Restarting"). If restarting, check your .env file.
+**Expected Status**: Container should show "Up" (not "Restarting"). If restarting, check your .env file.
 
 ### 4. Connect to Claude Desktop
 
@@ -112,10 +110,10 @@ To integrate this MCP server with Claude Desktop, you need to add the configurat
 
 **Location of the settings file:**
 
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%/Claude/claude_desktop_config.json`
+- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
-**Add this configuration to your Claude Desktop MCP settings:**
+Add this configuration to your Claude Desktop MCP settings:
 
 #### Option 1: Docker Compose (Recommended)
 
@@ -164,7 +162,7 @@ If you prefer to run without Docker Compose:
 }
 ```
 
-**Replace** `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
+Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
 
 #### Option 3: Direct Node.js (Development)
 
@@ -190,24 +188,24 @@ For development or if you prefer not to use Docker:
 
 1. ✅ Make sure the Docker container is running: `docker compose ps`
 2. ✅ Container should show status "Up" (not "Restarting")
-3. ✅ Environment variables are automatically loaded from `.env`
+3. ✅ Environment variables are automatically loaded from .env
 4. ✅ Use exactly `hubspot-mcp-extended` as the container name
 
 **For all configurations:**
 
-- **Docker Required:** Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
-- **Restart Claude:** Restart Claude Desktop after adding this configuration
-- **Verification:** You can verify the connection by asking Claude to list your HubSpot contacts or companies
-- **Tool Count:** This server provides exactly 71 tools - if you see fewer tools, check your deployment logs
+- **Docker Required**: Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
+- **Restart Claude**: Restart Claude Desktop after adding this configuration
+- **Verification**: You can verify the connection by asking Claude to list your HubSpot contacts or companies
+- **Tool Count**: This server provides exactly 95 tools - if you see fewer tools, check your deployment logs
 
 ## 🔐 Security
 
-- All sensitive data is stored in `.env` file (git-ignored)
+- All sensitive data is stored in .env file (git-ignored)
 - No hardcoded API keys or secrets
 - Secure environment variable loading
 - Production-grade Docker configuration
 
-## 🧦 Testing
+## 🧪 Testing
 
 ```bash
 # Run unit tests
@@ -216,7 +214,7 @@ npm test
 # Run integration tests
 npm run test:integration
 
-# Test MCP server locally (verify 71 tools)
+# Test MCP server locally (verify 95 tools)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 
 # Test Docker deployment
@@ -227,42 +225,42 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 ### Common Issues
 
-#### "Expected 71 tools, got: 0"
+#### "Expected 95 tools, got: 0"
 
-- **Cause:** Missing or invalid `HUBSPOT_ACCESS_TOKEN` OR missing timeout on macOS
-- **Solution:** Check your `.env` file and ensure the token is valid; the deploy script now handles macOS without timeout
-- **Note:** Server can start without token for tool listing, but API calls require authentication
+- **Cause**: Missing or invalid HUBSPOT_ACCESS_TOKEN OR missing timeout on macOS
+- **Solution**: Check your .env file and ensure the token is valid; the deploy script now handles macOS without timeout
+- **Note**: Server can start without token for tool listing, but API calls require authentication
 
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 
-- **Cause:** `.env` file uses a different variable name (e.g., `API_KEY_PRIVATE_APPS`)
-- **Solution:** Ensure `.env` contains `HUBSPOT_ACCESS_TOKEN=your-token` exactly
+- **Cause**: .env file uses a different variable name (e.g., API_KEY_PRIVATE_APPS)
+- **Solution**: Ensure .env contains `HUBSPOT_ACCESS_TOKEN=your-token` exactly
 
 #### "timeout: command not found" (macOS)
 
-- **Status:** ✅ **FIXED** - Deployment script now works natively on macOS
-- **Previous Issue:** Original deployment script required GNU coreutils
-- **Current Solution:** Uses Node.js-based timeout handling for cross-platform compatibility
+- **Status**: ✅ FIXED - Deployment script now works natively on macOS
+- **Previous Issue**: Original deployment script required GNU coreutils
+- **Current Solution**: Uses Node.js-based timeout handling for cross-platform compatibility
 
 #### "Cannot connect to the Docker daemon"
 
-- **Cause:** Docker Desktop is not running
-- **Solution:** Start Docker Desktop before running `./deploy.sh`
-- **Alternative:** Use direct Node.js configuration (see above)
+- **Cause**: Docker Desktop is not running
+- **Solution**: Start Docker Desktop before running `./deploy.sh`
+- **Alternative**: Use direct Node.js configuration (see above)
 
 #### Container shows "Restarting" status
 
-- **Cause:** Missing or invalid `HUBSPOT_ACCESS_TOKEN` in `.env` file
-- **Solution:** Verify `.env` contains `HUBSPOT_ACCESS_TOKEN=your-actual-token`
-- **Fix:** Run `docker compose down && docker compose up -d` after fixing `.env`
-- **Expected:** Container should show "Up" status for docker exec to work
+- **Cause**: Missing or invalid HUBSPOT_ACCESS_TOKEN in .env file
+- **Solution**: Verify .env contains `HUBSPOT_ACCESS_TOKEN=your-actual-token`
+- **Fix**: Run `docker compose down && docker compose up -d` after fixing .env
+- **Expected**: Container should show "Up" status for docker exec to work
 
 #### "Tool count mismatch"
 
-- **Expected:** Exactly 71 tools should be available
-- **Debug:** Check deployment logs for JSON parsing errors
-- **Verify Local:** Run `npm run build && node build/index.js --stdio` manually
-- **Verify Docker:** Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
+- **Expected**: Exactly 95 tools should be available
+- **Debug**: Check deployment logs for JSON parsing errors
+- **Verify Local**: Run `npm run build && node build/index.js --stdio` manually
+- **Verify Docker**: Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
 
 ### Development Mode
 
@@ -289,7 +287,7 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 🛠 Available Tools
 
-This server provides exactly 71 HubSpot tools across multiple CRM categories:
+This server provides exactly 95 HubSpot tools across multiple CRM categories:
 
 ### Core CRM Objects
 
@@ -308,7 +306,42 @@ This server provides exactly 71 HubSpot tools across multiple CRM categories:
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/TOOL_MANIFEST.md) for the complete list of all 71 tools.
+See [Tool Manifest](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/fix/tool-regeneration-issue-24/docs/TOOL_MANIFEST.md) for the complete list of all 95 tools.
+
+## 🔄 Tool Regeneration
+
+This server's tools are automatically generated from HubSpot's official OpenAPI specifications. To regenerate tools when HubSpot updates their APIs:
+
+### Quick Regeneration
+
+```bash
+npm run regenerate:all
+```
+
+### Manual Step-by-Step
+
+```bash
+# 1. Update HubSpot specs (if needed)
+rm -rf hubspot-specs
+git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
+
+# 2. Generate tools
+npm run regenerate:specs
+npm run regenerate:tools  
+
+# 3. Test and verify
+npm run test:tools
+./deploy.sh --allow-non-main
+
+# 4. Update documentation
+npm run regenerate:manifest
+```
+
+### Current Status
+
+- **Tools**: 95 (regenerated 2024-09-17)
+- **Source**: HubSpot official OpenAPI specs
+- **Compatibility**: Claude Desktop (names < 64 chars)
 
 ## 🤝 Contributing
 
@@ -324,10 +357,8 @@ This project is licensed under the MIT License - see the [LICENSE](https://githu
 
 ## 🆘 Support
 
-- Create an [Issue](https://github.com/your-username/hubspot-mcp-extended/issues) for bug reports
-- Submit a [Feature Request](https://github.com/your-username/hubspot-mcp-extended/issues) for enhancements
+- Create an [Issue](https://github.com/calypsoCodex/hubspot-mcp-extended/issues) for bug reports
+- Submit a [Feature Request](https://github.com/calypsoCodex/hubspot-mcp-extended/issues) for enhancements
 - Check [Documentation](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs) for detailed guides
-
----
 
 Built with ❤️ for the AI and automation community
