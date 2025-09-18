@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 const fs = require('fs');
+
 console.log('🚀 Generating MCP tools from OpenAPI specification...');
+
 const INPUT_SPEC_PATH = 'hubspot-crm-extended-spec.json';
+
 if (!fs.existsSync(INPUT_SPEC_PATH)) {
   console.error(`❌ Error: File not found: ${INPUT_SPEC_PATH}`);
   console.error('   Run first: node scripts/combine-crm-extended.js');
   process.exit(1);
 }
+
 const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, 'utf8'));
 console.log(`📋 Specification loaded: ${INPUT_SPEC_PATH}`);
 console.log(`📊 Total paths: ${Object.keys(spec.paths).length}`);
@@ -14,33 +18,38 @@ console.log(`📊 Total paths: ${Object.keys(spec.paths).length}`);
 // Generate tools from paths
 const tools = [];
 let toolCount = 0;
+
 for (const [path, methods] of Object.entries(spec.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
     if (['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) {
       toolCount++;
-      
+
       const tool = {
         method: method.toUpperCase(),
         endpointTemplate: path,
-        description: operation.summary || operation.description || `(API v3) ${method.toUpperCase()} ${path}`,
+        description:
+          operation.summary ||
+          operation.description ||
+          `(API v3) ${method.toUpperCase()} ${path}`,
         inputSchema: generateInputSchema(operation, path)
       };
-      
+
       tools.push(tool);
     }
   }
 }
+
 console.log(`✅ ${toolCount} tools generated`);
 
 // Generate function to determine input schema
 function generateInputSchema(operation, path) {
   const properties = {};
   const required = [];
-  
+
   // Extract path parameters
   const pathParams = path.match(/{(\w+)}/g);
   if (pathParams) {
-    pathParams.forEach(param => {
+    pathParams.forEach((param) => {
       const paramName = param.slice(1, -1);
       properties[paramName] = {
         type: 'string',
@@ -49,10 +58,10 @@ function generateInputSchema(operation, path) {
       required.push(paramName);
     });
   }
-  
+
   // Query parameters from operation
   if (operation.parameters) {
-    operation.parameters.forEach(param => {
+    operation.parameters.forEach((param) => {
       if (param.in === 'query') {
         properties[param.name] = {
           type: param.schema?.type || 'string',
@@ -64,7 +73,7 @@ function generateInputSchema(operation, path) {
       }
     });
   }
-  
+
   // Body for POST/PUT/PATCH
   if (['POST', 'PUT', 'PATCH'].includes(operation.method?.toUpperCase())) {
     properties.body = {
@@ -75,7 +84,7 @@ function generateInputSchema(operation, path) {
       required.push('body');
     }
   }
-  
+
   return {
     type: 'object',
     properties: properties,
@@ -84,12 +93,19 @@ function generateInputSchema(operation, path) {
 }
 
 // Generate TypeScript code for src/index.ts
-const toolsCode = tools.map((tool, index) => `  {
+const toolsCode = tools
+  .map(
+    (tool, index) => `  {
     method: '${tool.method}',
     endpointTemplate: '${tool.endpointTemplate}',
     description: '${tool.description}',
-    inputSchema: ${JSON.stringify(tool.inputSchema, null, 6).replace(/\n/g, '\n    ')}
-  }`).join(',\n');
+    inputSchema: ${JSON.stringify(tool.inputSchema, null, 6).replace(
+      /\n/g,
+      '\n    '
+    )}
+  }`
+  )
+  .join(',\n');
 
 const newIndexContent = `#!/usr/bin/env node
 /**
@@ -104,7 +120,10 @@ dotenv.config();
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import {
+  CallToolRequestSchema,
+  ListToolsRequestSchema
+} from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import axios from 'axios';
 
@@ -147,23 +166,28 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
   inputSchema: tool.inputSchema,
   meta: {
     method: tool.method,
-    endpointTemplate: tool.endpointTemplate,
-  },
+    endpointTemplate: tool.endpointTemplate
+  }
 }));
 
 // Generate deterministic tool names from method and endpoint template
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
+
   // Extract meaningful operation name from endpoint
   const parts = cleanEndpoint.split('/');
   const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
+
   // Combine method and operation for deterministic naming
   return \`\${method.toLowerCase()}-\${cleanEndpoint}_\${operation}\`;
 }
 
 // Function to substitute path parameters in endpoint template
-function substituteEndpoint(template: string, params: Record<string, any>): string {
+function substituteEndpoint(
+  template: string,
+  params: Record<string, any>
+): string {
   let endpoint = template;
   // Replace path parameters like {objectType}, {objectId}, etc.
   Object.keys(params).forEach((key) => {
@@ -179,12 +203,12 @@ function substituteEndpoint(template: string, params: Record<string, any>): stri
 const server = new Server(
   {
     name: 'hubspot-mcp-extended',
-    version: '1.0.0',
+    version: '1.0.0'
   },
   {
     capabilities: {
-      tools: {},
-    },
+      tools: {}
+    }
   }
 );
 
@@ -194,8 +218,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
     tools: hubspotTools.map((tool) => ({
       name: tool.name,
       description: tool.description,
-      inputSchema: tool.inputSchema,
-    })),
+      inputSchema: tool.inputSchema
+    }))
   };
 });
 
@@ -216,7 +240,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     // Use metadata to build the request
     const { method, endpointTemplate } = tool.meta;
-    const endpoint = substituteEndpoint(endpointTemplate, args as Record<string, any>);
+    const endpoint = substituteEndpoint(
+      endpointTemplate,
+      args as Record<string, any>
+    );
     const fullUrl = \`\${HUBSPOT_API_BASE_URL}\${endpoint}\`;
 
     // Prepare request config
@@ -225,8 +252,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       url: fullUrl,
       headers: {
         Authorization: \`Bearer \${ACCESS_TOKEN}\`,
-        'Content-Type': 'application/json',
-      },
+        'Content-Type': 'application/json'
+      }
     };
 
     // Add body for POST/PATCH/PUT requests
@@ -249,16 +276,18 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     // Make the API request
     const response = await axios(config);
+
     return {
       content: [
         {
           type: 'text',
-          text: JSON.stringify(response.data, null, 2),
-        },
-      ],
+          text: JSON.stringify(response.data, null, 2)
+        }
+      ]
     };
   } catch (error: any) {
-    const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
+    const errorMessage =
+      error.response?.data?.message || error.message || 'Unknown error';
     const errorDetails = error.response?.data || {};
 
     return {
@@ -269,14 +298,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             {
               error: errorMessage,
               details: errorDetails,
-              status: error.response?.status,
+              status: error.response?.status
             },
             null,
             2
-          ),
-        },
+          )
+        }
       ],
-      isError: true,
+      isError: true
     };
   }
 });
