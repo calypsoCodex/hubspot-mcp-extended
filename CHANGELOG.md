@@ -70,7 +70,7 @@ This release represents a complete professional transformation from a basic proj
 
 - **Sensitive data sanitization** for all API response logging
 - **API key redaction** in debug logs with secure formatting
-- **Docker security** best practices with non-root user and minimal attack surface
+- **Docker security best practices** with non-root user and minimal attack surface
 - **Environment variable validation** and secure configuration management
 
 #### **Documentation**
@@ -85,7 +85,7 @@ This release represents a complete professional transformation from a basic proj
 
 - **Automated verification scripts** for Docker and documentation validation
 - **Branch protection configuration** with enterprise-grade controls
-- **Release tagging and versioning** system
+- **Release tagging and versioning system**
 - **CODEOWNERS file** for automatic review assignments
 
 ### 🔧 Changed
@@ -119,27 +119,31 @@ This release represents a complete professional transformation from a basic proj
 
 For users upgrading from previous versions:
 
-1. Update repository URL:
-   ```bash
-   git remote set-url origin https://github.com/calypsoCodex/hubspot-agentic-bridge.git
-   ```
+1. **Update repository URL**:
 
-2. Switch to main branch:
-   ```bash
-   git checkout main
-   git pull origin main
-   ```
+```bash
+git remote set-url origin https://github.com/calypsoCodex/hubspot-agentic-bridge.git
+```
 
-3. Update Docker configuration:
-   ```bash
-   cp claude_desktop_config.json.example ~/.config/Claude/claude_desktop_config.json
-   # Edit with your API credentials
-   ```
+2. **Switch to main branch**:
 
-4. Rebuild Docker image:
-   ```bash
-   docker build -t hubspot-mcp-extended .
-   ```
+```bash
+git checkout main
+git pull origin main
+```
+
+3. **Update Docker configuration**:
+
+```bash
+cp claude_desktop_config.json.example ~/.config/Claude/claude_desktop_config.json
+# Edit with your API credentials
+```
+
+4. **Rebuild Docker image**:
+
+```bash
+docker build -t hubspot-mcp-extended .
+```
 
 ## [Unreleased]
 
