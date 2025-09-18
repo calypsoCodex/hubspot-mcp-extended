@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-
 const fs = require("fs");
 
 console.log("🚀 Generating MCP tools from OpenAPI specification...");
@@ -13,6 +12,7 @@ if (!fs.existsSync(INPUT_SPEC_PATH)) {
 }
 
 const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, "utf8"));
+
 console.log(`📋 Specification loaded: ${INPUT_SPEC_PATH}`);
 console.log(`📊 Total paths: ${Object.keys(spec.paths).length}`);
 
@@ -107,7 +107,6 @@ const toolsCode = tools
   .join(",\n");
 
 const newIndexContent = `#!/usr/bin/env node
-
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
  * Generated on: ${new Date().toISOString()}
