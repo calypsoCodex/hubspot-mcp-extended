@@ -2,8 +2,7 @@
 
 All notable changes to the HubSpot MCP Extended Server project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.1.0] - 2024-09-17
 
@@ -85,7 +84,7 @@ This release represents a complete professional transformation from a basic proj
 
 - **Automated verification scripts** for Docker and documentation validation
 - **Branch protection configuration** with enterprise-grade controls
-- **Release tagging and versioning system**
+- **Release tagging and versioning** system
 - **CODEOWNERS file** for automatic review assignments
 
 ### 🔧 Changed
@@ -119,27 +118,27 @@ This release represents a complete professional transformation from a basic proj
 
 For users upgrading from previous versions:
 
-1. **Update repository URL**:
+1. Update repository URL:
 
 ```bash
 git remote set-url origin https://github.com/calypsoCodex/hubspot-agentic-bridge.git
 ```
 
-2. **Switch to main branch**:
+2. Switch to main branch:
 
 ```bash
 git checkout main
 git pull origin main
 ```
 
-3. **Update Docker configuration**:
+3. Update Docker configuration:
 
 ```bash
 cp claude_desktop_config.json.example ~/.config/Claude/claude_desktop_config.json
 # Edit with your API credentials
 ```
 
-4. **Rebuild Docker image**:
+4. Rebuild Docker image:
 
 ```bash
 docker build -t hubspot-mcp-extended .
@@ -154,7 +153,7 @@ docker build -t hubspot-mcp-extended .
 - Additional HubSpot API endpoints
 - Automated dependency updates
 
-**Legend**:
+**Legend:**
 
 - ✨ Added: New features
 - 🔧 Changed: Changes in existing functionality

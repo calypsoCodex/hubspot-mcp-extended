@@ -49,7 +49,7 @@ cp .env.example .env
 
 # Edit .env and add your HubSpot API token
 # Make sure the variable name is exactly: HUBSPOT_ACCESS_TOKEN
-vim .env  # or use your preferred editor
+vim .env # or use your preferred editor
 ```
 
 **⚠️ Critical**: Your `.env` file must contain:
@@ -113,7 +113,7 @@ To integrate this MCP server with Claude Desktop, you need to add the configurat
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
-Add this configuration to your Claude Desktop MCP settings:
+**Add this configuration to your Claude Desktop MCP settings:**
 
 #### Option 1: Docker Compose (Recommended)
 
@@ -162,7 +162,7 @@ If you prefer to run without Docker Compose:
 }
 ```
 
-Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.
+**Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.**
 
 #### Option 3: Direct Node.js (Development)
 
@@ -234,7 +234,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 
 - **Cause**: .env file uses a different variable name (e.g., API_KEY_PRIVATE_APPS)
-- **Solution**: Ensure .env contains `HUBSPOT_ACCESS_TOKEN=your-token` exactly
+- **Solution**: Ensure .env contains HUBSPOT_ACCESS_TOKEN=your-token exactly
 
 #### "timeout: command not found" (macOS)
 
@@ -245,13 +245,13 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 #### "Cannot connect to the Docker daemon"
 
 - **Cause**: Docker Desktop is not running
-- **Solution**: Start Docker Desktop before running `./deploy.sh`
+- **Solution**: Start Docker Desktop before running ./deploy.sh
 - **Alternative**: Use direct Node.js configuration (see above)
 
 #### Container shows "Restarting" status
 
 - **Cause**: Missing or invalid HUBSPOT_ACCESS_TOKEN in .env file
-- **Solution**: Verify .env contains `HUBSPOT_ACCESS_TOKEN=your-actual-token`
+- **Solution**: Verify .env contains HUBSPOT_ACCESS_TOKEN=your-actual-token
 - **Fix**: Run `docker compose down && docker compose up -d` after fixing .env
 - **Expected**: Container should show "Up" status for docker exec to work
 
@@ -280,10 +280,10 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 📚 Documentation
 
-- [API Coverage](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/API_COVERAGE.md) - Complete list of supported HubSpot APIs
-- [Security Guide](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/SECURITY.md) - Security configuration and best practices
-- [Technical Guide](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs/TECHNICAL_GUIDE.md) - Architecture and technical details
-- [Build Guide](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/BUILD_SUCCESS_GUIDE.md) - Detailed build and deployment information
+- [API Coverage](docs/API_COVERAGE.md) - Complete list of supported HubSpot APIs
+- [Security Guide](docs/SECURITY.md) - Security configuration and best practices
+- [Technical Guide](docs/TECHNICAL_GUIDE.md) - Architecture and technical details
+- [Build Guide](BUILD_SUCCESS_GUIDE.md) - Detailed build and deployment information
 
 ## 🛠 Available Tools
 
@@ -306,7 +306,7 @@ This server provides exactly 95 HubSpot tools across multiple CRM categories:
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/fix/tool-regeneration-issue-24/docs/TOOL_MANIFEST.md) for the complete list of all 95 tools.
+See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list of all 95 tools.
 
 ## 🔄 Tool Regeneration
 
@@ -327,7 +327,7 @@ git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubs
 
 # 2. Generate tools
 npm run regenerate:specs
-npm run regenerate:tools  
+npm run regenerate:tools
 
 # 3. Test and verify
 npm run test:tools
@@ -353,12 +353,12 @@ npm run regenerate:manifest
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
 - Create an [Issue](https://github.com/calypsoCodex/hubspot-mcp-extended/issues) for bug reports
 - Submit a [Feature Request](https://github.com/calypsoCodex/hubspot-mcp-extended/issues) for enhancements
-- Check [Documentation](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/docs) for detailed guides
+- Check [Documentation](docs) for detailed guides
 
 Built with ❤️ for the AI and automation community
