@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-const fs = require('fs');
 
-console.log('🚀 Generating MCP tools from OpenAPI specification...');
+const fs = require("fs");
 
-const INPUT_SPEC_PATH = 'hubspot-crm-extended-spec.json';
+console.log("🚀 Generating MCP tools from OpenAPI specification...");
+
+const INPUT_SPEC_PATH = "hubspot-crm-extended-spec.json";
 
 if (!fs.existsSync(INPUT_SPEC_PATH)) {
   console.error(`❌ Error: File not found: ${INPUT_SPEC_PATH}`);
-  console.error('   Run first: node scripts/combine-crm-extended.js');
+  console.error("   Run first: node scripts/combine-crm-extended.js");
   process.exit(1);
 }
 
-const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, 'utf8'));
+const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, "utf8"));
 console.log(`📋 Specification loaded: ${INPUT_SPEC_PATH}`);
 console.log(`📊 Total paths: ${Object.keys(spec.paths).length}`);
 
@@ -21,9 +22,8 @@ let toolCount = 0;
 
 for (const [path, methods] of Object.entries(spec.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
-    if (['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) {
+    if (["get", "post", "put", "patch", "delete"].includes(method.toLowerCase())) {
       toolCount++;
-
       const tool = {
         method: method.toUpperCase(),
         endpointTemplate: path,
@@ -31,9 +31,8 @@ for (const [path, methods] of Object.entries(spec.paths)) {
           operation.summary ||
           operation.description ||
           `(API v3) ${method.toUpperCase()} ${path}`,
-        inputSchema: generateInputSchema(operation, path)
+        inputSchema: generateInputSchema(operation, path),
       };
-
       tools.push(tool);
     }
   }
@@ -52,8 +51,8 @@ function generateInputSchema(operation, path) {
     pathParams.forEach((param) => {
       const paramName = param.slice(1, -1);
       properties[paramName] = {
-        type: 'string',
-        description: `Path parameter ${paramName}`
+        type: "string",
+        description: `Path parameter ${paramName}`,
       };
       required.push(paramName);
     });
@@ -62,10 +61,10 @@ function generateInputSchema(operation, path) {
   // Query parameters from operation
   if (operation.parameters) {
     operation.parameters.forEach((param) => {
-      if (param.in === 'query') {
+      if (param.in === "query") {
         properties[param.name] = {
-          type: param.schema?.type || 'string',
-          description: param.description || `Parameter ${param.name}`
+          type: param.schema?.type || "string",
+          description: param.description || `Parameter ${param.name}`,
         };
         if (param.required) {
           required.push(param.name);
@@ -75,20 +74,20 @@ function generateInputSchema(operation, path) {
   }
 
   // Body for POST/PUT/PATCH
-  if (['POST', 'PUT', 'PATCH'].includes(operation.method?.toUpperCase())) {
+  if (["POST", "PUT", "PATCH"].includes(operation.method?.toUpperCase())) {
     properties.body = {
-      type: 'object',
-      description: 'Request body data'
+      type: "object",
+      description: "Request body data",
     };
-    if (!required.includes('body')) {
-      required.push('body');
+    if (!required.includes("body")) {
+      required.push("body");
     }
   }
 
   return {
-    type: 'object',
+    type: "object",
     properties: properties,
-    required: required
+    required: required,
   };
 }
 
@@ -101,13 +100,14 @@ const toolsCode = tools
     description: '${tool.description}',
     inputSchema: ${JSON.stringify(tool.inputSchema, null, 6).replace(
       /\n/g,
-      '\n    '
+      "\n    "
     )}
   }`
   )
-  .join(',\n');
+  .join(",\n");
 
 const newIndexContent = `#!/usr/bin/env node
+
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
  * Generated on: ${new Date().toISOString()}
@@ -174,11 +174,9 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-
   // Extract meaningful operation name from endpoint
   const parts = cleanEndpoint.split('/');
   const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-
   // Combine method and operation for deterministic naming
   return \`\${method.toLowerCase()}-\${cleanEndpoint}_\${operation}\`;
 }
@@ -269,14 +267,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         queryParams[key] = (args as Record<string, any>)[key];
       }
     });
-
     if (Object.keys(queryParams).length > 0) {
       config.params = queryParams;
     }
 
     // Make the API request
     const response = await axios(config);
-
     return {
       content: [
         {
@@ -289,7 +285,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const errorMessage =
       error.response?.data?.message || error.message || 'Unknown error';
     const errorDetails = error.response?.data || {};
-
     return {
       content: [
         {
@@ -329,7 +324,7 @@ export { toolsRaw, hubspotTools };
 `;
 
 // Write the index.ts file
-fs.writeFileSync('src/index.ts', newIndexContent);
-console.log('✅ src/index.ts file generated successfully');
+fs.writeFileSync("src/index.ts", newIndexContent);
+console.log("✅ src/index.ts file generated successfully");
 console.log(`📊 Total tools implemented: ${toolCount}`);
-console.log('🔧 Now run: npm run build && npm run test');
+console.log("🔧 Now run: npm run build && npm run test");
