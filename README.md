@@ -35,28 +35,29 @@ A secure, production-ready Model Context Protocol (MCP) server with 95 comprehen
 ## 🔧 Quick Start
 
 ### 1. Clone Repository
-
-```bash
-git clone https://github.com/calypsoCodex/hubspot-mcp-extended.git
+bash git clone https://github.com/calypsoCodex/hubspot-mcp-extended.git
 cd hubspot-mcp-extended
-```
+
+
 
 ### 2. Configure Environment
+bash
 
-```bash
-# Copy environment template
+Copy environment template
+
 cp .env.example .env
 
-# Edit .env and add your HubSpot API token
-# Make sure the variable name is exactly: HUBSPOT_ACCESS_TOKEN
+Edit .env and add your HubSpot API token
+
+Make sure the variable name is exactly: HUBSPOT_ACCESS_TOKEN
 vim .env # or use your preferred editor
-```
+
+
 
 **⚠️ Critical**: Your `.env` file must contain:
-
-```
 HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
-```
+
+
 
 **NOT** `API_KEY_PRIVATE_APPS` or any other variable name.
 
@@ -68,14 +69,16 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 4. Paste it in your .env file
 
 ### 3. Deploy
+bash
 
-```bash
-# Build and verify the MCP server (includes 95 tools verification)
+Build and verify the MCP server (includes 95 tools verification)
+
 ./deploy.sh
 
-# If deployment completes successfully, start with Docker Compose
+If deployment completes successfully, start with Docker Compose
 docker compose up -d
-```
+
+
 
 **macOS Users**: The deployment script has been optimized for macOS compatibility and will work without requiring additional tools like timeout.
 
@@ -88,17 +91,20 @@ docker compose up -d
 - ✅ Tests the Docker container
 
 **After successful deployment:**
+bash
 
-```bash
-# Verify the container is running (should show "Up" status)
+Verify the container is running (should show "Up" status)
+
 docker compose ps
 
-# Check logs (should show "95 tools")
+Check logs (should show "95 tools")
+
 docker compose logs
 
-# Test the MCP server through Docker exec
+Test the MCP server through Docker exec
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio
-```
+
+
 
 **Important**: The container is configured with `command: ["sleep", "infinity"]` to stay running for docker exec access.
 
@@ -113,22 +119,15 @@ To integrate this MCP server with Claude Desktop, you need to add the configurat
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
-**Add this configuration to your Claude Desktop MCP settings:**
+Add this configuration to your Claude Desktop MCP settings:
 
 #### Option 1: Docker Compose (Recommended)
 
 This method uses the running Docker container:
-
-```json
-{
-  "mcpServers": {
-    "hubspot": {
-      "command": "docker",
-      "args": ["exec", "-i", "hubspot-mcp-extended", "node", "build/index.js", "--stdio"]
-    }
-  }
+json { "mcpServers": { "hubspot": { "command": "docker", "args": ["exec", "-i", "hubspot-mcp-extended", "node", "build/index.js", "--stdio"] } }
 }
-```
+
+
 
 **Advantages:**
 
@@ -140,47 +139,20 @@ This method uses the running Docker container:
 #### Option 2: Docker Run (Alternative)
 
 If you prefer to run without Docker Compose:
-
-```json
-{
-  "mcpServers": {
-    "hubspot": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "--env-file",
-        "/full/path/to/hubspot-mcp-extended/.env",
-        "hubspot-mcp-extended",
-        "node",
-        "build/index.js",
-        "--stdio"
-      ]
-    }
-  }
+json { "mcpServers": { "hubspot": { "command": "docker", "args": [ "run", "-i", "--rm", "--env-file", "/full/path/to/hubspot-mcp-extended/.env", "hubspot-mcp-extended", "node", "build/index.js", "--stdio" ] } }
 }
-```
+
+
 
 **Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.**
 
 #### Option 3: Direct Node.js (Development)
 
 For development or if you prefer not to use Docker:
-
-```json
-{
-  "mcpServers": {
-    "hubspot": {
-      "command": "node",
-      "args": ["/full/path/to/hubspot-mcp-extended/build/index.js", "--stdio"],
-      "env": {
-        "HUBSPOT_ACCESS_TOKEN": "your-hubspot-private-app-token"
-      }
-    }
-  }
+json { "mcpServers": { "hubspot": { "command": "node", "args": ["/full/path/to/hubspot-mcp-extended/build/index.js", "--stdio"], "env": { "HUBSPOT_ACCESS_TOKEN": "your-hubspot-private-app-token" } } }
 }
-```
+
+
 
 ### Important Setup Notes:
 
@@ -206,20 +178,24 @@ For development or if you prefer not to use Docker:
 - Production-grade Docker configuration
 
 ## 🧪 Testing
+bash
 
-```bash
-# Run unit tests
+Run unit tests
+
 npm test
 
-# Run integration tests
+Run integration tests
+
 npm run test:integration
 
-# Test MCP server locally (verify 95 tools)
+Test MCP server locally (verify 95 tools)
+
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 
-# Test Docker deployment
+Test Docker deployment
 ./scripts/verify-docker-project.sh
-```
+
+
 
 ## 🔧 Troubleshooting
 
@@ -234,7 +210,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 
 - **Cause**: .env file uses a different variable name (e.g., API_KEY_PRIVATE_APPS)
-- **Solution**: Ensure .env contains HUBSPOT_ACCESS_TOKEN=your-token exactly
+- **Solution**: Ensure .env contains `HUBSPOT_ACCESS_TOKEN=your-token` exactly
 
 #### "timeout: command not found" (macOS)
 
@@ -251,7 +227,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 #### Container shows "Restarting" status
 
 - **Cause**: Missing or invalid HUBSPOT_ACCESS_TOKEN in .env file
-- **Solution**: Verify .env contains HUBSPOT_ACCESS_TOKEN=your-actual-token
+- **Solution**: Verify .env contains `HUBSPOT_ACCESS_TOKEN=your-actual-token`
 - **Fix**: Run `docker compose down && docker compose up -d` after fixing .env
 - **Expected**: Container should show "Up" status for docker exec to work
 
@@ -263,20 +239,24 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 - **Verify Docker**: Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
 
 ### Development Mode
+bash
 
-```bash
-# Install dependencies
+Install dependencies
+
 npm install
 
-# Build TypeScript
+Build TypeScript
+
 npm run build
 
-# Run in development mode with auto-reload
+Run in development mode with auto-reload
+
 npm run dev
 
-# Verify tool count
+Verify tool count
 node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.hubspotTools?.length || 'Not available');"
-```
+
+
 
 ## 📚 Documentation
 
@@ -313,29 +293,30 @@ See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list of all 95 tools
 This server's tools are automatically generated from HubSpot's official OpenAPI specifications. To regenerate tools when HubSpot updates their APIs:
 
 ### Quick Regeneration
-
-```bash
+bash
 npm run regenerate:all
-```
+
+
 
 ### Manual Step-by-Step
+bash
 
-```bash
-# 1. Update HubSpot specs (if needed)
-rm -rf hubspot-specs
-git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
+1. Update HubSpot specs (if needed)
 
-# 2. Generate tools
-npm run regenerate:specs
-npm run regenerate:tools
+rm -rf hubspot-specs git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
 
-# 3. Test and verify
-npm run test:tools
-./deploy.sh --allow-non-main
+2. Generate tools
 
-# 4. Update documentation
+npm run regenerate:specs npm run regenerate:tools
+
+3. Test and verify
+
+npm run test:tools ./deploy.sh --allow-non-main
+
+4. Update documentation
 npm run regenerate:manifest
-```
+
+
 
 ### Current Status
 
