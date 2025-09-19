@@ -1,0 +1,113 @@
+# 🚀 Quick Start Guide - New User Edition
+
+**Goal**: Get HubSpot MCP Extended running in under 5 minutes without Docker!
+
+## ✅ Prerequisites Check
+
+**Before starting, ensure you have:**
+- [ ] Node.js v20+ installed ([Download here](https://nodejs.org/))
+- [ ] A HubSpot Developer Account
+- [ ] Claude Desktop installed
+
+## 📝 Step-by-Step Instructions
+
+### Step 1: Get HubSpot API Token (2 minutes)
+
+1. Go to [HubSpot Developer Account](https://app.hubspot.com/)
+2. Navigate to **Settings** → **Integrations** → **Private Apps**
+3. Click **"Create a private app"**
+4. Grant these scopes:
+   - **CRM** → All permissions (contacts, companies, deals, etc.)
+   - **Standard** → Read access
+5. Click **"Create app"** and copy your access token
+
+### Step 2: Clone and Setup (2 minutes)
+
+```bash
+# Clone the repository
+git clone https://github.com/calypsoCodex/hubspot-mcp-extended.git
+cd hubspot-mcp-extended
+
+# Quick local deployment (no Docker required)
+./deploy-local.sh
+```
+
+**What happens:**
+- ✅ Creates `.env` file automatically
+- ✅ Installs all dependencies  
+- ✅ Builds the project
+- ✅ Validates all 95 tools work
+
+### Step 3: Add Your Token (30 seconds)
+
+Edit the `.env` file:
+```bash
+# Replace the placeholder with your actual token
+HUBSPOT_ACCESS_TOKEN=your-actual-token-from-step-1
+```
+
+### Step 4: Test It Works (30 seconds)
+
+```bash
+# Test the server
+echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
+```
+
+**Expected result**: JSON response with 95 tools listed.
+
+### Step 5: Connect to Claude Desktop (1 minute)
+
+Add this to your Claude Desktop config file:
+
+**Location:**
+- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
+
+**Config:**
+```json
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "node",
+      "args": ["/full/path/to/hubspot-mcp-extended/build/index.js", "--stdio"],
+      "env": {
+        "HUBSPOT_ACCESS_TOKEN": "your-token-here"
+      }
+    }
+  }
+}
+```
+
+**Replace `/full/path/to/hubspot-mcp-extended/` with your actual path.**
+
+### Step 6: Restart Claude Desktop
+
+Restart Claude Desktop and you should see **95 HubSpot tools** available!
+
+## 🎯 Success Indicators
+
+- ✅ `./deploy-local.sh` shows "LOCAL DEPLOYMENT SUCCESSFUL!"
+- ✅ Test command returns JSON with 95 tools
+- ✅ Claude Desktop shows HubSpot tools in the interface
+- ✅ You can ask Claude: "List my HubSpot contacts"
+
+## ❓ Having Issues?
+
+1. **Node.js not found**: Install from [nodejs.org](https://nodejs.org/)
+2. **Permission denied**: Run `chmod +x deploy-local.sh`
+3. **Build fails**: Check you have Node.js v20+: `node --version`
+4. **0 tools found**: Check your `.env` file has the correct token
+5. **Still stuck**: Try the detailed [README.md](README.md) or [create an issue](https://github.com/calypsoCodex/hubspot-mcp-extended/issues)
+
+## 🚀 Next Steps
+
+- **Production deployment**: Use `./deploy.sh` with Docker
+- **Customize**: Explore [Configuration Guide](docs/)
+- **Contribute**: See [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+**Time to completion: ~5 minutes** ⏱️
+**Tools available: 95** 🛠️
+**Docker required: No** ❌ 
+**Happiness level: High** 😊

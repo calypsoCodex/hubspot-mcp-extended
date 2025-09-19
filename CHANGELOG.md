@@ -4,6 +4,31 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2024-09-19
+
+### 🆕 **NEW USER EXPERIENCE IMPROVEMENT**
+
+### ✨ Added
+
+- **Local deployment script**: `deploy-local.sh` for quick testing without Docker
+- **Quick Start Guide**: `QUICK_START_GUIDE.md` for new users
+- **Improved documentation**: Updated README.md with deployment options
+- **Better error messages**: Enhanced troubleshooting section
+
+### 🔧 Fixed
+
+- **User experience**: New users can now test the project in under 5 minutes
+- **Docker requirement**: Docker is now optional for initial testing
+- **Setup friction**: Eliminated common deployment blockers
+
+### 📊 Technical Details
+
+- **deploy-local.sh**: Validates dependencies, builds, and tests without Docker
+- **Documentation updates**: Clear paths for both quick testing and production deployment
+- **Prerequisites clarification**: Essential vs optional dependencies clearly marked
+
+**Addresses user feedback**: Initial setup was too complex for testing
+
 ## [1.1.0] - 2024-09-17
 
 ### 🎉 **MAJOR BUG FIX: Complete Tool Regeneration**

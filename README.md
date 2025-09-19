@@ -25,12 +25,17 @@ A secure, production-ready Model Context Protocol (MCP) server with 95 comprehen
 
 ## 📋 Prerequisites
 
+### Essential (Required)
 - **Node.js** (v20 or higher)
 - **npm** (for dependency management)
-- **Docker and Docker Compose** (for containerized deployment)
 - **HubSpot Private App** with appropriate scopes
 - **Claude Desktop** or compatible MCP client
+
+### Optional (For Full Deployment)
+- **Docker and Docker Compose** (only needed for `./deploy.sh`)
 - **macOS/Linux/Windows** (deployment script optimized for macOS)
+
+💡 **First time?** You can skip Docker and use `./deploy-local.sh` for quick testing!
 
 ## 🔧 Quick Start
 
@@ -66,14 +71,38 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 
 ### 3. Deploy
 
-bash
+#### Option A: Quick Local Testing (No Docker Required) 🆕
 
-Build and verify the MCP server (includes 95 tools verification)
+Perfect for first-time users or quick validation:
 
+```bash
+# Quick local deployment and testing
+./deploy-local.sh
+```
+
+**What it does:**
+- ✅ Validates Node.js setup
+- ✅ Installs dependencies  
+- ✅ Builds the project
+- ✅ Verifies all 95 tools are working
+- ✅ Provides next steps for Claude Desktop integration
+
+**Benefits:**
+- 🚀 No Docker required
+- ⚡ Quick setup (2-3 minutes)
+- 🔍 Perfect for testing before full deployment
+
+#### Option B: Full Docker Deployment
+
+For production use with containerization:
+
+```bash
+# Build and verify the MCP server (includes 95 tools verification)
 ./deploy.sh
 
-If deployment completes successfully, start with Docker Compose
+# If deployment completes successfully, start with Docker Compose
 docker compose up -d
+```
 
 **macOS Users**: The deployment script has been optimized for macOS compatibility and will work without requiring additional tools like timeout.
 
@@ -186,6 +215,14 @@ Test Docker deployment
 ## 🔧 Troubleshooting
 
 ### Common Issues
+
+#### First-time setup failing?
+
+🆕 **Try the local deployment first:**
+```bash
+./deploy-local.sh
+```
+This skips Docker and helps identify basic setup issues.
 
 #### "Expected 95 tools, got: 0"
 
