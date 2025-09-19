@@ -1,0 +1,308 @@
+name: Branch Protection Validation
+
+# Enforces branch protection rules and quality gates for main/develop branches
+# Prevents accidental bypassing of critical validations
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened, ready_for_review]
+  
+  # Block direct pushes to protected branches (should be handled by branch protection rules)
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  # Enforce PR requirements
+  pr-requirements:
+    name: PR Requirements Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: Check PR is not draft
+        if: github.event.pull_request.draft == true
+        run: |
+          echo "❌ Draft PRs cannot be merged to protected branches"
+          echo "Convert to ready for review when PR is complete"
+          exit 1
+
+      - name: Validate PR title follows conventional commits
+        run: |
+          PR_TITLE="${{ github.event.pull_request.title }}"
+          echo "Checking PR title: $PR_TITLE"
+          
+          if [[ ! "$PR_TITLE" =~ ^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .+ ]]; then
+            echo "❌ PR title must follow conventional commits format"
+            echo "Examples:"
+            echo "  feat: add new deployment validation"
+            echo "  fix(mcp): resolve tool count validation"
+            echo "  docs: update README deployment instructions"
+            exit 1
+          fi
+          
+          echo "✅ PR title follows conventional commits format"
+
+      - name: Validate PR has meaningful description
+        run: |
+          PR_BODY="${{ github.event.pull_request.body }}"
+          BODY_LENGTH=${#PR_BODY}
+          
+          if [ "$BODY_LENGTH" -lt 20 ]; then
+            echo "❌ PR description is too short ($BODY_LENGTH chars)"
+            echo "Provide a meaningful description explaining:"
+            echo "  - What changes are being made"
+            echo "  - Why these changes are needed"  
+            echo "  - How to test the changes"
+            exit 1
+          fi
+          
+          echo "✅ PR has adequate description ($BODY_LENGTH chars)"
+
+      - name: Check PR targets correct base branch
+        run: |
+          BASE_BRANCH="${{ github.event.pull_request.base.ref }}"
+          HEAD_BRANCH="${{ github.event.pull_request.head.ref }}"
+          
+          echo "Base branch: $BASE_BRANCH"
+          echo "Head branch: $HEAD_BRANCH"
+          
+          # Feature branches should target develop, hotfixes can target main
+          if [[ "$HEAD_BRANCH" =~ ^feature/.+ ]] && [ "$BASE_BRANCH" != "develop" ]; then
+            echo "❌ Feature branches should target 'develop', not '$BASE_BRANCH'"
+            exit 1
+          fi
+          
+          if [[ "$HEAD_BRANCH" =~ ^hotfix/.+ ]] && [ "$BASE_BRANCH" != "main" ]; then
+            echo "❌ Hotfix branches should target 'main', not '$BASE_BRANCH'"
+            exit 1
+          fi
+          
+          echo "✅ PR targets appropriate base branch"
+
+  # Validate branch naming and commit history
+  branch-validation:
+    name: Branch & Commit Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate branch naming convention
+        run: |
+          BRANCH_NAME="${{ github.head_ref }}"
+          echo "Validating branch name: $BRANCH_NAME"
+          
+          VALID_PATTERNS=(
+            "^feature\/[a-z0-9-]+"
+            "^fix\/[a-z0-9-]+" 
+            "^hotfix\/[a-z0-9-]+"
+            "^docs\/[a-z0-9-]+"
+            "^refactor\/[a-z0-9-]+"
+            "^chore\/[a-z0-9-]+"
+            "^test\/[a-z0-9-]+"
+            "^ci\/[a-z0-9-]+"
+          )
+          
+          VALID=false
+          for pattern in "${VALID_PATTERNS[@]}"; do
+            if [[ "$BRANCH_NAME" =~ $pattern ]]; then
+              VALID=true
+              break
+            fi
+          done
+          
+          if [ "$VALID" = false ]; then
+            echo "❌ Invalid branch name: $BRANCH_NAME"
+            echo "Valid formats:"
+            echo "  - feature/description-with-dashes"
+            echo "  - fix/issue-description"
+            echo "  - hotfix/critical-fix"
+            echo "  - docs/documentation-update"
+            echo "  - refactor/component-cleanup"
+            echo "  - chore/maintenance-task"
+            echo "  - test/test-improvements"
+            echo "  - ci/pipeline-updates"
+            exit 1
+          fi
+          
+          echo "✅ Branch name follows convention"
+
+      - name: Check commit message format
+        run: |
+          echo "🔍 Checking commit messages in PR..."
+          
+          # Get commits in this PR
+          COMMITS=$(git log --oneline origin/${{ github.base_ref }}..HEAD)
+          
+          if [ -z "$COMMITS" ]; then
+            echo "❌ No commits found in PR"
+            exit 1
+          fi
+          
+          INVALID_COMMITS=()
+          
+          while IFS= read -r line; do
+            if [ -z "$line" ]; then continue; fi
+            
+            COMMIT_MSG=$(echo "$line" | cut -d' ' -f2-)
+            COMMIT_HASH=$(echo "$line" | cut -d' ' -f1)
+            
+            if [[ ! "$COMMIT_MSG" =~ ^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .+ ]]; then
+              INVALID_COMMITS+=("$COMMIT_HASH: $COMMIT_MSG")
+            fi
+          done <<< "$COMMITS"
+          
+          if [ ${#INVALID_COMMITS[@]} -gt 0 ]; then
+            echo "⚠️  Warning: Some commits don't follow conventional format:"
+            for commit in "${INVALID_COMMITS[@]}"; do
+              echo "  $commit"
+            done
+            echo ""
+            echo "Consider rebasing to fix commit messages before merging"
+          else
+            echo "✅ All commits follow conventional format"
+          fi
+
+      - name: Check for merge commits (should be avoided)
+        run: |
+          echo "🔍 Checking for merge commits..."
+          
+          MERGE_COMMITS=$(git log --oneline --merges origin/${{ github.base_ref }}..HEAD)
+          
+          if [ -n "$MERGE_COMMITS" ]; then
+            echo "⚠️  Warning: Merge commits found in PR:"
+            echo "$MERGE_COMMITS"
+            echo ""
+            echo "Consider rebasing to maintain linear history"
+          else
+            echo "✅ No merge commits found - clean linear history"
+          fi
+
+  # Prevent direct pushes to protected branches
+  direct-push-protection:
+    name: Direct Push Protection
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    
+    steps:
+      - name: Block direct pushes to protected branches
+        run: |
+          echo "❌ BLOCKED: Direct pushes to ${{ github.ref }} are not allowed"
+          echo ""
+          echo "Protected branches require:"
+          echo "  - Pull Request with review"
+          echo "  - All status checks must pass"
+          echo "  - Branch must be up to date"
+          echo ""
+          echo "Please:"
+          echo "  1. Create a feature branch: git checkout -b feature/my-change"
+          echo "  2. Push to feature branch: git push origin feature/my-change"  
+          echo "  3. Create a Pull Request via GitHub UI"
+          echo "  4. Wait for CI/CD validation"
+          echo "  5. Request review from team members"
+          echo "  6. Merge via GitHub UI after approval"
+          exit 1
+
+  # Validate required status checks are configured
+  status-check-validation:
+    name: Required Status Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: List expected status checks
+        run: |
+          echo "📋 Expected status checks for this repository:"
+          echo "  ✅ CI/CD Pipeline / test (20.x)"
+          echo "  ✅ CI/CD Pipeline / test (22.x)"  
+          echo "  ✅ CI/CD Pipeline / build"
+          echo "  ✅ CI/CD Pipeline / docker"
+          echo "  ✅ CodeQL / Analyze"
+          echo "  ✅ MCP Tool Requirements Validation"
+          echo "  ✅ Test Deployment Methods (local)"
+          echo "  ✅ Test Deployment Methods (docker)"
+          echo "  ✅ Critical File Integrity Check"
+          echo ""
+          echo "All checks must pass before merge is allowed"
+
+      - name: Validate critical workflows exist
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            
+            const workflowsDir = '.github/workflows';
+            const requiredWorkflows = [
+              'ci.yml',
+              'codeql.yml', 
+              'mcp-deployment-validation.yml'
+            ];
+            
+            console.log('🔍 Checking required workflows...');
+            
+            for (const workflow of requiredWorkflows) {
+              const workflowPath = path.join(workflowsDir, workflow);
+              try {
+                await fs.promises.access(workflowPath);
+                console.log(`✅ ${workflow} exists`);
+              } catch (error) {
+                console.log(`❌ ${workflow} is missing`);
+                process.exit(1);
+              }
+            }
+            
+            console.log('✅ All required workflows are present');
+
+  # Generate protection report
+  protection-report:
+    name: Generate Protection Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [pr-requirements, branch-validation]
+    if: always() && github.event_name == 'pull_request'
+    
+    steps:
+      - name: Generate protection summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prReqs = '${{ needs.pr-requirements.result }}';
+            const branchVal = '${{ needs.branch-validation.result }}';
+            
+            let report = '## 🛡️ Branch Protection Validation Summary\n\n';
+            
+            report += `**PR Requirements**: ${prReqs === 'success' ? '✅ Passed' : '❌ Failed'}\n`;
+            report += `**Branch & Commits**: ${branchVal === 'success' ? '✅ Passed' : '❌ Failed'}\n`;
+            
+            if (prReqs === 'success' && branchVal === 'success') {
+              report += '\n🎉 **All protection validations passed!**\n';
+              report += 'This PR meets the quality gates for protected branches.\n';
+            } else {
+              report += '\n🚫 **Protection validations failed**\n';
+              report += 'Please address the issues above before merging.\n';
+            }
+            
+            report += '\n---\n';
+            report += '*This validation ensures code quality and maintains repository integrity.*';
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: report
+            });

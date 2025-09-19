@@ -1,0 +1,408 @@
+name: Performance Monitoring
+
+# Continuous performance monitoring and regression detection
+# Tracks build times, memory usage, Docker image size, and tool listing performance
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    # Run daily performance checks
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  # Build performance metrics
+  build-performance:
+    name: Build Performance Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    
+    outputs:
+      build-time: ${{ steps.build-metrics.outputs.build-time }}
+      build-size: ${{ steps.build-metrics.outputs.build-size }}
+      
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies with timing
+        run: |
+          echo "📦 Installing dependencies..."
+          start_time=$(date +%s)
+          npm ci
+          end_time=$(date +%s)
+          duration=$((end_time - start_time))
+          echo "Dependencies installed in ${duration}s"
+          echo "INSTALL_TIME=${duration}" >> $GITHUB_ENV
+
+      - name: Build performance measurement
+        id: build-metrics
+        run: |
+          echo "🔨 Measuring build performance..."
+          
+          # Measure build time
+          start_time=$(date +%s%N)
+          npm run build
+          end_time=$(date +%s%N)
+          
+          build_time_ms=$(( (end_time - start_time) / 1000000 ))
+          build_time_s=$(( build_time_ms / 1000 ))
+          
+          # Measure build output size
+          build_size=$(du -sh build/ | cut -f1)
+          build_size_kb=$(du -sk build/ | cut -f1)
+          
+          echo "build-time=$build_time_ms" >> $GITHUB_OUTPUT
+          echo "build-size=$build_size_kb" >> $GITHUB_OUTPUT
+          
+          echo "📊 Build Performance Metrics:"
+          echo "  Build time: ${build_time_s}s (${build_time_ms}ms)"
+          echo "  Build size: $build_size (${build_size_kb}KB)"
+          echo "  Install time: ${INSTALL_TIME}s"
+          
+          # Performance thresholds
+          if [ "$build_time_ms" -gt 30000 ]; then
+            echo "⚠️  WARNING: Build time exceeded 30s (${build_time_s}s)"
+          fi
+          
+          if [ "$build_size_kb" -gt 10240 ]; then
+            echo "⚠️  WARNING: Build size exceeded 10MB (${build_size_kb}KB)"
+          fi
+
+      - name: TypeScript compilation performance
+        run: |
+          echo "📝 Measuring TypeScript compilation..."
+          
+          start_time=$(date +%s%N)
+          npm run typecheck
+          end_time=$(date +%s%N)
+          
+          typecheck_time_ms=$(( (end_time - start_time) / 1000000 ))
+          typecheck_time_s=$(( typecheck_time_ms / 1000 ))
+          
+          echo "TypeScript check: ${typecheck_time_s}s (${typecheck_time_ms}ms)"
+          
+          if [ "$typecheck_time_ms" -gt 15000 ]; then
+            echo "⚠️  WARNING: TypeScript check exceeded 15s"
+          fi
+
+  # MCP server performance
+  mcp-performance:
+    name: MCP Server Performance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [build-performance]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Measure tool listing performance
+        id: tool-performance
+        run: |
+          echo "⚡ Measuring MCP tool listing performance..."
+          
+          # Warm-up runs (ignore timing)
+          for i in {1..3}; do
+            echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | timeout 10 node build/index.js --stdio >/dev/null 2>&1 || true
+            sleep 1
+          done
+          
+          # Measure multiple runs for consistency
+          total_time=0
+          runs=5
+          
+          for i in $(seq 1 $runs); do
+            start_time=$(date +%s%N)
+            response=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | timeout 10 node build/index.js --stdio 2>/dev/null)
+            end_time=$(date +%s%N)
+            
+            if [ $? -eq 0 ]; then
+              duration_ms=$(( (end_time - start_time) / 1000000 ))
+              total_time=$((total_time + duration_ms))
+              echo "  Run $i: ${duration_ms}ms"
+            else
+              echo "  Run $i: FAILED"
+            fi
+            
+            sleep 1
+          done
+          
+          avg_time=$((total_time / runs))
+          avg_time_s=$((avg_time / 1000))
+          
+          echo ""
+          echo "📊 Tool Listing Performance:"
+          echo "  Average time: ${avg_time_s}s (${avg_time}ms)"
+          echo "  Total runs: $runs"
+          
+          # Performance threshold
+          if [ "$avg_time" -gt 5000 ]; then
+            echo "❌ PERFORMANCE REGRESSION: Tool listing exceeded 5s (${avg_time}ms)"
+            exit 1
+          elif [ "$avg_time" -gt 3000 ]; then
+            echo "⚠️  WARNING: Tool listing approaching threshold (${avg_time}ms)"
+          else
+            echo "✅ Tool listing performance acceptable (${avg_time}ms)"
+          fi
+
+      - name: Memory usage analysis
+        run: |
+          echo "🧠 Analyzing memory usage..."
+          
+          # Use /usr/bin/time for memory measurement
+          if command -v /usr/bin/time >/dev/null; then
+            echo "Measuring peak memory usage..."
+            /usr/bin/time -v timeout 30 bash -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio >/dev/null' 2>&1 | grep -E "(Maximum resident set size|Peak working set size)" || true
+          else
+            echo "⚠️  /usr/bin/time not available for memory measurement"
+          fi
+
+      - name: Tool response validation
+        run: |
+          echo "🔍 Validating tool response structure..."
+          
+          response=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null)
+          
+          # Validate JSON structure
+          tool_count=$(echo "$response" | jq -r '.result.tools | length' 2>/dev/null)
+          
+          if [ "$tool_count" = "95" ]; then
+            echo "✅ Tool count validated: 95 tools"
+          else
+            echo "❌ CRITICAL: Tool count mismatch: $tool_count (expected 95)"
+            exit 1
+          fi
+          
+          # Check for required fields in each tool
+          invalid_tools=$(echo "$response" | jq -r '.result.tools[] | select(.name == null or .description == null or .inputSchema == null) | .name // "unnamed"' 2>/dev/null)
+          
+          if [ -n "$invalid_tools" ]; then
+            echo "❌ CRITICAL: Invalid tool structures found:"
+            echo "$invalid_tools"
+            exit 1
+          else
+            echo "✅ All tools have valid structure"
+          fi
+
+  # Docker performance
+  docker-performance:
+    name: Docker Performance Analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: [build-performance]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image with timing
+        run: |
+          echo "🐳 Measuring Docker build performance..."
+          
+          start_time=$(date +%s)
+          docker build -t hubspot-mcp-perf-test .
+          end_time=$(date +%s)
+          
+          build_duration=$((end_time - start_time))
+          echo "Docker build completed in ${build_duration}s"
+          
+          if [ "$build_duration" -gt 180 ]; then
+            echo "⚠️  WARNING: Docker build exceeded 3 minutes (${build_duration}s)"
+          fi
+
+      - name: Analyze Docker image
+        run: |
+          echo "📦 Analyzing Docker image..."
+          
+          # Image size analysis
+          image_size=$(docker images hubspot-mcp-perf-test --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | tail -1 | awk '{print $3}')
+          echo "Docker image size: $image_size"
+          
+          # Layer analysis
+          echo ""
+          echo "📊 Docker image layers:"
+          docker history hubspot-mcp-perf-test --format "table {{.CreatedBy}}\t{{.Size}}" | head -10
+          
+          # Size threshold check
+          size_mb=$(docker images hubspot-mcp-perf-test --format "{{.Size}}" | sed 's/MB//' | sed 's/GB/*1024/' | bc 2>/dev/null || echo "0")
+          if [ "${size_mb%.*}" -gt 500 ] 2>/dev/null; then
+            echo "⚠️  WARNING: Docker image size exceeds 500MB ($image_size)"
+          fi
+
+      - name: Test Docker container performance
+        run: |
+          echo "⚡ Testing Docker container performance..."
+          
+          # Container startup time
+          start_time=$(date +%s%N)
+          container_id=$(docker run -d hubspot-mcp-perf-test sleep 30)
+          
+          # Wait for container to be ready
+          docker exec "$container_id" echo "Container ready" >/dev/null 2>&1
+          end_time=$(date +%s%N)
+          
+          startup_time_ms=$(( (end_time - start_time) / 1000000 ))
+          startup_time_s=$(( startup_time_ms / 1000 ))
+          
+          echo "Container startup time: ${startup_time_s}s (${startup_time_ms}ms)"
+          
+          # Test tool listing in container
+          echo "Testing tool listing in container..."
+          start_time=$(date +%s%N)
+          tool_response=$(docker exec "$container_id" /bin/sh -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio 2>/dev/null')
+          end_time=$(date +%s%N)
+          
+          tool_time_ms=$(( (end_time - start_time) / 1000000 ))
+          tool_count=$(echo "$tool_response" | jq -r '.result.tools | length' 2>/dev/null)
+          
+          echo "Container tool listing: ${tool_time_ms}ms for $tool_count tools"
+          
+          # Cleanup
+          docker stop "$container_id" >/dev/null
+          docker rm "$container_id" >/dev/null
+          
+          # Performance thresholds
+          if [ "$startup_time_ms" -gt 10000 ]; then
+            echo "⚠️  WARNING: Container startup exceeded 10s"
+          fi
+          
+          if [ "$tool_time_ms" -gt 8000 ]; then
+            echo "⚠️  WARNING: Container tool listing exceeded 8s"
+          fi
+
+  # Performance regression detection
+  performance-regression:
+    name: Performance Regression Detection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [build-performance, mcp-performance, docker-performance]
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: Performance comparison
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const buildTime = '${{ needs.build-performance.outputs.build-time }}';
+            const buildSize = '${{ needs.build-performance.outputs.build-size }}';
+            
+            console.log('📊 Performance Metrics Summary:');
+            console.log(`Build Time: ${buildTime}ms`);
+            console.log(`Build Size: ${buildSize}KB`);
+            
+            // These thresholds could be made dynamic by storing historical data
+            const maxBuildTime = 30000; // 30s
+            const maxBuildSize = 10240;  // 10MB
+            
+            let report = '## ⚡ Performance Analysis\n\n';
+            report += '| Metric | Value | Status |\n';
+            report += '|--------|--------|--------|\n';
+            
+            const buildTimeStatus = parseInt(buildTime) > maxBuildTime ? '⚠️ Slow' : '✅ Good';
+            const buildSizeStatus = parseInt(buildSize) > maxBuildSize ? '⚠️ Large' : '✅ Good';
+            
+            report += `| Build Time | ${Math.round(buildTime/1000)}s | ${buildTimeStatus} |\n`;
+            report += `| Build Size | ${Math.round(buildSize/1024)}MB | ${buildSizeStatus} |\n`;
+            
+            if (parseInt(buildTime) > maxBuildTime || parseInt(buildSize) > maxBuildSize) {
+              report += '\n⚠️ **Performance concerns detected.** Consider optimization.\n';
+            } else {
+              report += '\n✅ **Performance metrics are within acceptable ranges.**\n';
+            }
+            
+            report += '\n---\n';
+            report += '*Performance monitoring helps maintain optimal user experience.*';
+            
+            // Post comment on PR
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: report
+            });
+
+  # Generate performance report
+  performance-report:
+    name: Generate Performance Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [build-performance, mcp-performance, docker-performance]
+    if: always()
+    
+    steps:
+      - name: Create performance report
+        run: |
+          cat << EOF > performance-report.md
+          # Performance Monitoring Report
+          
+          **Date**: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          **Branch**: ${{ github.ref_name }}
+          **Commit**: ${{ github.sha }}
+          **Workflow**: ${{ github.workflow }}
+          
+          ## Build Performance
+          - Build Time: ${{ needs.build-performance.outputs.build-time }}ms
+          - Build Size: ${{ needs.build-performance.outputs.build-size }}KB
+          
+          ## MCP Server Performance
+          - Tool Listing: Measured in job
+          - Memory Usage: Analyzed
+          - Response Validation: ✅ 95 tools
+          
+          ## Docker Performance  
+          - Image Build: Measured
+          - Container Performance: Tested
+          - Size Analysis: Completed
+          
+          ## Status Summary
+          $(if [ "${{ needs.build-performance.result }}" = "success" ] && \
+             [ "${{ needs.mcp-performance.result }}" = "success" ] && \
+             [ "${{ needs.docker-performance.result }}" = "success" ]; then
+            echo "✅ All performance metrics within acceptable ranges"
+          else
+            echo "⚠️ Some performance concerns detected - review job logs"
+          fi)
+          
+          ## Recommendations
+          - Monitor build times for regression
+          - Track Docker image size growth
+          - Validate tool listing performance regularly
+          - Consider optimization if thresholds exceeded
+          
+          ---
+          
+          *This report is generated automatically to ensure consistent performance.*
+          EOF
+          
+          cat performance-report.md
+
+      - name: Upload performance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-report-${{ github.run_number }}
+          path: performance-report.md

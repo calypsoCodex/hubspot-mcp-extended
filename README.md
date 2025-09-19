@@ -89,6 +89,17 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 
 **Why this design?** This allows you to verify the deployment works (95 tools listed) before configuring your API credentials, improving the setup experience.
 
+#### 🔧 **Quick Validation Commands**
+```bash
+# 1. Verify deployment (no API key needed)
+echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio | jq '.result.tools | length'
+# Expected output: 95
+
+# 2. Test tool execution (requires API key in .env)
+echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_v3_obj", "arguments": {"objectType": "contacts", "limit": "1"}}}' | node build/index.js --stdio
+# Expected: Contact data or authentication error
+```
+
 ### 3. Deploy
 
 #### Option A: Quick Local Testing (No Docker Required) 🆕
@@ -250,9 +261,25 @@ This skips Docker and helps identify basic setup issues.
 
 #### "Expected 95 tools, got: 0"
 
-- **Cause**: Missing or invalid HUBSPOT_ACCESS_TOKEN OR missing timeout on macOS
-- **Solution**: Check your .env file and ensure the token is valid; the deploy script now handles macOS without timeout
-- **Note**: Server lists 95 tools without token (for deployment verification), but actual tool execution requires valid authentication
+- **Cause**: Build failure or corrupted src/index.ts file
+- **Solution**: 
+  ```bash
+  # Check file integrity
+  wc -l src/index.ts  # Should show >2000 lines
+  
+  # If corrupted, regenerate
+  npm run regenerate:all
+  npm run build
+  ```
+- **Note**: Tool listing (showing 95 tools) should work WITHOUT an API key. If it doesn't, this indicates a build issue, not authentication.
+
+#### "Tool shows but returns authentication error"
+
+- **Cause**: Confusion between tool listing (works without API key) vs tool execution (requires API key)
+- **Solution**: 
+  - ✅ **Tool listing works**: You can see 95 tools without API key
+  - ❌ **Tool execution fails**: You need valid HUBSPOT_ACCESS_TOKEN in .env
+  - **Fix**: Copy your HubSpot Private App token to .env file
 
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 

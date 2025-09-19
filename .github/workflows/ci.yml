@@ -86,6 +86,21 @@ jobs:
           file: ./coverage/lcov.info
           flags: unittests
           name: codecov-umbrella
+
+      - name: Security audit (High/Critical)
+        run: npm audit --audit-level=high --production
+        continue-on-error: false
+
+      - name: Check bundle size impact
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "📦 Checking build output size..."
+          npm run build
+          BUILD_SIZE=$(du -sh build/ | cut -f1)
+          echo "Build size: $BUILD_SIZE"
+          
+          # Store for comparison (basic implementation)
+          echo "build_size=$BUILD_SIZE" >> $GITHUB_ENV
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -137,3 +152,25 @@ jobs:
           echo "🧪 Testing Docker image..."
           docker run --rm --entrypoint=/bin/sh hubspot-mcp-extended:latest -c "echo 'Container works'"
           echo "✅ Docker test completed"
+
+      - name: Validate Docker image tool count
+        run: |
+          echo "🔍 Validating Docker image tool count..."
+          TOOL_COUNT=$(docker run --rm hubspot-mcp-extended:latest /bin/sh -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio 2>/dev/null' | jq -r '.result.tools | length' || echo "0")
+          
+          echo "Docker tool count: $TOOL_COUNT"
+          
+          if [ "$TOOL_COUNT" != "95" ]; then
+            echo "❌ Docker image validation failed: Expected 95 tools, found $TOOL_COUNT"
+            exit 1
+          fi
+          
+          echo "✅ Docker image validates 95 tools correctly"
+
+      - name: Docker security scan with Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'hubspot-mcp-extended:latest'
+          format: 'table'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
