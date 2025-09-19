@@ -69,6 +69,26 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 3. Copy the access token
 4. Paste it in your .env file
 
+### ⚠️ Important: Tool Listing vs Tool Execution
+
+**This server has two modes of operation:**
+
+#### 🔍 **Tool Listing Mode** (No API Key Required)
+- **Purpose**: Validate deployment and show available tools
+- **Works without**: HubSpot API token  
+- **Command**: `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio`
+- **Result**: Shows all 95 available tools ✅
+- **Use case**: Deployment verification, Claude Desktop tool discovery
+
+#### 🚀 **Tool Execution Mode** (API Key Required)  
+- **Purpose**: Make real calls to HubSpot API
+- **Requires**: Valid `HUBSPOT_ACCESS_TOKEN` in `.env` file
+- **Example**: Calling `get_v3_obj` to fetch contacts
+- **Result**: Real data from your HubSpot account ✅
+- **Use case**: Actual AI assistant functionality
+
+**Why this design?** This allows you to verify the deployment works (95 tools listed) before configuring your API credentials, improving the setup experience.
+
 ### 3. Deploy
 
 #### Option A: Quick Local Testing (No Docker Required) 🆕
@@ -84,13 +104,15 @@ Perfect for first-time users or quick validation:
 - ✅ Validates Node.js setup
 - ✅ Installs dependencies  
 - ✅ Builds the project
-- ✅ Verifies all 95 tools are working
+- ✅ Verifies all 95 tools are **available** (tool listing)
 - ✅ Provides next steps for Claude Desktop integration
 
 **Benefits:**
 - 🚀 No Docker required
 - ⚡ Quick setup (2-3 minutes)
 - 🔍 Perfect for testing before full deployment
+
+> **Important**: This validates that 95 tools are **listed** correctly. To actually **use** the tools (make real API calls), you must configure your HubSpot API token in the `.env` file as described in the next steps.
 
 #### Option B: Full Docker Deployment
 
@@ -205,9 +227,11 @@ Run integration tests
 
 npm run test:integration
 
-Test MCP server locally (verify 95 tools)
-
+Test tool listing (works without API key - shows 95 tools)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
+
+# Test actual tool execution (requires valid API key in .env)
+echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_v3_obj", "arguments": {"objectType": "contacts", "limit": "5"}}}' | node build/index.js --stdio
 
 Test Docker deployment
 ./scripts/verify-docker-project.sh
@@ -228,7 +252,7 @@ This skips Docker and helps identify basic setup issues.
 
 - **Cause**: Missing or invalid HUBSPOT_ACCESS_TOKEN OR missing timeout on macOS
 - **Solution**: Check your .env file and ensure the token is valid; the deploy script now handles macOS without timeout
-- **Note**: Server can start without token for tool listing, but API calls require authentication
+- **Note**: Server lists 95 tools without token (for deployment verification), but actual tool execution requires valid authentication
 
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 

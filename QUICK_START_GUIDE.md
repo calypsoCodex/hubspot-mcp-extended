@@ -55,6 +55,8 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 **Expected result**: JSON response with 95 tools listed.
 
+> **Important**: This command shows that 95 tools are **available**. To actually **use** them (get real data), you need a valid HubSpot API token in step 3.
+
 ### Step 5: Connect to Claude Desktop (1 minute)
 
 Add this to your Claude Desktop config file:
