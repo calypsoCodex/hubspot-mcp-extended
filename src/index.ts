@@ -32,17 +32,85 @@ interface ToolRaw {
   inputSchema: any;
 }
 
+// Track generated names to ensure uniqueness
+const generatedNames = new Set<string>();
+
 // Generates deterministic tool names from method and endpoint template
 function deterministicName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-
-  // Extract meaningful operation name from endpoint
-  const parts = cleanEndpoint.split('/');
-  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-
-  // Combine method and operation for deterministic naming
-  return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
+ 
+  // For long names, use abbreviated format
+  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
+  const version = parts.find(p => p.match(/v\d+/)) || 'v3';
+  const pathSegments = parts.filter(p => !p.match(/v\d+/) && !p.startsWith('{'));
+ 
+  // Create a mapping for common long patterns
+  const shortMappings: Record<string, string> = {
+    'associations': 'assoc',
+    'definitions': 'def', 
+    'configurations': 'config',
+    'batch': 'b',
+    'objects': 'obj',
+    'properties': 'props',
+    'schemas': 'schema',
+    'enablement': 'enable',
+    'library': 'lib',
+    'default': 'def',
+    'companies': 'comp',
+    'contacts': 'cont',
+    'tickets': 'tick',
+    'products': 'prod',
+    'object-library': 'obj-lib'
+  };
+ 
+  // Shorten segments
+  const shortSegments = pathSegments.map(segment => {
+    // Apply mappings
+    if (shortMappings[segment]) {
+      return shortMappings[segment];
+    }
+ 
+    // Keep first 8 chars for unknowns
+    if (segment.length > 8) {
+      return segment.substring(0, 8);
+    }
+ 
+    return segment;
+  }).slice(0, 4); // Limit to 4 segments max
+ 
+  // Build short name
+  const methodShort = method.toLowerCase();
+  const versionShort = version;
+  const pathShort = shortSegments.join('_');
+ 
+  let baseName = `${methodShort}_${versionShort}_${pathShort}`;
+ 
+  // If still too long, truncate further
+  if (baseName.length > 58) { // Leave space for suffix
+    baseName = baseName.substring(0, 58);
+  }
+ 
+  // Clean up any trailing underscores
+  baseName = baseName.replace(/_+$/, '');
+ 
+  // Ensure uniqueness by adding suffix if needed
+  let finalName = baseName;
+  let counter = 1;
+  
+  while (generatedNames.has(finalName)) {
+    finalName = `${baseName}_${counter}`;
+    counter++;
+    
+    // Ensure we don't exceed 64 chars with suffix
+    if (finalName.length > 64) {
+      const maxBaseLength = 64 - `_${counter}`.length;
+      finalName = `${baseName.substring(0, maxBaseLength)}_${counter}`;
+    }
+  }
+  
+  generatedNames.add(finalName);
+  return finalName;
 }
 
 // Define all HubSpot tools with raw metadata
