@@ -282,6 +282,7 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 📚 Documentation
 
+- [Quick Start Guide](QUICK_START_GUIDE.md) - 5-minute setup for new users 🆕
 - [API Coverage](docs/API_COVERAGE.md) - Complete list of supported HubSpot APIs
 - [Security Guide](docs/SECURITY.md) - Security configuration and best practices
 - [Technical Guide](docs/TECHNICAL_GUIDE.md) - Architecture and technical details
@@ -308,7 +309,7 @@ This server provides exactly 95 HubSpot tools across multiple CRM categories:
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](docs/TOOL_MANIFEST.md) for the complete list of all 95 tools.
+See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 95 tools.
 
 ## 🔄 Tool Regeneration
 

@@ -6,8 +6,8 @@ We welcome contributions to HubSpot MCP Extended! This guide will help you get s
 
 Before contributing, ensure you have the following installed:
 
-- **Node.js** (v18 or later) and **npm**
-- **Docker** and **Docker Compose** (for containerized development)
+- **Node.js** (v20 or later) and **npm**
+- **Docker** and **Docker Compose** (optional - only for full deployment testing)
 - **Git** for version control
 - A **HubSpot Developer Account** for testing
 - **TypeScript** knowledge (preferred)
@@ -35,7 +35,14 @@ Before contributing, ensure you have the following installed:
    # Edit .env with your HubSpot API credentials
    ```
 
-4. **Build the Project**
+4. **Quick Development Setup**
+
+   ```bash
+   # Fast setup without Docker (recommended for development)
+   ./deploy-local.sh
+   ```
+
+   **OR** traditional approach:
 
    ```bash
    npm run build

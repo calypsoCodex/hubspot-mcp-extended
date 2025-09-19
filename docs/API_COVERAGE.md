@@ -21,17 +21,21 @@ The service provides comprehensive access to HubSpot's API including CRM operati
 - **Products Management**: Product catalog and pricing operations
 - **Associations (v3 & v4)**: Object relationships and linking
 - **Objects Management**: Custom and standard object operations
-- **Properties Manageme- **Properties Managons and metadata
+- **Properties Management**: Custom field definitions and metadata
 - **Schemas Management**: Data structure and validation
 - **Extended Features**: Advanced CRM operations and integrations
 
 ### Example Tools:
 
-- `get-_crm_v3_obje- `get-\_crm_v3_obje- `geId__getById` - Get object by ID
-- `post-_crm_v3_objects__objectType__batch_read_read` - Batch read operations
-- `patch-_crm_v3_objects__objectType___objectId__update` - Update object
-- `delete-_crm_v3_objects__objectType___objectId__archive` - Archive object
-- `v4_create_association` - Create object associations
+With the new unique naming system (v1.1.1), tools are named for clarity:
+
+- `get_v3_obj` - Get CRM objects by type
+- `post_v3_obj_b_read` - Batch read operations  
+- `patch_v3_obj` - Update object by ID
+- `delete_v3_obj` - Archive/delete objects
+- `post_v4_assoc_b_create` - Create object associations
+- `get_v3_props` - Manage object properties
+- `get_v3_schema` - Work with custom schemas
 
 ## Service Architecture
 

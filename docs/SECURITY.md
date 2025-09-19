@@ -15,11 +15,10 @@ This project uses environment variables to manage sensitive configuration data s
 2. **Edit the `.env` file with your actual values:**
 
    ```bash
-   # Required: Your HubSpot Private App Token
-   API_KEY_PRIVATE_APPS=your-hubspot-private-app-token-here
+   # Required: Your HubSpot Private App Token  
+   HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token-here
 
-   # Optional: Logging level (error, warn, info, debug)
-   LOG_LEVEL=info
+   # Note: Must be exactly HUBSPOT_ACCESS_TOKEN (not API_KEY_PRIVATE_APPS)
    ```
 
 3. **Run the setup script:**

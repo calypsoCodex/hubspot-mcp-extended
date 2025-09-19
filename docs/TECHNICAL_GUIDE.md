@@ -27,7 +27,12 @@ During development, several critical issues were identified with the auto-genera
 ### Bug 1: 64-Character Limit on Tool Names
 
 - **Problem:** Claude Desktop imposes a strict 64-character limit on tool names (`tool.name`). Many of HubSpot's auto-generated tool names, especially for the Associations API, exceed this limit, causing the MCP to fail loading.
-- **Solution:** The `fix-long-names.js` script was created. It iterates through the generated tool manifest, identifies any tool names longer than 64 characters, and shortens them using a logical truncation strategy while ensuring uniqueness. **This script must be run after every regeneration.**
+- **Solution:** The `deterministicName` function in `src/index.ts` now includes:
+  - Smart abbreviation mapping for common terms
+  - Automatic uniqueness tracking with suffix generation  
+  - Length validation under 64 characters
+  - Fallback truncation for edge cases
+  **Result**: All 95 tools have unique names under 64 characters.
 
 ### Bug 2: Incorrect Authentication for Private Apps
 

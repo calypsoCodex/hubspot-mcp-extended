@@ -14,13 +14,16 @@ This guide covers different deployment options for the HubSpot MCP Extended Serv
 
 ```bash
 # Clone and setup
-git clone <repository-url>
-cd hubspot-mcp-optimizado
-./scripts/setup.sh
+git clone https://github.com/calypsoCodex/hubspot-mcp-extended.git
+cd hubspot-mcp-extended
 
-# Configure environment
+# Quick setup (no Docker required)
+./deploy-local.sh
+
+# OR manual setup:
 cp .env.example .env
-# Edit .env with your HubSpot API credentials
+# Edit .env with your HubSpot API credentials: HUBSPOT_ACCESS_TOKEN=your-token
+npm install && npm run build
 ```
 
 ### Development Server
@@ -52,7 +55,7 @@ docker images | grep hubspot-mcp-extended
 # Run with environment variables
 docker run -d \
   --name hubspot-mcp-server \
-  -e API_KEY_PRIVATE_APPS=your-hubspot-token \
+  -e HUBSPOT_ACCESS_TOKEN=your-hubspot-token \
   -p 3000:3000 \
   hubspot-mcp-extended
 
@@ -74,7 +77,7 @@ services:
     build: .
     container_name: hubspot-mcp-server
     environment:
-      - API_KEY_PRIVATE_APPS=${HUBSPOT_API_KEY}
+      - HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}
     ports:
       - '3000:3000'
     restart: unless-stopped
@@ -101,7 +104,7 @@ services:
       "command": "node",
       "args": ["/path/to/hubspot-mcp-optimizado/build/index.js"],
       "env": {
-        "API_KEY_PRIVATE_APPS": "your-hubspot-token"
+        "HUBSPOT_ACCESS_TOKEN": "your-hubspot-token"
       }
     }
   }
@@ -119,7 +122,7 @@ services:
         "exec",
         "-i",
         "-e",
-        "API_KEY_PRIVATE_APPS=your-hubspot-token",
+        "HUBSPOT_ACCESS_TOKEN=your-hubspot-token",
         "hubspot-mcp-server",
         "node",
         "build/index.js",
@@ -143,7 +146,7 @@ services:
 
 ```bash
 # Required
-API_KEY_PRIVATE_APPS=your-hubspot-private-app-token
+HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 
 # Optional
 NODE_ENV=production
@@ -188,7 +191,7 @@ Type=simple
 User=nodejs
 WorkingDirectory=/opt/hubspot-mcp
 Environment=NODE_ENV=production
-Environment=API_KEY_PRIVATE_APPS=your-token-here
+Environment=HUBSPOT_ACCESS_TOKEN=your-token-here
 ExecStart=/usr/bin/node build/index.js
 Restart=always
 RestartSec=10

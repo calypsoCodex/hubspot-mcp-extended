@@ -24,7 +24,9 @@
     "regenerate:tools": "node scripts/generate-tools-from-spec.js && npm run build",
     "regenerate:manifest": "node scripts/generate-tool-manifest.js",
     "test:tools": "node test-schemas.js && node test-real-tool-call.js",
-    "regenerate:all": "npm run regenerate:specs && npm run regenerate:tools && npm run test:tools && npm run regenerate:manifest"
+    "regenerate:all": "npm run regenerate:specs && npm run regenerate:tools && npm run test:tools && npm run regenerate:manifest",
+    "deploy:local": "./deploy-local.sh",
+    "deploy:docker": "./deploy.sh"
   },
   "engines": {
     "node": ">=20.0.0"

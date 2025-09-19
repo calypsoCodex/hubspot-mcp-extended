@@ -25,7 +25,16 @@ cp .env.example .env
 
 **Why**: Wrong variable name causes container to restart continuously.
 
-### 2. Automated Deployment (Recommended)
+### 2. Deployment Options
+
+#### Option A: Quick Local Testing (New in v1.1.1)
+
+```bash
+# Fast deployment without Docker (perfect for new users)
+./deploy-local.sh
+```
+
+#### Option B: Full Docker Deployment
 
 ```bash
 # Single command deployment with full verification
