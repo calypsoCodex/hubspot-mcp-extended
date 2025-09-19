@@ -7,20 +7,18 @@ console.log('🧪 Testing real tool call with actual tool names...');
 function getToolsList() {
   return new Promise((resolve, reject) => {
     const child = spawn('node', ['build/index.js', '--stdio'], {
-      stdio: ['pipe', 'pipe', 'pipe']
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
 
     let output = '';
 
     child.stdout.on('data', (data) => {
       output += data.toString();
-
       if (output.includes('"result"')) {
         try {
           const jsonStart = output.indexOf('{');
           const jsonResponse = output.slice(jsonStart);
           const parsed = JSON.parse(jsonResponse);
-
           child.kill();
           resolve(parsed.result.tools);
         } catch (e) {
@@ -53,25 +51,23 @@ function testToolCall(toolName, args) {
       method: 'tools/call',
       params: {
         name: toolName,
-        arguments: args
-      }
+        arguments: args,
+      },
     };
 
     const child = spawn('node', ['build/index.js', '--stdio'], {
-      stdio: ['pipe', 'pipe', 'pipe']
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
 
     let output = '';
 
     child.stdout.on('data', (data) => {
       output += data.toString();
-
       if (output.includes('"result"') || output.includes('"error"')) {
         try {
           const jsonStart = output.indexOf('{');
           const jsonResponse = output.slice(jsonStart);
           const parsed = JSON.parse(jsonResponse);
-
           child.kill();
           resolve(parsed);
         } catch (e) {
@@ -97,7 +93,6 @@ async function runTests() {
   try {
     console.log('📋 Fetching available tools...');
     const tools = await getToolsList();
-
     console.log(`✅ Found ${tools.length} tools`);
 
     // Find a GET tool for contacts
@@ -109,10 +104,9 @@ async function runTests() {
 
     if (contactTool) {
       console.log(`\n🎯 Testing contact tool: ${contactTool.name}`);
-
       const result = await testToolCall(contactTool.name, {
         objectType: 'contacts',
-        limit: '10'
+        limit: '10',
       });
 
       console.log('\n✅ Response received:');
