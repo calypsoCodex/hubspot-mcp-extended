@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-const fs = require("fs");
+const fs = require('fs');
 
-console.log("🚀 Generating MCP tools from OpenAPI specification...");
+console.log('🚀 Generating MCP tools from OpenAPI specification...');
 
-const INPUT_SPEC_PATH = "hubspot-crm-extended-spec.json";
+const INPUT_SPEC_PATH = 'hubspot-crm-extended-spec.json';
 
 if (!fs.existsSync(INPUT_SPEC_PATH)) {
   console.error(`❌ Error: File not found: ${INPUT_SPEC_PATH}`);
-  console.error("   Run first: node scripts/combine-crm-extended.js");
+  console.error('   Run first: node scripts/combine-crm-extended.js');
   process.exit(1);
 }
 
-const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, "utf8"));
+const spec = JSON.parse(fs.readFileSync(INPUT_SPEC_PATH, 'utf8'));
 
 console.log(`📋 Specification loaded: ${INPUT_SPEC_PATH}`);
 console.log(`📊 Total paths: ${Object.keys(spec.paths).length}`);
@@ -22,15 +22,13 @@ let toolCount = 0;
 
 for (const [path, methods] of Object.entries(spec.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
-    if (["get", "post", "put", "patch", "delete"].includes(method.toLowerCase())) {
+    if (['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) {
       toolCount++;
       const tool = {
         method: method.toUpperCase(),
         endpointTemplate: path,
         description:
-          operation.summary ||
-          operation.description ||
-          `(API v3) ${method.toUpperCase()} ${path}`,
+          operation.summary || operation.description || `(API v3) ${method.toUpperCase()} ${path}`,
         inputSchema: generateInputSchema(operation, path),
       };
       tools.push(tool);
@@ -51,7 +49,7 @@ function generateInputSchema(operation, path) {
     pathParams.forEach((param) => {
       const paramName = param.slice(1, -1);
       properties[paramName] = {
-        type: "string",
+        type: 'string',
         description: `Path parameter ${paramName}`,
       };
       required.push(paramName);
@@ -61,9 +59,9 @@ function generateInputSchema(operation, path) {
   // Query parameters from operation
   if (operation.parameters) {
     operation.parameters.forEach((param) => {
-      if (param.in === "query") {
+      if (param.in === 'query') {
         properties[param.name] = {
-          type: param.schema?.type || "string",
+          type: param.schema?.type || 'string',
           description: param.description || `Parameter ${param.name}`,
         };
         if (param.required) {
@@ -74,18 +72,18 @@ function generateInputSchema(operation, path) {
   }
 
   // Body for POST/PUT/PATCH
-  if (["POST", "PUT", "PATCH"].includes(operation.method?.toUpperCase())) {
+  if (['POST', 'PUT', 'PATCH'].includes(operation.method?.toUpperCase())) {
     properties.body = {
-      type: "object",
-      description: "Request body data",
+      type: 'object',
+      description: 'Request body data',
     };
-    if (!required.includes("body")) {
-      required.push("body");
+    if (!required.includes('body')) {
+      required.push('body');
     }
   }
 
   return {
-    type: "object",
+    type: 'object',
     properties: properties,
     required: required,
   };
@@ -98,13 +96,10 @@ const toolsCode = tools
     method: '${tool.method}',
     endpointTemplate: '${tool.endpointTemplate}',
     description: '${tool.description}',
-    inputSchema: ${JSON.stringify(tool.inputSchema, null, 6).replace(
-      /\n/g,
-      "\n    "
-    )}
+    inputSchema: ${JSON.stringify(tool.inputSchema, null, 6).replace(/\n/g, '\n    ')}
   }`
   )
-  .join(",\n");
+  .join(',\n');
 
 const newIndexContent = `#!/usr/bin/env node
 /**
@@ -323,7 +318,7 @@ export { toolsRaw, hubspotTools };
 `;
 
 // Write the index.ts file
-fs.writeFileSync("src/index.ts", newIndexContent);
-console.log("✅ src/index.ts file generated successfully");
+fs.writeFileSync('src/index.ts', newIndexContent);
+console.log('✅ src/index.ts file generated successfully');
 console.log(`📊 Total tools implemented: ${toolCount}`);
-console.log("🔧 Now run: npm run build && npm run test");
+console.log('🔧 Now run: npm run build && npm run test');

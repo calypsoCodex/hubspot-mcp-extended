@@ -17,10 +17,7 @@ const testToolCall = {
 
 console.log('🧪 Testing tool call without API key...');
 console.log('📞 Calling:', testToolCall.params.name);
-console.log(
-  '📋 Arguments:',
-  JSON.stringify(testToolCall.params.arguments, null, 2)
-);
+console.log('📋 Arguments:', JSON.stringify(testToolCall.params.arguments, null, 2));
 
 const child = spawn('node', ['build/index.js', '--stdio'], {
   stdio: ['pipe', 'pipe', 'pipe'],
@@ -45,16 +42,11 @@ child.stdout.on('data', (data) => {
 
         if (parsed.error) {
           console.log('\n🔍 Analysis:');
-          if (
-            parsed.error.message &&
-            parsed.error.message.includes('HUBSPOT_ACCESS_TOKEN')
-          ) {
+          if (parsed.error.message && parsed.error.message.includes('HUBSPOT_ACCESS_TOKEN')) {
             console.log('✅ Token validation working correctly');
             console.log('✅ Tool parameter processing working');
             console.log('✅ Error handling working');
-            console.log(
-              '\n🎯 Expected behavior: Tool correctly requires API token'
-            );
+            console.log('\n🎯 Expected behavior: Tool correctly requires API token');
           } else {
             console.log('❌ Unexpected error:', parsed.error.message);
           }

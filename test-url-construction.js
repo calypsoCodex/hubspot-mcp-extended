@@ -99,11 +99,7 @@ queryTests.forEach((test, index) => {
   if (!passed) allPassed = false;
 });
 
-console.log(
-  `\n🏁 Overall Result: ${
-    allPassed ? '✅ ALL TESTS PASSED' : '❌ SOME TESTS FAILED'
-  }`
-);
+console.log(`\n🏁 Overall Result: ${allPassed ? '✅ ALL TESTS PASSED' : '❌ SOME TESTS FAILED'}`);
 
 if (allPassed) {
   console.log('🎯 URL construction logic is working correctly!');

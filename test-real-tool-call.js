@@ -97,9 +97,7 @@ async function runTests() {
 
     // Find a GET tool for contacts
     const contactTool = tools.find(
-      (t) =>
-        (t.name.includes('contacts') && t.name.includes('get')) ||
-        t.name.includes('v3_obj')
+      (t) => (t.name.includes('contacts') && t.name.includes('get')) || t.name.includes('v3_obj')
     );
 
     if (contactTool) {
@@ -113,10 +111,7 @@ async function runTests() {
       console.log(JSON.stringify(result, null, 2));
 
       if (result.error) {
-        if (
-          result.error.message &&
-          result.error.message.includes('HUBSPOT_ACCESS_TOKEN')
-        ) {
+        if (result.error.message && result.error.message.includes('HUBSPOT_ACCESS_TOKEN')) {
           console.log('\n🔍 Analysis: ✅ PASSED');
           console.log('✅ Tool found successfully');
           console.log('✅ Parameters processed correctly');
@@ -124,10 +119,7 @@ async function runTests() {
           console.log('✅ Error handling working');
           return true;
         } else {
-          console.log(
-            '\n🔍 Analysis: ❌ Unexpected error:',
-            result.error.message
-          );
+          console.log('\n🔍 Analysis: ❌ Unexpected error:', result.error.message);
           return false;
         }
       } else {
@@ -149,8 +141,6 @@ async function runTests() {
 }
 
 runTests().then((success) => {
-  console.log(
-    `\n🏁 Final result: ${success ? '✅ ALL TESTS PASSED' : '❌ TESTS FAILED'}`
-  );
+  console.log(`\n🏁 Final result: ${success ? '✅ ALL TESTS PASSED' : '❌ TESTS FAILED'}`);
   process.exit(success ? 0 : 1);
 });

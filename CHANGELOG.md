@@ -119,28 +119,20 @@ This release represents a complete professional transformation from a basic proj
 For users upgrading from previous versions:
 
 1. Update repository URL:
-bash
-git remote set-url origin https://github.com/calypsoCodex/hubspot-agentic-bridge.git
-
-
+   bash
+   git remote set-url origin https://github.com/calypsoCodex/hubspot-agentic-bridge.git
 
 2. Switch to main branch:
-bash git checkout main
-git pull origin main
-
-
+   bash git checkout main
+   git pull origin main
 
 3. Update Docker configuration:
-bash cp claude_desktop_config.json.example ~/.config/Claude/claude_desktop_config.json
-Edit with your API credentials
-
-
+   bash cp claude_desktop_config.json.example ~/.config/Claude/claude_desktop_config.json
+   Edit with your API credentials
 
 4. **Rebuild Docker image**:
-bash
-docker build -t hubspot-mcp-extended .
-
-
+   bash
+   docker build -t hubspot-mcp-extended .
 
 ## [Unreleased]
 

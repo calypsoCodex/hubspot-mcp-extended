@@ -52,9 +52,7 @@ async function testSchemas() {
     // Test a few representative tools
     const testTools = [
       tools.find((t) => t.name.includes('contacts') && t.name.includes('get')),
-      tools.find(
-        (t) => t.name.includes('companies') && t.name.includes('post')
-      ),
+      tools.find((t) => t.name.includes('companies') && t.name.includes('post')),
       tools.find((t) => t.name.includes('deals') && t.name.includes('patch')),
       tools.find((t) => t.name.includes('batch') && t.name.includes('read')),
     ].filter(Boolean);
@@ -70,23 +68,17 @@ async function testSchemas() {
       // Validate schema structure
       const schema = tool.inputSchema;
       const isValid =
-        schema &&
-        schema.type === 'object' &&
-        schema.properties &&
-        Array.isArray(schema.required);
+        schema && schema.type === 'object' && schema.properties && Array.isArray(schema.required);
 
       console.log(`   Schema valid: ${isValid ? '✅' : '❌'}`);
 
       if (isValid) {
         console.log(`   Required params: ${schema.required.join(', ')}`);
-        console.log(
-          `   Available params: ${Object.keys(schema.properties).join(', ')}`
-        );
+        console.log(`   Available params: ${Object.keys(schema.properties).join(', ')}`);
 
         // Check if required parameters have descriptions
         const hasDescriptions = schema.required.every(
-          (param) =>
-            schema.properties[param] && schema.properties[param].description
+          (param) => schema.properties[param] && schema.properties[param].description
         );
 
         console.log(`   Has descriptions: ${hasDescriptions ? '✅' : '❌'}`);
@@ -97,9 +89,7 @@ async function testSchemas() {
       }
     }
 
-    console.log(
-      `\n🏁 Schema validation: ${allValid ? '✅ ALL VALID' : '❌ ISSUES FOUND'}`
-    );
+    console.log(`\n🏁 Schema validation: ${allValid ? '✅ ALL VALID' : '❌ ISSUES FOUND'}`);
 
     // Test tool name uniqueness
     const names = tools.map((t) => t.name);
@@ -107,15 +97,11 @@ async function testSchemas() {
     const hasUniqueNames = names.length === uniqueNames.size;
 
     console.log(
-      `\n🔗 Tool name uniqueness: ${
-        hasUniqueNames ? '✅ ALL UNIQUE' : '❌ DUPLICATES FOUND'
-      }`
+      `\n🔗 Tool name uniqueness: ${hasUniqueNames ? '✅ ALL UNIQUE' : '❌ DUPLICATES FOUND'}`
     );
 
     if (!hasUniqueNames) {
-      console.log(
-        `   Total tools: ${names.length}, Unique names: ${uniqueNames.size}`
-      );
+      console.log(`   Total tools: ${names.length}, Unique names: ${uniqueNames.size}`);
     }
 
     // Check for tools with names > 64 characters (Claude Desktop limit)
@@ -124,24 +110,18 @@ async function testSchemas() {
 
     console.log(
       `\n📏 Tool name length check: ${
-        hasValidNames
-          ? '✅ ALL UNDER 64 CHARS'
-          : `❌ ${longNames.length} NAMES TOO LONG`
+        hasValidNames ? '✅ ALL UNDER 64 CHARS' : `❌ ${longNames.length} NAMES TOO LONG`
       }`
     );
 
     if (!hasValidNames) {
       console.log('   Long names:');
-      longNames.forEach((t) =>
-        console.log(`     ${t.name} (${t.name.length} chars)`)
-      );
+      longNames.forEach((t) => console.log(`     ${t.name} (${t.name.length} chars)`));
     }
 
     const overallValid = allValid && hasUniqueNames && hasValidNames;
 
-    console.log(
-      `\n🎯 Overall validation: ${overallValid ? '✅ PASSED' : '❌ NEEDS FIXES'}`
-    );
+    console.log(`\n🎯 Overall validation: ${overallValid ? '✅ PASSED' : '❌ NEEDS FIXES'}`);
 
     return overallValid;
   } catch (error) {
