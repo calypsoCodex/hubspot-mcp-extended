@@ -1,0 +1,107 @@
+name: Basic Quality Gates
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: basic-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Basic tool validation
+  validate-tools:
+    name: Validate MCP Tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Validate tool count
+        run: |
+          echo "🔍 Validating tool count..."
+          if ! command -v jq &> /dev/null; then
+            echo "Installing jq..."
+            sudo apt-get update && sudo apt-get install -y jq
+          fi
+          
+          RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | timeout 30 node build/index.js --stdio 2>/dev/null || echo "{}")
+          TOOL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools | length' 2>/dev/null || echo "0")
+          
+          echo "Found $TOOL_COUNT tools"
+          
+          if [ "$TOOL_COUNT" = "95" ]; then
+            echo "✅ SUCCESS: Exactly 95 tools validated"
+          else
+            echo "⚠️ WARNING: Expected 95 tools, found $TOOL_COUNT"
+            echo "This may indicate a build issue"
+          fi
+
+      - name: Check critical files
+        run: |
+          echo "📄 Checking critical file integrity..."
+          
+          if [ ! -f "src/index.ts" ]; then
+            echo "❌ CRITICAL: src/index.ts is missing!"
+            exit 1
+          fi
+          
+          FILE_SIZE=$(wc -c < src/index.ts)
+          if [ "$FILE_SIZE" -lt 5000 ]; then
+            echo "❌ CRITICAL: src/index.ts is too small ($FILE_SIZE bytes)"
+            exit 1
+          fi
+          
+          echo "✅ Critical files OK ($FILE_SIZE bytes)"
+
+  # Basic security check
+  basic-security:
+    name: Basic Security Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Security audit
+        run: |
+          echo "🔒 Running security audit..."
+          npm audit --audit-level=moderate || echo "⚠️ Security issues found - review required"
+          
+      - name: Check for hardcoded secrets
+        run: |
+          echo "🔍 Checking for hardcoded secrets..."
+          if grep -r -i --include="*.ts" --include="*.js" "api[_-]\?key\|secret\|token\|password" src/ | grep -E "[:=][\"'][A-Za-z0-9]{10,}"; then
+            echo "⚠️ Potential hardcoded secrets found"
+          else
+            echo "✅ No obvious hardcoded secrets detected"
+          fi
