@@ -149,49 +149,8 @@ npm install --omit=dev
 # Step 4: Verify local build works
 echo "🔍 Verifying local build..."
 echo "   Debug: Testing MCP server response..."
-# Use a more reliable method for macOS without timeout dependency
-MCP_RESPONSE=$(node -e "
-const { spawn } = require('child_process');
-const child = spawn('node', ['build/index.js', '--stdio'], { stdio: ['pipe', 'pipe', 'pipe'] });
-let output = '';
-let hasResponded = false;
-
-child.stdout.on('data', (data) => {
-  output += data.toString();
-  // Strip any non-JSON prefix (like log lines) to ensure valid JSON
-  const firstBrace = output.indexOf('{');
-  if (firstBrace > 0) output = output.slice(firstBrace);
-  
-  // Check if we have a complete JSON response by trying to parse it
-  if (output.includes('"result"') && !hasResponded) {
-    try {
-      JSON.parse(output);
-      // If parsing succeeds, we have complete JSON
-      hasResponded = true;
-      console.log(output);
-      child.kill();
-      process.exit(0);
-    } catch (e) {
-      // JSON incomplete, wait for more data
-    }
-  }
-});
-
-child.stderr.on('data', () => {});
-
-setTimeout(() => {
-  child.stdin.write('{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}\\n');
-  child.stdin.end();
-}, 100);
-
-setTimeout(() => {
-  if (!hasResponded) {
-    console.log('{\"result\":{\"tools\":[]}}');
-    child.kill();
-    process.exit(0);
-  }
-}, 10000);
-" 2>/dev/null || echo '{"result":{"tools":[]}}')
+# Simple and reliable method - filter stderr to avoid log contamination
+MCP_RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | timeout 10s node build/index.js --stdio 2>/dev/null || echo '{"result":{"tools":[]}}')
 echo "   Debug: MCP response length: ${#MCP_RESPONSE} characters"
 if [ ${#MCP_RESPONSE} -lt 50 ]; then
     echo "   Debug: Response too short, might be an error"
@@ -223,49 +182,8 @@ docker build -f Dockerfile -t hubspot-mcp-complete .
 # Step 6: Verify Docker image
 echo "🔍 Verifying Docker image..."
 echo "   Debug: Testing Docker container..."
-# Use a more reliable method for macOS without timeout dependency
-DOCKER_RESPONSE=$(node -e "
-const { spawn } = require('child_process');
-const child = spawn('docker', ['run', '-i', '--rm', 'hubspot-mcp-complete', 'node', 'build/index.js', '--stdio'], { stdio: ['pipe', 'pipe', 'pipe'] });
-let output = '';
-let hasResponded = false;
-
-child.stdout.on('data', (data) => {
-  output += data.toString();
-  // Strip any non-JSON prefix (like log lines) to ensure valid JSON
-  const firstBrace = output.indexOf('{');
-  if (firstBrace > 0) output = output.slice(firstBrace);
-  
-  // Check if we have a complete JSON response by trying to parse it
-  if (output.includes('"result"') && !hasResponded) {
-    try {
-      JSON.parse(output);
-      // If parsing succeeds, we have complete JSON
-      hasResponded = true;
-      console.log(output);
-      child.kill();
-      process.exit(0);
-    } catch (e) {
-      // JSON incomplete, wait for more data
-    }
-  }
-});
-
-child.stderr.on('data', () => {});
-
-setTimeout(() => {
-  child.stdin.write('{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}\\n');
-  child.stdin.end();
-}, 500);
-
-setTimeout(() => {
-  if (!hasResponded) {
-    console.log('{\"result\":{\"tools\":[]}}');
-    child.kill();
-    process.exit(0);
-  }
-}, 15000);
-" 2>/dev/null || echo '{"result":{"tools":[]}}');
+# Simple and reliable method - filter stderr to avoid log contamination
+DOCKER_RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | timeout 15s docker run -i --rm hubspot-mcp-complete node build/index.js --stdio 2>/dev/null || echo '{"result":{"tools":[]}}')
 echo "   Debug: Docker response length: ${#DOCKER_RESPONSE} characters"
 
 DOCKER_TOOL_COUNT=$(count_tools "$DOCKER_RESPONSE")
