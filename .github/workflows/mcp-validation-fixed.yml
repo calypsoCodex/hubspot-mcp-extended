@@ -1,0 +1,231 @@
+name: MCP Validation (Fixed)
+
+# Simplified version of MCP deployment validation with error handling
+# Focuses on critical validations without complex dependencies
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'deploy*.sh'
+      - 'package*.json'
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: mcp-validation-fixed-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Critical tool validation with proper error handling
+  tool-validation:
+    name: Tool Count Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq timeout
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Validate exactly 95 tools
+        id: tool-check
+        run: |
+          echo "🔍 Validating MCP tool count..."
+          
+          # Use timeout to prevent hanging
+          if RESPONSE=$(timeout 60 bash -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio' 2>/dev/null); then
+            TOOL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools | length // 0' 2>/dev/null || echo "0")
+            echo "Found $TOOL_COUNT tools"
+            
+            if [ "$TOOL_COUNT" = "95" ]; then
+              echo "✅ SUCCESS: Exactly 95 tools validated"
+              echo "status=success" >> $GITHUB_OUTPUT
+            else
+              echo "❌ CRITICAL: Expected 95 tools, found $TOOL_COUNT"
+              echo "This violates the project's core requirement"
+              echo "status=failed" >> $GITHUB_OUTPUT
+              exit 1
+            fi
+          else
+            echo "❌ CRITICAL: Tool listing failed or timed out"
+            echo "status=error" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
+      - name: Validate tool names (Claude Desktop compatibility)
+        if: steps.tool-check.outputs.status == 'success'
+        run: |
+          echo "📏 Validating tool name lengths for Claude Desktop..."
+          
+          if RESPONSE=$(timeout 60 bash -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio' 2>/dev/null); then
+            # Check each tool name length
+            LONG_NAMES=$(echo "$RESPONSE" | jq -r '.result.tools[] | select(.name | length >= 64) | .name' 2>/dev/null || echo "")
+            
+            if [ -n "$LONG_NAMES" ]; then
+              echo "❌ CRITICAL: Tool names too long for Claude Desktop (>= 64 chars):"
+              echo "$LONG_NAMES"
+              exit 1
+            else
+              echo "✅ All tool names are Claude Desktop compatible (< 64 chars)"
+            fi
+          else
+            echo "⚠️ WARNING: Could not validate tool names (tool listing failed)"
+          fi
+
+      - name: Check file integrity
+        run: |
+          echo "📄 Checking critical file integrity..."
+          
+          if [ ! -f "src/index.ts" ]; then
+            echo "❌ CRITICAL: src/index.ts is missing!"
+            exit 1
+          fi
+          
+          FILE_SIZE=$(wc -c < src/index.ts)
+          if [ "$FILE_SIZE" -lt 10000 ]; then
+            echo "❌ CRITICAL: src/index.ts is too small ($FILE_SIZE bytes)"
+            echo "Expected size: >10KB (contains 95 tool definitions)"
+            exit 1
+          fi
+          
+          echo "✅ File integrity OK: src/index.ts ($FILE_SIZE bytes)"
+
+  # Test deployment methods with fallbacks
+  deployment-test:
+    name: Test Deployment Methods
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: tool-validation
+    if: success()
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test local deployment
+        run: |
+          echo "🚀 Testing local deployment..."
+          chmod +x deploy-local.sh
+          
+          # Run with timeout and capture output
+          if timeout 300 ./deploy-local.sh > deploy-local.log 2>&1; then
+            echo "✅ Local deployment test passed"
+            tail -n 20 deploy-local.log
+          else
+            echo "❌ Local deployment test failed"
+            echo "Last 20 lines of output:"
+            tail -n 20 deploy-local.log
+            exit 1
+          fi
+
+      - name: Test Docker deployment (if available)
+        run: |
+          echo "🐳 Testing Docker deployment..."
+          
+          if command -v docker >/dev/null 2>&1; then
+            echo "Docker available, testing..."
+            chmod +x deploy.sh
+            
+            if timeout 600 ./deploy.sh --allow-non-main > deploy-docker.log 2>&1; then
+              echo "✅ Docker deployment test passed"
+              tail -n 20 deploy-docker.log
+            else
+              echo "⚠️ Docker deployment test failed (non-blocking)"
+              echo "Last 20 lines of output:"
+              tail -n 20 deploy-docker.log
+            fi
+          else
+            echo "Docker not available, skipping Docker test"
+          fi
+
+  # Generate validation summary
+  validation-summary:
+    name: Validation Summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [tool-validation, deployment-test]
+    if: always()
+    
+    steps:
+      - name: Generate summary
+        run: |
+          echo "📊 MCP Validation Summary"
+          echo "========================"
+          
+          TOOL_STATUS="${{ needs.tool-validation.result }}"
+          DEPLOY_STATUS="${{ needs.deployment-test.result }}"
+          
+          echo "Tool Validation: $TOOL_STATUS"
+          echo "Deployment Test: $DEPLOY_STATUS"
+          
+          if [ "$TOOL_STATUS" = "success" ] && [ "$DEPLOY_STATUS" = "success" ]; then
+            echo "✅ ALL VALIDATIONS PASSED"
+            echo "Repository meets MCP deployment requirements"
+          else
+            echo "❌ VALIDATION FAILURES DETECTED"
+            echo "Review failed jobs above"
+          fi
+
+      - name: Comment on PR (if applicable)
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const toolStatus = '${{ needs.tool-validation.result }}';
+            const deployStatus = '${{ needs.deployment-test.result }}';
+            
+            let report = '## 🔍 MCP Validation Results\n\n';
+            
+            if (toolStatus === 'success' && deployStatus === 'success') {
+              report += '✅ **All validations passed!**\n\n';
+              report += '- Tool count: 95 tools ✅\n';
+              report += '- Claude Desktop compatibility: ✅\n';
+              report += '- Deployment methods: ✅\n';
+              report += '\n🚀 Ready for merge!';
+            } else {
+              report += '❌ **Validation issues detected**\n\n';
+              report += `- Tool validation: ${toolStatus === 'success' ? '✅' : '❌'}\n`;
+              report += `- Deployment test: ${deployStatus === 'success' ? '✅' : '❌'}\n`;
+              report += '\n🔧 Please review and fix the issues above.';
+            }
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: report
+            });
+        continue-on-error: true
