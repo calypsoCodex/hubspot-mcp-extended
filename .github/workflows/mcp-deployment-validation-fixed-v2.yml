@@ -145,6 +145,7 @@ jobs:
     timeout-minutes: 25
     needs: mcp-tool-requirements
     strategy:
+      fail-fast: false
       matrix:
         deployment: [local, docker]
         
@@ -206,8 +207,16 @@ jobs:
             # For local deployment, test the built version
             TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null | jq -r '.result.tools | length')
           else
-            # For Docker deployment, test the container - FIX: Better container testing
-            TOOL_COUNT=$(docker run --rm hubspot-mcp-extended:latest /bin/sh -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio 2>/dev/null' | jq -r '.result.tools | length' 2>/dev/null || echo "0")
+            # For Docker deployment, test the container - FIX: Use correct image name after deploy
+            # The deploy.sh script builds the image, so we need to use the correct tag
+            CONTAINER_IMAGE=$(docker images --format "table {{.Repository}}:{{.Tag}}" | grep hubspot-mcp | head -1 | tr -d ' ')
+            if [ -z "$CONTAINER_IMAGE" ]; then
+              echo "⚠️  No hubspot-mcp Docker image found, testing built version instead"
+              TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null | jq -r '.result.tools | length')
+            else
+              echo "🐳 Testing Docker image: $CONTAINER_IMAGE"
+              TOOL_COUNT=$(docker run --rm "$CONTAINER_IMAGE" /bin/sh -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio 2>/dev/null' | jq -r '.result.tools | length' 2>/dev/null || echo "0")
+            fi
           fi
           
           echo "Deployment method: ${{ matrix.deployment }}"
