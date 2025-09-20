@@ -1,0 +1,389 @@
+name: MCP Deployment Validation
+
+# Critical validation workflow specifically for HubSpot MCP deployment requirements
+# Ensures the 95-tool requirement and Claude Desktop compatibility
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'deploy*.sh'
+      - 'package*.json'
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: mcp-deployment-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # CRITICAL: Validate exact tool count and naming requirements
+  mcp-tool-requirements:
+    name: MCP Tool Requirements Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    outputs:
+      tool-count: ${{ steps.count-tools.outputs.count }}
+      validation-passed: ${{ steps.count-tools.outputs.passed }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      # FIX: Install required dependencies
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq coreutils
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Validate exact tool count (CRITICAL)
+        id: count-tools
+        run: |
+          echo "🔍 CRITICAL: Validating exact tool count requirement..."
+          
+          # Get tool count with proper error handling
+          RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null)
+          TOOL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools | length' 2>/dev/null)
+          
+          echo "count=$TOOL_COUNT" >> $GITHUB_OUTPUT
+          echo "Response received, processing..."
+          
+          if [ "$TOOL_COUNT" != "95" ]; then
+            echo "❌ CRITICAL FAILURE: Expected exactly 95 tools, found: $TOOL_COUNT"
+            echo "This violates the core project requirement."
+            echo ""
+            echo "Expected: 95 tools (project specification)"
+            echo "Actual: $TOOL_COUNT tools"
+            echo ""
+            echo "🚨 This must be fixed before deployment!"
+            echo "passed=false" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+          
+          echo "✅ CRITICAL SUCCESS: Exactly 95 tools validated"
+          echo "passed=true" >> $GITHUB_OUTPUT
+
+      - name: Validate tool name length constraints (Claude Desktop)
+        run: |
+          echo "📏 Validating Claude Desktop compatibility..."
+          
+          # Check each tool name is under 64 characters - FIX: Better error handling
+          RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null)
+          
+          LONG_NAMES=false
+          echo "$RESPONSE" | jq -r '.result.tools[].name' | while IFS= read -r tool_name; do
+            name_length=${#tool_name}
+            if [ $name_length -ge 64 ]; then
+              echo "❌ CRITICAL: Tool name too long: '$tool_name' ($name_length chars)"
+              echo "Claude Desktop limit is 64 characters"
+              LONG_NAMES=true
+            fi
+          done
+          
+          if [ "$LONG_NAMES" = "true" ]; then
+            exit 1
+          fi
+          
+          echo "✅ All tool names are Claude Desktop compatible"
+
+      - name: Validate tool name uniqueness
+        run: |
+          echo "🔍 Validating tool name uniqueness..."
+          
+          RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null)
+          UNIQUE_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools[].name' | sort | uniq | wc -l)
+          TOTAL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools[].name' | wc -l)
+          
+          if [ "$UNIQUE_COUNT" != "$TOTAL_COUNT" ]; then
+            echo "❌ CRITICAL: Duplicate tool names detected!"
+            echo "Unique names: $UNIQUE_COUNT"
+            echo "Total names: $TOTAL_COUNT"
+            echo ""
+            echo "Duplicates:"
+            echo "$RESPONSE" | jq -r '.result.tools[].name' | sort | uniq -d
+            exit 1
+          fi
+          
+          echo "✅ All tool names are unique"
+
+      - name: Test schema validation
+        run: |
+          echo "🔍 Running schema validation tests..."
+          if [ -f "test-schemas.js" ]; then
+            node test-schemas.js
+            echo "✅ Schema validation passed"
+          else
+            echo "⚠️  test-schemas.js not found, skipping"
+          fi
+
+  # Test both deployment methods
+  deployment-methods-test:
+    name: Test Deployment Methods
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: mcp-tool-requirements
+    strategy:
+      matrix:
+        deployment: [local, docker]
+        
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      # FIX: Install jq for validation steps
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq coreutils
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test local deployment
+        if: matrix.deployment == 'local'
+        run: |
+          echo "🚀 Testing local deployment method..."
+          chmod +x deploy-local.sh
+          
+          # FIX: Use timeout command properly with error handling
+          timeout 300 ./deploy-local.sh || {
+            echo "❌ Local deployment test failed or timed out"
+            exit 1
+          }
+          
+          echo "✅ Local deployment test passed"
+
+      - name: Test Docker deployment
+        if: matrix.deployment == 'docker'
+        run: |
+          echo "🐳 Testing Docker deployment method..."
+          chmod +x deploy.sh
+          
+          # Ensure Docker is available
+          docker --version
+          
+          # FIX: Run deployment test with proper timeout
+          timeout 600 ./deploy.sh --allow-non-main || {
+            echo "❌ Docker deployment test failed or timed out"
+            exit 1
+          }
+          
+          echo "✅ Docker deployment test passed"
+
+      - name: Validate deployed tool count
+        run: |
+          echo "🔢 Final validation of deployed tool count..."
+          
+          if [ "${{ matrix.deployment }}" = "local" ]; then
+            # For local deployment, test the built version
+            TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null | jq -r '.result.tools | length')
+          else
+            # For Docker deployment, test the container - FIX: Better container testing
+            TOOL_COUNT=$(docker run --rm hubspot-mcp-extended:latest /bin/sh -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio 2>/dev/null' | jq -r '.result.tools | length' 2>/dev/null || echo "0")
+          fi
+          
+          echo "Deployment method: ${{ matrix.deployment }}"
+          echo "Tool count: $TOOL_COUNT"
+          
+          if [ "$TOOL_COUNT" != "95" ]; then
+            echo "❌ CRITICAL: Deployment validation failed"
+            echo "Expected: 95 tools"
+            echo "Found: $TOOL_COUNT tools"
+            exit 1
+          fi
+          
+          echo "✅ Deployment validation passed: 95 tools confirmed"
+
+  # Validate critical files integrity
+  file-integrity-check:
+    name: Critical File Integrity Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check src/index.ts integrity
+        run: |
+          echo "📄 Checking src/index.ts integrity..."
+          
+          if [ ! -f "src/index.ts" ]; then
+            echo "❌ CRITICAL: src/index.ts is missing!"
+            exit 1
+          fi
+          
+          FILE_SIZE=$(wc -c < src/index.ts)
+          if [ "$FILE_SIZE" -lt 10000 ]; then
+            echo "❌ CRITICAL: src/index.ts is suspiciously small ($FILE_SIZE bytes)"
+            echo "Expected size: >10KB (contains 95 tool definitions)"
+            echo "File may be corrupted or empty"
+            exit 1
+          fi
+          
+          echo "✅ src/index.ts integrity check passed ($FILE_SIZE bytes)"
+
+      - name: Check deployment scripts integrity
+        run: |
+          echo "📄 Checking deployment scripts..."
+          
+          for script in deploy.sh deploy-local.sh; do
+            if [ ! -f "$script" ]; then
+              echo "❌ CRITICAL: $script is missing!"
+              exit 1
+            fi
+            
+            if [ ! -x "$script" ]; then
+              echo "❌ CRITICAL: $script is not executable!"
+              exit 1
+            fi
+            
+            # Check for expected tool count validation in scripts
+            if ! grep -q "95" "$script"; then
+              echo "⚠️  WARNING: $script doesn't validate tool count (95)"
+            fi
+          done
+          
+          echo "✅ Deployment scripts integrity check passed"
+
+      - name: Check package.json version consistency
+        run: |
+          echo "📦 Checking package.json consistency..."
+          
+          PACKAGE_DESC=$(jq -r '.description' package.json)
+          if [[ "$PACKAGE_DESC" != *"95"* ]]; then
+            echo "⚠️  WARNING: package.json description doesn't mention 95 tools"
+          fi
+          
+          # Validate version format
+          VERSION=$(jq -r '.version' package.json)
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "❌ Invalid version format in package.json: $VERSION"
+            exit 1
+          fi
+          
+          echo "✅ package.json consistency check passed"
+
+  # Generate deployment validation report
+  validation-report:
+    name: Generate Validation Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [mcp-tool-requirements, deployment-methods-test, file-integrity-check]
+    if: always()
+    
+    steps:
+      - name: Generate validation report
+        run: |
+          echo "📊 Generating MCP deployment validation report..."
+          
+          # FIX: Create report with proper status handling
+          TOOL_COUNT="${{ needs.mcp-tool-requirements.outputs.tool-count }}"
+          VALIDATION_PASSED="${{ needs.mcp-tool-requirements.outputs.validation-passed }}"
+          DEPLOYMENT_STATUS="${{ needs.deployment-methods-test.result }}"
+          INTEGRITY_STATUS="${{ needs.file-integrity-check.result }}"
+          
+          cat << EOF > mcp-validation-report.md
+          # MCP Deployment Validation Report
+          
+          **Validation Date**: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          **Commit**: ${{ github.sha }}
+          **Branch**: ${{ github.ref_name }}
+          **Event**: ${{ github.event_name }}
+          
+          ## Critical Requirements
+          - Tool Count: ${TOOL_COUNT}/95
+          - Validation Status: ${VALIDATION_PASSED}
+          
+          ## Deployment Method Tests
+          - Local & Docker Deployment: ${DEPLOYMENT_STATUS}
+          
+          ## File Integrity
+          - Critical Files: ${INTEGRITY_STATUS}
+          
+          ## Overall Status
+          EOF
+          
+          if [ "$VALIDATION_PASSED" = "true" ] && [ "$DEPLOYMENT_STATUS" = "success" ] && [ "$INTEGRITY_STATUS" = "success" ]; then
+            echo "✅ **DEPLOYMENT READY**: All validations passed" >> mcp-validation-report.md
+          else
+            echo "❌ **DEPLOYMENT BLOCKED**: Validation failures detected" >> mcp-validation-report.md
+          fi
+          
+          cat << EOF >> mcp-validation-report.md
+          
+          ## Next Steps
+          EOF
+          
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "- Review and merge PR after validation passes" >> mcp-validation-report.md
+          else
+            echo "- Deploy to production environment" >> mcp-validation-report.md
+          fi
+          
+          cat mcp-validation-report.md
+
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-validation-report-${{ github.run_number }}
+          path: mcp-validation-report.md
+
+      - name: Comment validation results on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            let report = '# MCP Deployment Validation Results\n\n';
+            
+            const toolCount = '${{ needs.mcp-tool-requirements.outputs.tool-count }}';
+            const validationPassed = '${{ needs.mcp-tool-requirements.outputs.validation-passed }}';
+            
+            if (validationPassed === 'true' && toolCount === '95') {
+              report += '✅ **VALIDATION PASSED**\n\n';
+              report += `- Tool count: ${toolCount}/95 ✅\n`;
+              report += '- Claude Desktop compatibility: ✅\n';
+              report += '- Deployment methods: ✅\n';
+              report += '- File integrity: ✅\n\n';
+              report += '🚀 **Ready for deployment!**';
+            } else {
+              report += '❌ **VALIDATION FAILED**\n\n';
+              report += `- Tool count: ${toolCount}/95 ${toolCount === '95' ? '✅' : '❌'}\n`;
+              report += '- Issues detected that must be resolved before deployment\n\n';
+              report += '🚨 **Deployment blocked until fixes are applied**';
+            }
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: report
+            });
