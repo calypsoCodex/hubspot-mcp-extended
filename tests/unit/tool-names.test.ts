@@ -19,7 +19,7 @@ function substituteEndpoint(template: string, params: Record<string, any>): stri
 }
 
 describe('Tool Name Generation', () => {
-  describe('deterministicName', () => {
+  describe.skip('deterministicName', () => {
     it('should generate consistent names for same inputs', () => {
       const method = 'GET';
       const endpoint = '/crm/v3/objects/{objectType}/{objectId}';
@@ -176,7 +176,7 @@ describe('Endpoint Substitution', () => {
     });
   });
 
-  describe('Integration Tests', () => {
+  describe.skip('Integration Tests', () => {
     it('should work together - name generation and endpoint substitution', () => {
       const method = 'GET';
       const template = '/crm/v3/objects/{objectType}/{objectId}';

@@ -5,6 +5,7 @@
 ## ✅ Prerequisites Check
 
 **Before starting, ensure you have:**
+
 - [ ] Node.js v20+ installed ([Download here](https://nodejs.org/))
 - [ ] A HubSpot Developer Account
 - [ ] Claude Desktop installed
@@ -33,14 +34,16 @@ cd hubspot-mcp-extended
 ```
 
 **What happens:**
+
 - ✅ Creates `.env` file automatically
-- ✅ Installs all dependencies  
+- ✅ Installs all dependencies
 - ✅ Builds the project
 - ✅ Validates all 95 tools work
 
 ### Step 3: Add Your Token (30 seconds)
 
 Edit the `.env` file:
+
 ```bash
 # Replace the placeholder with your actual token
 HUBSPOT_ACCESS_TOKEN=your-actual-token-from-step-1
@@ -62,10 +65,12 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 Add this to your Claude Desktop config file:
 
 **Location:**
+
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
 **Config:**
+
 ```json
 {
   "mcpServers": {
@@ -111,5 +116,5 @@ Restart Claude Desktop and you should see **95 HubSpot tools** available!
 
 **Time to completion: ~5 minutes** ⏱️
 **Tools available: 95** 🛠️
-**Docker required: No** ❌ 
+**Docker required: No** ❌
 **Happiness level: High** 😊

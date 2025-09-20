@@ -1,4 +1,4 @@
-name: Enhanced Quality Gates
+name: Enhanced Quality Gates DEACTIVATED
 
 on:
   pull_request:

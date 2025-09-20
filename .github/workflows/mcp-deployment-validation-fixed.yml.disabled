@@ -1,4 +1,4 @@
-name: MCP Deployment Validation
+name: MCP Deployment Validation REPLACED
 
 # Critical validation workflow specifically for HubSpot MCP deployment requirements
 # Ensures the 95-tool requirement and Claude Desktop compatibility
