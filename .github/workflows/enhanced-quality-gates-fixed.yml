@@ -1,4 +1,4 @@
-name: Enhanced Quality Gates
+name: Enhanced Quality Gates REPLACED
 
 on:
   pull_request:
