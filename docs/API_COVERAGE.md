@@ -30,7 +30,7 @@ The service provides comprehensive access to HubSpot's API including CRM operati
 With the new unique naming system (v1.1.1), tools are named for clarity:
 
 - `get_v3_obj` - Get CRM objects by type
-- `post_v3_obj_b_read` - Batch read operations  
+- `post_v3_obj_b_read` - Batch read operations
 - `patch_v3_obj` - Update object by ID
 - `delete_v3_obj` - Archive/delete objects
 - `post_v4_assoc_b_create` - Create object associations

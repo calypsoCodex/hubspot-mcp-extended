@@ -7,13 +7,15 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ## Current Status
 
 ### ✅ Working Workflows
+
 - `ci.yml` - Enhanced CI pipeline (working)
 - `basic-quality-gates.yml` - NEW: Basic tool validation (working)
 - `codeql.yml` - Security analysis (working)
 
 ### 🔄 Disabled Workflows (Temporary)
+
 - `enhanced-quality-gates.yml.disabled` - Comprehensive quality validation
-- `mcp-deployment-validation.yml.disabled` - Project-specific validation  
+- `mcp-deployment-validation.yml.disabled` - Project-specific validation
 - `branch-protection-validation.yml.disabled` - Development standards
 - `performance-monitoring.yml.disabled` - Performance regression detection
 - `release-management.yml.disabled` - Automated release process
@@ -21,6 +23,7 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ## Likely Causes of Failure
 
 ### 1. **Missing Dependencies**
+
 ```yaml
 # Probable issues:
 - jq not available by default on GitHub runners
@@ -29,6 +32,7 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ```
 
 ### 2. **Complex YAML Syntax**
+
 ```yaml
 # Potential problems:
 - Multi-line strings with complex escaping
@@ -37,6 +41,7 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ```
 
 ### 3. **Resource/Timeout Issues**
+
 ```yaml
 # Possible timeouts:
 - Build processes taking too long
@@ -45,6 +50,7 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ```
 
 ### 4. **Permission Issues**
+
 ```yaml
 # Permission problems:
 - Missing required GitHub token permissions
@@ -55,16 +61,19 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ## Recovery Strategy
 
 ### Phase 1: Validation ✅ (COMPLETED)
+
 - [x] Create basic working workflow
 - [x] Test essential functionality (tool validation)
 - [x] Disable problematic workflows temporarily
 
 ### Phase 2: Incremental Recovery 🔄 (CURRENT)
+
 - [ ] Fix enhanced-quality-gates.yml first
 - [ ] Test each workflow individually
 - [ ] Add proper error handling and fallbacks
 
 ### Phase 3: Full Restoration 📋 (PLANNED)
+
 - [ ] Re-enable all advanced workflows
 - [ ] Add comprehensive testing
 - [ ] Implement monitoring and alerts
@@ -72,12 +81,15 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ## Specific Issues to Fix
 
 ### Enhanced Quality Gates
+
 **Probable Issues:**
+
 1. `jq` dependency not installed
 2. Complex tool validation logic
 3. Trivy action syntax errors
 
 **Fixes Needed:**
+
 ```yaml
 # Add jq installation
 - name: Install jq
@@ -92,12 +104,15 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ```
 
 ### MCP Deployment Validation
+
 **Probable Issues:**
+
 1. Docker operations without proper setup
 2. Complex conditional logic
 3. Output variable syntax errors
 
 **Fixes Needed:**
+
 ```yaml
 # Add Docker setup
 - name: Set up Docker Buildx
@@ -114,19 +129,25 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ```
 
 ### Performance Monitoring
+
 **Probable Issues:**
+
 1. Memory measurement commands not available
 2. Complex time calculations
 3. Cross-platform compatibility issues
 
 ### Branch Protection Validation
+
 **Probable Issues:**
+
 1. GitHub API permissions
 2. Complex PR validation logic
 3. git command availability
 
 ### Release Management
+
 **Probable Issues:**
+
 1. Tag creation permissions
 2. Complex release note generation
 3. Artifact upload syntax
@@ -134,9 +155,11 @@ Los workflows complejos implementados fallaron al ejecutarse. Se han deshabilita
 ## Immediate Action Plan
 
 ### Step 1: Test Basic Workflow
+
 Monitor the basic-quality-gates.yml workflow to ensure it runs successfully.
 
 ### Step 2: Fix Enhanced Quality Gates
+
 Create a simplified version of enhanced-quality-gates.yml:
 
 ```yaml
@@ -156,21 +179,21 @@ jobs:
         with:
           node-version: '20.x'
           cache: 'npm'
-      
+
       - name: Install system dependencies
         run: sudo apt-get update && sudo apt-get install -y jq
-      
+
       - name: Install npm dependencies
         run: npm ci
-        
+
       - name: Build project
         run: npm run build
-        
+
       - name: Validate tool count
         run: |
           RESPONSE=$(timeout 30 bash -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio' 2>/dev/null || echo "{}")
           TOOL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools | length // 0')
-          
+
           if [ "$TOOL_COUNT" = "95" ]; then
             echo "✅ SUCCESS: 95 tools validated"
           else
@@ -180,17 +203,20 @@ jobs:
 ```
 
 ### Step 3: Incremental Testing
+
 Re-enable workflows one by one, testing each before moving to the next.
 
 ## Monitoring Plan
 
 ### Success Metrics
+
 - [ ] basic-quality-gates.yml runs successfully
 - [ ] Tool count validation works (95 tools)
 - [ ] No workflow failures for 24 hours
 - [ ] All critical validations operational
 
 ### Failure Indicators
+
 - [ ] Workflow timeouts
 - [ ] Missing dependencies errors
 - [ ] Permission denied errors
@@ -199,6 +225,7 @@ Re-enable workflows one by one, testing each before moving to the next.
 ## Rollback Procedure
 
 If issues persist:
+
 1. Keep only basic-quality-gates.yml active
 2. Focus on essential validations only
 3. Implement advanced features in separate repository first

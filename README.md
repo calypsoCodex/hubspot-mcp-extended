@@ -26,12 +26,14 @@ A secure, production-ready Model Context Protocol (MCP) server with 95 comprehen
 ## 📋 Prerequisites
 
 ### Essential (Required)
+
 - **Node.js** (v20 or higher)
 - **npm** (for dependency management)
 - **HubSpot Private App** with appropriate scopes
 - **Claude Desktop** or compatible MCP client
 
 ### Optional (For Full Deployment)
+
 - **Docker and Docker Compose** (only needed for `./deploy.sh`)
 - **macOS/Linux/Windows** (deployment script optimized for macOS)
 
@@ -74,13 +76,15 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 **This server has two modes of operation:**
 
 #### 🔍 **Tool Listing Mode** (No API Key Required)
+
 - **Purpose**: Validate deployment and show available tools
-- **Works without**: HubSpot API token  
+- **Works without**: HubSpot API token
 - **Command**: `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio`
 - **Result**: Shows all 95 available tools ✅
 - **Use case**: Deployment verification, Claude Desktop tool discovery
 
-#### 🚀 **Tool Execution Mode** (API Key Required)  
+#### 🚀 **Tool Execution Mode** (API Key Required)
+
 - **Purpose**: Make real calls to HubSpot API
 - **Requires**: Valid `HUBSPOT_ACCESS_TOKEN` in `.env` file
 - **Example**: Calling `get_v3_obj` to fetch contacts
@@ -90,6 +94,7 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 **Why this design?** This allows you to verify the deployment works (95 tools listed) before configuring your API credentials, improving the setup experience.
 
 #### 🔧 **Quick Validation Commands**
+
 ```bash
 # 1. Verify deployment (no API key needed)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio | jq '.result.tools | length'
@@ -112,13 +117,15 @@ Perfect for first-time users or quick validation:
 ```
 
 **What it does:**
+
 - ✅ Validates Node.js setup
-- ✅ Installs dependencies  
+- ✅ Installs dependencies
 - ✅ Builds the project
 - ✅ Verifies all 95 tools are **available** (tool listing)
 - ✅ Provides next steps for Claude Desktop integration
 
 **Benefits:**
+
 - 🚀 No Docker required
 - ⚡ Quick setup (2-3 minutes)
 - 🔍 Perfect for testing before full deployment
@@ -242,6 +249,7 @@ Test tool listing (works without API key - shows 95 tools)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 
 # Test actual tool execution (requires valid API key in .env)
+
 echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_v3_obj", "arguments": {"objectType": "contacts", "limit": "5"}}}' | node build/index.js --stdio
 
 Test Docker deployment
@@ -254,29 +262,33 @@ Test Docker deployment
 #### First-time setup failing?
 
 🆕 **Try the local deployment first:**
+
 ```bash
 ./deploy-local.sh
 ```
+
 This skips Docker and helps identify basic setup issues.
 
 #### "Expected 95 tools, got: 0"
 
 - **Cause**: Build failure or corrupted src/index.ts file
-- **Solution**: 
+- **Solution**:
+
   ```bash
   # Check file integrity
   wc -l src/index.ts  # Should show >2000 lines
-  
+
   # If corrupted, regenerate
   npm run regenerate:all
   npm run build
   ```
+
 - **Note**: Tool listing (showing 95 tools) should work WITHOUT an API key. If it doesn't, this indicates a build issue, not authentication.
 
 #### "Tool shows but returns authentication error"
 
 - **Cause**: Confusion between tool listing (works without API key) vs tool execution (requires API key)
-- **Solution**: 
+- **Solution**:
   - ✅ **Tool listing works**: You can see 95 tools without API key
   - ❌ **Tool execution fails**: You need valid HUBSPOT_ACCESS_TOKEN in .env
   - **Fix**: Copy your HubSpot Private App token to .env file
