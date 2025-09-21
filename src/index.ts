@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
- * Generated on: 2025-09-21T14:07:46.646Z
+ * Generated on: 2025-09-21T14:10:19.392Z
  * Total tools: 95
  * Enhanced with requestBody schema resolution
  */
@@ -5239,11 +5239,59 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-  // Extract meaningful operation name from endpoint
-  const parts = cleanEndpoint.split('/');
-  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-  // Combine method and operation for deterministic naming
-  return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
+ 
+  // For long names, use abbreviated format
+  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
+  const version = parts.find(p => p.match(/v\d+/)) || 'v3';
+  const pathSegments = parts.filter(p => !p.match(/v\d+/) && !p.startsWith('{'));
+ 
+  // Create a mapping for common long patterns
+  const shortMappings: Record<string, string> = {
+    'associations': 'assoc',
+    'definitions': 'def', 
+    'configurations': 'config',
+    'batch': 'b',
+    'objects': 'obj',
+    'properties': 'props',
+    'schemas': 'schema',
+    'enablement': 'enable',
+    'library': 'lib',
+    'default': 'def'
+  };
+ 
+  // Shorten segments
+  const shortSegments = pathSegments.map(segment => {
+    // Apply mappings
+    if (shortMappings[segment]) {
+      return shortMappings[segment];
+    }
+    
+    // Truncate long segments  
+    if (segment.length > 8) {
+      return segment.substring(0, 6);
+    }
+    
+    return segment;
+  }).slice(0, 4); // Limit to 4 segments max
+ 
+  // Build short name
+  let shortName = `${method.toLowerCase()}_${version}_${shortSegments.join('_')}`;
+ 
+  // Add uniqueness suffix if needed
+  if (shortName.length > 60) {
+    const hash = Math.abs(cleanEndpoint.split('').reduce((a, b) => {
+      a = ((a << 5) - a) + b.charCodeAt(0);
+      return a & a;
+    }, 0));
+    shortName = `${method.toLowerCase()}_${version}_${shortSegments[0] || 'api'}_${hash.toString(36)}`;
+  }
+ 
+  // Final length check
+  if (shortName.length > 63) {
+    shortName = shortName.substring(0, 60) + '_' + Math.random().toString(36).substring(2, 5);
+  }
+ 
+  return shortName;
 }
 
 // Function to substitute path parameters in endpoint template
