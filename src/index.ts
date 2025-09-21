@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
- * Generated on: 2025-09-21T13:45:31.826Z
+ * Generated on: 2025-09-21T14:07:46.646Z
  * Total tools: 95
  * Enhanced with requestBody schema resolution
  */
