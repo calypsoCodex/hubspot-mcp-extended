@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
- * Generated on: 2025-09-21T14:10:19.392Z
+ * Generated on: 2025-09-21T14:46:13.522Z
  * Total tools: 95
- * Enhanced with requestBody schema resolution
  */
 
 // Load environment variables from .env file
@@ -41,70 +40,17 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/read',
-    description: 'Read a batch of objects by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read a batch of objects by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "propertiesWithHistory": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object and their histories.",
-                                  "required": true
-                            },
-                            "idProperty": {
-                                  "type": "string",
-                                  "description": "When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID."
-                            },
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs",
-                            "properties",
-                            "propertiesWithHistory"
-                      ],
-                      "description": "Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property."
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -155,7 +101,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'PATCH',
     endpointTemplate: '/crm/v3/objects/{objectType}/{objectId}',
-    description: 'Update. REQUIRES body parameter with properties to update. Example: {body: {properties: {"firstname": "Updated Name", "email": "newemail@example.com"}}}',
+    description: 'Update',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -166,111 +112,45 @@ const toolsRaw: ToolRaw[] = [
                 "objectId": {
                       "type": "string",
                       "description": "Path parameter objectId"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key value pairs representing the properties of the object.",
-                                  "example": "{\"property_date\":\"1572480000000\",\"property_radio\":\"option_1\",\"property_number\":\"17\",\"property_string\":\"value\",\"property_checkbox\":\"false\",\"property_dropdown\":\"choice_b\",\"property_multiple_checkboxes\":\"chocolate;strawberry\"}",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Represents the input required to create or update a CRM object, containing an object with property names and their corresponding values."
                 }
           },
           "required": [
                 "objectType",
-                "objectId",
-                "body"
+                "objectId"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/merge',
-    description: 'Merge two objects with same type. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
+    description: 'Merge two objects with same type',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "objectIdToMerge": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            },
-                            "primaryObjectId": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "objectIdToMerge",
-                            "primaryObjectId"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/archive',
-    description: 'Archive a batch of objects by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Archive a batch of objects by ID',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -300,10 +180,6 @@ const toolsRaw: ToolRaw[] = [
                 "associationType": {
                       "type": "string",
                       "description": "Path parameter associationType"
-                },
-                "body": {
-                      "type": "object",
-                      "description": "Request body data (schema not specified in OpenAPI)"
                 }
           },
           "required": [
@@ -311,8 +187,7 @@ const toolsRaw: ToolRaw[] = [
                 "objectId",
                 "toObjectType",
                 "toObjectId",
-                "associationType",
-                "body"
+                "associationType"
           ]
     }
   },
@@ -383,258 +258,68 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/create',
-    description: 'Create a batch of objects. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create a batch of objects',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "associations": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "types": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "object",
-                                                                            "properties": {
-                                                                                  "associationCategory": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  },
-                                                                                  "associationTypeId": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  }
-                                                                            },
-                                                                            "required": [
-                                                                                  "associationCategory",
-                                                                                  "associationTypeId"
-                                                                            ],
-                                                                            "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                                      },
-                                                                      "description": "Array of items",
-                                                                      "required": true
-                                                                },
-                                                                "to": {
-                                                                      "type": "object",
-                                                                      "properties": {
-                                                                            "id": {
-                                                                                  "type": "string",
-                                                                                  "description": "string parameter",
-                                                                                  "required": true
-                                                                            }
-                                                                      },
-                                                                      "required": true,
-                                                                      "description": "Object with properties"
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "to",
-                                                                "types"
-                                                          ],
-                                                          "description": "Object with properties"
-                                                    },
-                                                    "description": "Array of items"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "string parameter"
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "object parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "properties"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/update',
-    description: 'Update a batch of objects by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
+    description: 'Update a batch of objects by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object",
-                                                    "example": "my_unique_property_name"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "A unique identifier for tracing the request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The id to be updated. This can be the object id, or the unique property value of the idProperty property",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key-value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/gdpr-delete',
-    description: 'GDPR DELETE. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
+    description: 'GDPR DELETE',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "idProperty": {
-                                  "type": "string",
-                                  "description": "The name of a property whose values are unique for this object"
-                            },
-                            "objectId": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "objectId"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/upsert',
-    description: 'Create or update a batch of objects by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create or update a batch of objects by unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "An identifier for tracing the creation request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The unique ID of the object.",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Represents an object used in batch upsert operations, containing an object’s unique identifier, its properties, and optionally the unique property name and a write trace ID."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -658,217 +343,41 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}',
-    description: 'Create. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
+    description: 'Create',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "associations": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "types": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "associationCategory": {
-                                                                      "type": "string",
-                                                                      "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                                                      "enum": [
-                                                                            "HUBSPOT_DEFINED",
-                                                                            "USER_DEFINED",
-                                                                            "INTEGRATOR_DEFINED"
-                                                                      ],
-                                                                      "required": true
-                                                                },
-                                                                "associationTypeId": {
-                                                                      "type": "integer",
-                                                                      "description": "The ID representing the specific type of association.",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "associationCategory",
-                                                                "associationTypeId"
-                                                          ],
-                                                          "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "to",
-                                              "types"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items"
-                            },
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects."
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/search',
-    description: 'POST /crm/v3/objects/{objectType}/search. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}',
+    description: '(API v3) POST /crm/v3/objects/{objectType}/search',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "query": {
-                                  "type": "string",
-                                  "description": "The search query string, up to 3000 characters."
-                            },
-                            "limit": {
-                                  "type": "integer",
-                                  "description": "The maximum results to return, up to 200 objects."
-                            },
-                            "after": {
-                                  "type": "string",
-                                  "description": "A paging cursor token for retrieving subsequent pages."
-                            },
-                            "sorts": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Specifies sorting order based on object properties."
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "A list of property names to include in the response."
-                            },
-                            "filterGroups": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "filters": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "highValue": {
-                                                                      "type": "string",
-                                                                      "description": "The upper boundary value when using ranged-based filters."
-                                                                },
-                                                                "propertyName": {
-                                                                      "type": "string",
-                                                                      "description": "The name of the property to apply the filter to.",
-                                                                      "required": true
-                                                                },
-                                                                "values": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "string",
-                                                                            "description": "string parameter"
-                                                                      },
-                                                                      "description": "The values to match against the property."
-                                                                },
-                                                                "value": {
-                                                                      "type": "string",
-                                                                      "description": "The value to match against the property."
-                                                                },
-                                                                "operator": {
-                                                                      "type": "string",
-                                                                      "description": "null",
-                                                                      "enum": [
-                                                                            "EQ",
-                                                                            "NEQ",
-                                                                            "LT",
-                                                                            "LTE",
-                                                                            "GT",
-                                                                            "GTE",
-                                                                            "BETWEEN",
-                                                                            "IN",
-                                                                            "NOT_IN",
-                                                                            "HAS_PROPERTY",
-                                                                            "NOT_HAS_PROPERTY",
-                                                                            "CONTAINS_TOKEN",
-                                                                            "NOT_CONTAINS_TOKEN"
-                                                                      ],
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "operator",
-                                                                "propertyName"
-                                                          ],
-                                                          "description": "Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against. "
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "filters"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Up to 6 groups of filters defining additional query criteria."
-                            }
-                      },
-                      "required": [],
-                      "description": "Describes a search request"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/associations/{fromObjectType}/{toObjectType}/batch/create',
-    description: 'Create a batch of associations. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create a batch of associations',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -879,74 +388,18 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "from": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "type": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "example": "contact_to_company",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "from",
-                                              "to",
-                                              "type"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/associations/{fromObjectType}/{toObjectType}/batch/read',
-    description: 'Read a batch of associations. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read a batch of associations',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -957,47 +410,18 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/associations/{fromObjectType}/{toObjectType}/batch/archive',
-    description: 'Archive a batch of associations. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Archive a batch of associations',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1008,170 +432,52 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "from": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "type": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "example": "contact_to_company",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "from",
-                                              "to",
-                                              "type"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/objects/v4/{objectType}/batch/upsert',
-    description: 'Create or update a batch of objects by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create or update a batch of objects by unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "An identifier for tracing the creation request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The unique ID of the object.",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Represents an object used in batch upsert operations, containing an object’s unique identifier, its properties, and optionally the unique property name and a write trace ID."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/gdpr-delete',
-    description: 'GDPR DELETE. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
+    description: 'GDPR DELETE',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "idProperty": {
-                                  "type": "string",
-                                  "description": "The name of a property whose values are unique for this object"
-                            },
-                            "objectId": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "objectId"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/definitions/configurations/{fromObjectType}/{toObjectType}/batch/purge',
-    description: 'Delete. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Delete',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1182,116 +488,28 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "typeId": {
-                                                    "type": "integer",
-                                                    "description": "integer parameter",
-                                                    "required": true
-                                              },
-                                              "category": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "category",
-                                              "typeId"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/read',
-    description: 'Read a batch of objects by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read a batch of objects by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "propertiesWithHistory": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object and their histories.",
-                                  "required": true
-                            },
-                            "idProperty": {
-                                  "type": "string",
-                                  "description": "When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID."
-                            },
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs",
-                            "properties",
-                            "propertiesWithHistory"
-                      ],
-                      "description": "Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property."
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -1342,7 +560,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'PATCH',
     endpointTemplate: '/crm/v4/objects/{objectType}/{objectId}',
-    description: 'Update. REQUIRES body parameter with properties to update. Example: {body: {properties: {"firstname": "Updated Name", "email": "newemail@example.com"}}}',
+    description: 'Update',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1353,72 +571,35 @@ const toolsRaw: ToolRaw[] = [
                 "objectId": {
                       "type": "string",
                       "description": "Path parameter objectId"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key value pairs representing the properties of the object.",
-                                  "example": "{\"property_date\":\"1572480000000\",\"property_radio\":\"option_1\",\"property_number\":\"17\",\"property_string\":\"value\",\"property_checkbox\":\"false\",\"property_dropdown\":\"choice_b\",\"property_multiple_checkboxes\":\"chocolate;strawberry\"}",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Represents the input required to create or update a CRM object, containing an object with property names and their corresponding values."
                 }
           },
           "required": [
                 "objectType",
-                "objectId",
-                "body"
+                "objectId"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/objects/v4/{objectType}/merge',
-    description: 'Merge two objects with same type. REQUIRES body parameter with merge details. Example: {body: {objectIdToMerge: "123", primaryObjectId: "456"}}',
+    description: 'Merge two objects with same type',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "objectIdToMerge": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            },
-                            "primaryObjectId": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "objectIdToMerge",
-                            "primaryObjectId"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/create',
-    description: 'Create. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1429,98 +610,18 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "types": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "associationCategory": {
-                                                                      "type": "string",
-                                                                      "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                                                      "enum": [
-                                                                            "HUBSPOT_DEFINED",
-                                                                            "USER_DEFINED",
-                                                                            "INTEGRATOR_DEFINED"
-                                                                      ],
-                                                                      "required": true
-                                                                },
-                                                                "associationTypeId": {
-                                                                      "type": "integer",
-                                                                      "description": "The ID representing the specific type of association.",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "associationCategory",
-                                                                "associationTypeId"
-                                                          ],
-                                                          "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              },
-                                              "from": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "from",
-                                              "to",
-                                              "types"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/archive',
-    description: 'Delete. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Delete',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1531,96 +632,35 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "from": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "to": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "id": {
-                                                                      "type": "string",
-                                                                      "description": "string parameter",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "id"
-                                                          ],
-                                                          "description": "Object with properties"
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "from",
-                                              "to"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/usage/high-usage-report/{userId}',
-    description: 'Report. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Report',
     inputSchema: {
           "type": "object",
           "properties": {
                 "userId": {
                       "type": "string",
                       "description": "Path parameter userId"
-                },
-                "body": {
-                      "type": "object",
-                      "description": "Request body data (schema not specified in OpenAPI)"
                 }
           },
           "required": [
-                "userId",
-                "body"
+                "userId"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/labels/archive',
-    description: 'Delete Specific Labels. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Delete Specific Labels',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1631,98 +671,18 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "types": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "associationCategory": {
-                                                                      "type": "string",
-                                                                      "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                                                      "enum": [
-                                                                            "HUBSPOT_DEFINED",
-                                                                            "USER_DEFINED",
-                                                                            "INTEGRATOR_DEFINED"
-                                                                      ],
-                                                                      "required": true
-                                                                },
-                                                                "associationTypeId": {
-                                                                      "type": "integer",
-                                                                      "description": "The ID representing the specific type of association.",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "associationCategory",
-                                                                "associationTypeId"
-                                                          ],
-                                                          "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              },
-                                              "from": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "from",
-                                              "to",
-                                              "types"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/read',
-    description: 'Read. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1733,44 +693,11 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              },
-                                              "after": {
-                                                    "type": "string",
-                                                    "description": "string parameter"
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
@@ -1796,18 +723,13 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectId": {
                       "type": "string",
                       "description": "Path parameter toObjectId"
-                },
-                "body": {
-                      "type": "object",
-                      "description": "Request body data (schema not specified in OpenAPI)"
                 }
           },
           "required": [
                 "fromObjectType",
                 "fromObjectId",
                 "toObjectType",
-                "toObjectId",
-                "body"
+                "toObjectId"
           ]
     }
   },
@@ -1831,156 +753,41 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}',
-    description: 'Create. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
+    description: 'Create',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "associations": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "types": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "associationCategory": {
-                                                                      "type": "string",
-                                                                      "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                                                      "enum": [
-                                                                            "HUBSPOT_DEFINED",
-                                                                            "USER_DEFINED",
-                                                                            "INTEGRATOR_DEFINED"
-                                                                      ],
-                                                                      "required": true
-                                                                },
-                                                                "associationTypeId": {
-                                                                      "type": "integer",
-                                                                      "description": "The ID representing the specific type of association.",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "associationCategory",
-                                                                "associationTypeId"
-                                                          ],
-                                                          "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "to",
-                                              "types"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items"
-                            },
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects."
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/update',
-    description: 'Update a batch of objects by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
+    description: 'Update a batch of objects by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object",
-                                                    "example": "my_unique_property_name"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "A unique identifier for tracing the request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The id to be updated. This can be the object id, or the unique property value of the idProperty property",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key-value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/associate/default',
-    description: ' Create Default Associations. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: ' Create Default Associations',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1991,168 +798,35 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "from": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "from",
-                                              "to"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/create',
-    description: 'Create a batch of objects. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create a batch of objects',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "associations": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "types": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "object",
-                                                                            "properties": {
-                                                                                  "associationCategory": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  },
-                                                                                  "associationTypeId": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  }
-                                                                            },
-                                                                            "required": [
-                                                                                  "associationCategory",
-                                                                                  "associationTypeId"
-                                                                            ],
-                                                                            "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                                      },
-                                                                      "description": "Array of items",
-                                                                      "required": true
-                                                                },
-                                                                "to": {
-                                                                      "type": "object",
-                                                                      "properties": {
-                                                                            "id": {
-                                                                                  "type": "string",
-                                                                                  "description": "string parameter",
-                                                                                  "required": true
-                                                                            }
-                                                                      },
-                                                                      "required": true,
-                                                                      "description": "Object with properties"
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "to",
-                                                                "types"
-                                                          ],
-                                                          "description": "Object with properties"
-                                                    },
-                                                    "description": "Array of items"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "string parameter"
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "object parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "properties"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/definitions/configurations/{fromObjectType}/{toObjectType}/batch/create',
-    description: 'Create. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2163,103 +837,28 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "typeId": {
-                                                    "type": "integer",
-                                                    "description": "integer parameter",
-                                                    "required": true
-                                              },
-                                              "category": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "enum": [
-                                                          "HUBSPOT_DEFINED",
-                                                          "USER_DEFINED",
-                                                          "INTEGRATOR_DEFINED"
-                                                    ],
-                                                    "required": true
-                                              },
-                                              "maxToObjectIds": {
-                                                    "type": "integer",
-                                                    "description": "integer parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "category",
-                                              "maxToObjectIds",
-                                              "typeId"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/archive',
-    description: 'Archive a batch of objects by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Archive a batch of objects by ID',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -2322,43 +921,13 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectId": {
                       "type": "string",
                       "description": "Path parameter toObjectId"
-                },
-                "body": {
-                      "type": "array",
-                      "items": {
-                            "type": "object",
-                            "properties": {
-                                  "associationCategory": {
-                                        "type": "string",
-                                        "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                        "enum": [
-                                              "HUBSPOT_DEFINED",
-                                              "USER_DEFINED",
-                                              "INTEGRATOR_DEFINED"
-                                        ],
-                                        "required": true
-                                  },
-                                  "associationTypeId": {
-                                        "type": "integer",
-                                        "description": "The ID representing the specific type of association.",
-                                        "required": true
-                                  }
-                            },
-                            "required": [
-                                  "associationCategory",
-                                  "associationTypeId"
-                            ],
-                            "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                      },
-                      "description": "Array of items"
                 }
           },
           "required": [
                 "objectType",
                 "objectId",
                 "toObjectType",
-                "toObjectId",
-                "body"
+                "toObjectId"
           ]
     }
   },
@@ -2479,43 +1048,18 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inverseLabel": {
-                                  "type": "string",
-                                  "description": "string parameter"
-                            },
-                            "associationTypeId": {
-                                  "type": "integer",
-                                  "description": "integer parameter",
-                                  "required": true
-                            },
-                            "label": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "associationTypeId",
-                            "label"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/labels',
-    description: 'Create. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2526,43 +1070,18 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inverseLabel": {
-                                  "type": "string",
-                                  "description": "string parameter"
-                            },
-                            "name": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            },
-                            "label": {
-                                  "type": "string",
-                                  "description": "string parameter",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "label",
-                            "name"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/definitions/configurations/{fromObjectType}/{toObjectType}/batch/update',
-    description: 'Update. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
+    description: 'Update',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2573,57 +1092,11 @@ const toolsRaw: ToolRaw[] = [
                 "toObjectType": {
                       "type": "string",
                       "description": "Path parameter toObjectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "typeId": {
-                                                    "type": "integer",
-                                                    "description": "integer parameter",
-                                                    "required": true
-                                              },
-                                              "category": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "enum": [
-                                                          "HUBSPOT_DEFINED",
-                                                          "USER_DEFINED",
-                                                          "INTEGRATOR_DEFINED"
-                                                    ],
-                                                    "required": true
-                                              },
-                                              "maxToObjectIds": {
-                                                    "type": "integer",
-                                                    "description": "integer parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "category",
-                                              "maxToObjectIds",
-                                              "typeId"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "fromObjectType",
-                "toObjectType",
-                "body"
+                "toObjectType"
           ]
     }
   },
@@ -2645,259 +1118,11 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm-object-schemas/v3/schemas',
-    description: 'Create a new schema. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create a new schema',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "secondaryDisplayProperties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "The names of secondary properties for this object. These will be displayed as secondary on the HubSpot record page for this object type."
-                            },
-                            "requiredProperties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "The names of properties that should be **required** when creating an object of this type.",
-                                  "required": true
-                            },
-                            "searchableProperties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Names of properties that will be indexed for this object type in by HubSpot's product search."
-                            },
-                            "primaryDisplayProperty": {
-                                  "type": "string",
-                                  "description": "The name of the primary property for this object. This will be displayed as primary on the HubSpot record page for this object type.",
-                                  "example": "my_object_property"
-                            },
-                            "name": {
-                                  "type": "string",
-                                  "description": "A unique name for this object. For internal use only.",
-                                  "example": "my_object",
-                                  "required": true
-                            },
-                            "description": {
-                                  "type": "string",
-                                  "description": "string parameter"
-                            },
-                            "associatedObjects": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Associations defined for this object type.",
-                                  "required": true
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "hidden": {
-                                                    "type": "boolean",
-                                                    "description": "boolean parameter"
-                                              },
-                                              "optionSortStrategy": {
-                                                    "type": "string",
-                                                    "description": "Controls how the property options will be sorted in the HubSpot UI.",
-                                                    "enum": [
-                                                          "DISPLAY_ORDER",
-                                                          "ALPHABETICAL"
-                                                    ]
-                                              },
-                                              "displayOrder": {
-                                                    "type": "integer",
-                                                    "description": "The order that this property should be displayed in the HubSpot UI relative to other properties for this object type. Properties are displayed in order starting with the lowest positive integer value. A value of -1 will cause the property to be displayed **after** any positive values.",
-                                                    "example": 2
-                                              },
-                                              "description": {
-                                                    "type": "string",
-                                                    "description": "A description of the property that will be shown as help text in HubSpot."
-                                              },
-                                              "showCurrencySymbol": {
-                                                    "type": "boolean",
-                                                    "description": "Whether the property will display the currency symbol in the HubSpot UI."
-                                              },
-                                              "label": {
-                                                    "type": "string",
-                                                    "description": "A human-readable property label that will be shown in HubSpot.",
-                                                    "example": "My object property",
-                                                    "required": true
-                                              },
-                                              "type": {
-                                                    "type": "string",
-                                                    "description": "The data type of the property.",
-                                                    "enum": [
-                                                          "string",
-                                                          "number",
-                                                          "date",
-                                                          "datetime",
-                                                          "enumeration",
-                                                          "bool"
-                                                    ],
-                                                    "example": "enumeration",
-                                                    "required": true
-                                              },
-                                              "formField": {
-                                                    "type": "boolean",
-                                                    "description": "Whether the property can be used in a HubSpot form."
-                                              },
-                                              "groupName": {
-                                                    "type": "string",
-                                                    "description": "The name of the group this property belongs to.",
-                                                    "example": "my_object_information"
-                                              },
-                                              "referencedObjectType": {
-                                                    "type": "string",
-                                                    "description": "Defines the options this property will return, e.g. OWNER would return name of users on the portal."
-                                              },
-                                              "textDisplayHint": {
-                                                    "type": "string",
-                                                    "description": "Controls how text properties are formatted in the HubSpot UI",
-                                                    "enum": [
-                                                          "unformatted_single_line",
-                                                          "multi_line",
-                                                          "email",
-                                                          "phone_number",
-                                                          "domain_name",
-                                                          "ip_address",
-                                                          "physical_address",
-                                                          "postal_code"
-                                                    ]
-                                              },
-                                              "name": {
-                                                    "type": "string",
-                                                    "description": "The internal property name, which must be used when referencing the property from the API.",
-                                                    "required": true
-                                              },
-                                              "options": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "hidden": {
-                                                                      "type": "boolean",
-                                                                      "description": "Hidden options won't be shown in HubSpot.",
-                                                                      "example": false,
-                                                                      "required": true
-                                                                },
-                                                                "displayOrder": {
-                                                                      "type": "integer",
-                                                                      "description": "Options are shown in order starting with the lowest positive integer value. Values of -1 will cause the option to be displayed after any positive values.",
-                                                                      "example": 1,
-                                                                      "required": true
-                                                                },
-                                                                "description": {
-                                                                      "type": "string",
-                                                                      "description": "A description of the option.",
-                                                                      "example": "Choice number one"
-                                                                },
-                                                                "label": {
-                                                                      "type": "string",
-                                                                      "description": "A human-readable option label that will be shown in HubSpot.",
-                                                                      "example": "Option A",
-                                                                      "required": true
-                                                                },
-                                                                "value": {
-                                                                      "type": "string",
-                                                                      "description": "The internal value of the option, which must be used when setting the property value through the API.",
-                                                                      "example": "A",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "displayOrder",
-                                                                "hidden",
-                                                                "label",
-                                                                "value"
-                                                          ],
-                                                          "description": "Defines a enumeration property option"
-                                                    },
-                                                    "description": "A list of available options for the property. This field is only required for enumerated properties."
-                                              },
-                                              "searchableInGlobalSearch": {
-                                                    "type": "boolean",
-                                                    "description": "Allow users to search for information entered to this field (limited to 3 properties)"
-                                              },
-                                              "numberDisplayHint": {
-                                                    "type": "string",
-                                                    "description": "Controls how numeric properties are formatted in the HubSpot UI",
-                                                    "enum": [
-                                                          "unformatted",
-                                                          "formatted",
-                                                          "currency",
-                                                          "percentage",
-                                                          "duration",
-                                                          "probability"
-                                                    ]
-                                              },
-                                              "hasUniqueValue": {
-                                                    "type": "boolean",
-                                                    "description": "Whether or not the property's value must be unique. Once set, this can't be changed.",
-                                                    "example": false
-                                              },
-                                              "fieldType": {
-                                                    "type": "string",
-                                                    "description": "Controls how the property appears in HubSpot.",
-                                                    "example": "select",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "fieldType",
-                                              "label",
-                                              "name",
-                                              "type"
-                                        ],
-                                        "description": "Defines a property to create."
-                                  },
-                                  "description": "Properties defined for this object type.",
-                                  "required": true
-                            },
-                            "labels": {
-                                  "type": "object",
-                                  "properties": {
-                                        "plural": {
-                                              "type": "string",
-                                              "description": "The word for multiple objects. (There’s no way to change this later.)",
-                                              "example": "My objects"
-                                        },
-                                        "singular": {
-                                              "type": "string",
-                                              "description": "The word for one object. (There’s no way to change this later.)",
-                                              "example": "My object"
-                                        }
-                                  },
-                                  "required": true,
-                                  "description": "Singular and plural labels for the object. Used in CRM display."
-                            }
-                      },
-                      "required": [
-                            "associatedObjects",
-                            "labels",
-                            "name",
-                            "properties",
-                            "requiredProperties"
-                      ],
-                      "description": "Defines a new object type, its properties, and associations."
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
@@ -2948,121 +1173,27 @@ const toolsRaw: ToolRaw[] = [
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "secondaryDisplayProperties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "The names of secondary properties for this object. These will be displayed as secondary on the HubSpot record page for this object type."
-                            },
-                            "requiredProperties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "The names of properties that should be **required** when creating an object of this type."
-                            },
-                            "searchableProperties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Names of properties that will be indexed for this object type in by HubSpot's product search."
-                            },
-                            "clearDescription": {
-                                  "type": "boolean",
-                                  "description": "boolean parameter"
-                            },
-                            "primaryDisplayProperty": {
-                                  "type": "string",
-                                  "description": "The name of the primary property for this object. This will be displayed as primary on the HubSpot record page for this object type.",
-                                  "example": "my_object_property"
-                            },
-                            "description": {
-                                  "type": "string",
-                                  "description": "string parameter"
-                            },
-                            "restorable": {
-                                  "type": "boolean",
-                                  "description": "boolean parameter"
-                            },
-                            "labels": {
-                                  "type": "object",
-                                  "properties": {
-                                        "plural": {
-                                              "type": "string",
-                                              "description": "The word for multiple objects. (There’s no way to change this later.)",
-                                              "example": "My objects"
-                                        },
-                                        "singular": {
-                                              "type": "string",
-                                              "description": "The word for one object. (There’s no way to change this later.)",
-                                              "example": "My object"
-                                        }
-                                  },
-                                  "required": [],
-                                  "description": "Singular and plural labels for the object. Used in CRM display."
-                            }
-                      },
-                      "required": [],
-                      "description": "Defines attributes to update on an object type."
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm-object-schemas/v3/schemas/{objectType}/associations',
-    description: 'Create an association. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create an association',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "fromObjectTypeId": {
-                                  "type": "string",
-                                  "description": "ID of the primary object type to link from.",
-                                  "example": "2-123456",
-                                  "required": true
-                            },
-                            "name": {
-                                  "type": "string",
-                                  "description": "A unique name for this association.",
-                                  "example": "my_object_to_contact"
-                            },
-                            "toObjectTypeId": {
-                                  "type": "string",
-                                  "description": "ID of the target object type to link to.",
-                                  "example": "contact",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "fromObjectTypeId",
-                            "toObjectTypeId"
-                      ],
-                      "description": "Defines an association between two object types."
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -3091,70 +1222,16 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/read',
-    description: 'Read a batch of quotes by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read a batch of quotes by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "archived": {
                       "type": "boolean",
                       "description": "Whether to return only results that have been archived."
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "propertiesWithHistory": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object and their histories.",
-                                  "required": true
-                            },
-                            "idProperty": {
-                                  "type": "string",
-                                  "description": "When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID."
-                            },
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs",
-                            "properties",
-                            "propertiesWithHistory"
-                      ],
-                      "description": "Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property."
                 }
           },
-          "required": [
-                "body"
-          ]
+          "required": []
     }
   },
   {
@@ -3225,220 +1302,41 @@ const toolsRaw: ToolRaw[] = [
                 "idProperty": {
                       "type": "string",
                       "description": "The name of a property whose values are unique for this object"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key value pairs representing the properties of the object.",
-                                  "example": "{\"property_date\":\"1572480000000\",\"property_radio\":\"option_1\",\"property_number\":\"17\",\"property_string\":\"value\",\"property_checkbox\":\"false\",\"property_dropdown\":\"choice_b\",\"property_multiple_checkboxes\":\"chocolate;strawberry\"}",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Represents the input required to create or update a CRM object, containing an object with property names and their corresponding values."
                 }
           },
           "required": [
-                "quoteId",
-                "body"
+                "quoteId"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/archive',
-    description: 'Archive a batch of quotes by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Archive a batch of quotes by ID',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/create',
-    description: 'Create a batch of quotes. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create a batch of quotes',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "associations": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "types": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "object",
-                                                                            "properties": {
-                                                                                  "associationCategory": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  },
-                                                                                  "associationTypeId": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  }
-                                                                            },
-                                                                            "required": [
-                                                                                  "associationCategory",
-                                                                                  "associationTypeId"
-                                                                            ],
-                                                                            "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                                      },
-                                                                      "description": "Array of items",
-                                                                      "required": true
-                                                                },
-                                                                "to": {
-                                                                      "type": "object",
-                                                                      "properties": {
-                                                                            "id": {
-                                                                                  "type": "string",
-                                                                                  "description": "string parameter",
-                                                                                  "required": true
-                                                                            }
-                                                                      },
-                                                                      "required": true,
-                                                                      "description": "Object with properties"
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "to",
-                                                                "types"
-                                                          ],
-                                                          "description": "Object with properties"
-                                                    },
-                                                    "description": "Array of items"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "string parameter"
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "object parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "properties"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/update',
-    description: 'Update a batch of quotes by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
+    description: 'Update a batch of quotes by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object",
-                                                    "example": "my_unique_property_name"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "A unique identifier for tracing the request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The id to be updated. This can be the object id, or the unique property value of the idProperty property",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key-value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
@@ -3479,256 +1377,31 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes',
-    description: 'Create. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "associations": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "types": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "associationCategory": {
-                                                                      "type": "string",
-                                                                      "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                                                      "enum": [
-                                                                            "HUBSPOT_DEFINED",
-                                                                            "USER_DEFINED",
-                                                                            "INTEGRATOR_DEFINED"
-                                                                      ],
-                                                                      "required": true
-                                                                },
-                                                                "associationTypeId": {
-                                                                      "type": "integer",
-                                                                      "description": "The ID representing the specific type of association.",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "associationCategory",
-                                                                "associationTypeId"
-                                                          ],
-                                                          "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "to",
-                                              "types"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items"
-                            },
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects."
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/upsert',
-    description: 'Create or update a batch of quotes by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create or update a batch of quotes by unique property values',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "An identifier for tracing the creation request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The unique ID of the object.",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Represents an object used in batch upsert operations, containing an object’s unique identifier, its properties, and optionally the unique property name and a write trace ID."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/search',
-    description: 'POST /crm/v3/objects/quotes/search. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}',
+    description: '(API v3) POST /crm/v3/objects/quotes/search',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "query": {
-                                  "type": "string",
-                                  "description": "The search query string, up to 3000 characters."
-                            },
-                            "limit": {
-                                  "type": "integer",
-                                  "description": "The maximum results to return, up to 200 objects."
-                            },
-                            "after": {
-                                  "type": "string",
-                                  "description": "A paging cursor token for retrieving subsequent pages."
-                            },
-                            "sorts": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Specifies sorting order based on object properties."
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "A list of property names to include in the response."
-                            },
-                            "filterGroups": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "filters": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "highValue": {
-                                                                      "type": "string",
-                                                                      "description": "The upper boundary value when using ranged-based filters."
-                                                                },
-                                                                "propertyName": {
-                                                                      "type": "string",
-                                                                      "description": "The name of the property to apply the filter to.",
-                                                                      "required": true
-                                                                },
-                                                                "values": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "string",
-                                                                            "description": "string parameter"
-                                                                      },
-                                                                      "description": "The values to match against the property."
-                                                                },
-                                                                "value": {
-                                                                      "type": "string",
-                                                                      "description": "The value to match against the property."
-                                                                },
-                                                                "operator": {
-                                                                      "type": "string",
-                                                                      "description": "null",
-                                                                      "enum": [
-                                                                            "EQ",
-                                                                            "NEQ",
-                                                                            "LT",
-                                                                            "LTE",
-                                                                            "GT",
-                                                                            "GTE",
-                                                                            "BETWEEN",
-                                                                            "IN",
-                                                                            "NOT_IN",
-                                                                            "HAS_PROPERTY",
-                                                                            "NOT_HAS_PROPERTY",
-                                                                            "CONTAINS_TOKEN",
-                                                                            "NOT_CONTAINS_TOKEN"
-                                                                      ],
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "operator",
-                                                                "propertyName"
-                                                          ],
-                                                          "description": "Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against. "
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "filters"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Up to 6 groups of filters defining additional query criteria."
-                            }
-                      },
-                      "required": [],
-                      "description": "Describes a search request"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
@@ -3756,47 +1429,17 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/batch/archive',
-    description: 'Archive a batch of properties. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Archive a batch of properties',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "name": {
-                                                    "type": "string",
-                                                    "description": "The name of the property to read or modify.",
-                                                    "example": "my_custom_property",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "name"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -3858,29 +1501,11 @@ const toolsRaw: ToolRaw[] = [
                 "groupName": {
                       "type": "string",
                       "description": "Path parameter groupName"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "displayOrder": {
-                                  "type": "integer",
-                                  "description": "Property groups are displayed in order starting with the lowest positive integer value. Values of -1 will cause the property group to be displayed after any positive values.",
-                                  "example": -1
-                            },
-                            "label": {
-                                  "type": "string",
-                                  "description": "A human-readable label that will be shown in HubSpot.",
-                                  "example": "My Property Group"
-                            }
-                      },
-                      "required": [],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "objectType",
-                "groupName",
-                "body"
+                "groupName"
           ]
     }
   },
@@ -3950,350 +1575,45 @@ const toolsRaw: ToolRaw[] = [
                 "propertyName": {
                       "type": "string",
                       "description": "Path parameter propertyName"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "groupName": {
-                                  "type": "string",
-                                  "description": "The name of the property group the property belongs to.",
-                                  "example": "contactinformation"
-                            },
-                            "hidden": {
-                                  "type": "boolean",
-                                  "description": "If true, the property won't be visible and can't be used in HubSpot."
-                            },
-                            "options": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "hidden": {
-                                                    "type": "boolean",
-                                                    "description": "Hidden options won't be shown in HubSpot.",
-                                                    "example": false,
-                                                    "required": true
-                                              },
-                                              "displayOrder": {
-                                                    "type": "integer",
-                                                    "description": "Options are shown in order starting with the lowest positive integer value. Values of -1 will cause the option to be displayed after any positive values.",
-                                                    "example": 1,
-                                                    "required": true
-                                              },
-                                              "description": {
-                                                    "type": "string",
-                                                    "description": "A description of the option.",
-                                                    "example": "Choice number one"
-                                              },
-                                              "label": {
-                                                    "type": "string",
-                                                    "description": "A human-readable option label that will be shown in HubSpot.",
-                                                    "example": "Option A",
-                                                    "required": true
-                                              },
-                                              "value": {
-                                                    "type": "string",
-                                                    "description": "The internal value of the option, which must be used when setting the property value through the API.",
-                                                    "example": "A",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "displayOrder",
-                                              "hidden",
-                                              "label",
-                                              "value"
-                                        ],
-                                        "description": "Defines a enumeration property option"
-                                  },
-                                  "description": "A list of valid options for the property."
-                            },
-                            "displayOrder": {
-                                  "type": "integer",
-                                  "description": "Properties are displayed in order starting with the lowest positive integer value. Values of -1 will cause the Property to be displayed after any positive values.",
-                                  "example": 2
-                            },
-                            "description": {
-                                  "type": "string",
-                                  "description": "A description of the property that will be shown as help text in HubSpot."
-                            },
-                            "calculationFormula": {
-                                  "type": "string",
-                                  "description": "Represents a formula that is used to compute a calculated property."
-                            },
-                            "label": {
-                                  "type": "string",
-                                  "description": "A human-readable property label that will be shown in HubSpot.",
-                                  "example": "My Contact Property"
-                            },
-                            "type": {
-                                  "type": "string",
-                                  "description": "The data type of the property.",
-                                  "enum": [
-                                        "string",
-                                        "number",
-                                        "date",
-                                        "datetime",
-                                        "enumeration",
-                                        "bool"
-                                  ],
-                                  "example": "enumeration"
-                            },
-                            "fieldType": {
-                                  "type": "string",
-                                  "description": "Controls how the property appears in HubSpot.",
-                                  "enum": [
-                                        "textarea",
-                                        "text",
-                                        "date",
-                                        "file",
-                                        "number",
-                                        "select",
-                                        "radio",
-                                        "checkbox",
-                                        "booleancheckbox",
-                                        "calculation_equation"
-                                  ],
-                                  "example": "select"
-                            },
-                            "formField": {
-                                  "type": "boolean",
-                                  "description": "Whether or not the property can be used in a HubSpot form."
-                            }
-                      },
-                      "required": [],
-                      "description": "Object with properties"
                 }
           },
           "required": [
                 "objectType",
-                "propertyName",
-                "body"
+                "propertyName"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/batch/read',
-    description: 'Read a batch of properties. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read a batch of properties',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "archived": {
-                                  "type": "boolean",
-                                  "description": "boolean parameter",
-                                  "required": true
-                            },
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "name": {
-                                                    "type": "string",
-                                                    "description": "The name of the property to read or modify.",
-                                                    "example": "my_custom_property",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "name"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "archived",
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/batch/create',
-    description: 'Create a batch of properties. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create a batch of properties',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "hidden": {
-                                                    "type": "boolean",
-                                                    "description": "If true, the property won't be visible and can't be used in HubSpot."
-                                              },
-                                              "displayOrder": {
-                                                    "type": "integer",
-                                                    "description": "Properties are displayed in order starting with the lowest positive integer value. Values of -1 will cause the property to be displayed after any positive values.",
-                                                    "example": 2
-                                              },
-                                              "description": {
-                                                    "type": "string",
-                                                    "description": "A description of the property that will be shown as help text in HubSpot."
-                                              },
-                                              "label": {
-                                                    "type": "string",
-                                                    "description": "A human-readable property label that will be shown in HubSpot.",
-                                                    "example": "My Contact Property",
-                                                    "required": true
-                                              },
-                                              "type": {
-                                                    "type": "string",
-                                                    "description": "The data type of the property.",
-                                                    "enum": [
-                                                          "string",
-                                                          "number",
-                                                          "date",
-                                                          "datetime",
-                                                          "enumeration",
-                                                          "bool"
-                                                    ],
-                                                    "example": "enumeration",
-                                                    "required": true
-                                              },
-                                              "formField": {
-                                                    "type": "boolean",
-                                                    "description": "Whether or not the property can be used in a HubSpot form."
-                                              },
-                                              "groupName": {
-                                                    "type": "string",
-                                                    "description": "The name of the property group the property belongs to.",
-                                                    "example": "contactinformation",
-                                                    "required": true
-                                              },
-                                              "referencedObjectType": {
-                                                    "type": "string",
-                                                    "description": "Should be set to 'OWNER' when 'externalOptions' is true, which causes the property to dynamically pull option values from the current HubSpot users."
-                                              },
-                                              "name": {
-                                                    "type": "string",
-                                                    "description": "The internal property name, which must be used when referencing the property via the API.",
-                                                    "required": true
-                                              },
-                                              "options": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "hidden": {
-                                                                      "type": "boolean",
-                                                                      "description": "Hidden options won't be shown in HubSpot.",
-                                                                      "example": false,
-                                                                      "required": true
-                                                                },
-                                                                "displayOrder": {
-                                                                      "type": "integer",
-                                                                      "description": "Options are shown in order starting with the lowest positive integer value. Values of -1 will cause the option to be displayed after any positive values.",
-                                                                      "example": 1,
-                                                                      "required": true
-                                                                },
-                                                                "description": {
-                                                                      "type": "string",
-                                                                      "description": "A description of the option.",
-                                                                      "example": "Choice number one"
-                                                                },
-                                                                "label": {
-                                                                      "type": "string",
-                                                                      "description": "A human-readable option label that will be shown in HubSpot.",
-                                                                      "example": "Option A",
-                                                                      "required": true
-                                                                },
-                                                                "value": {
-                                                                      "type": "string",
-                                                                      "description": "The internal value of the option, which must be used when setting the property value through the API.",
-                                                                      "example": "A",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "displayOrder",
-                                                                "hidden",
-                                                                "label",
-                                                                "value"
-                                                          ],
-                                                          "description": "Defines a enumeration property option"
-                                                    },
-                                                    "description": "A list of valid options for the property. This field is required for enumerated properties."
-                                              },
-                                              "calculationFormula": {
-                                                    "type": "string",
-                                                    "description": "Represents a formula that is used to compute a calculated property."
-                                              },
-                                              "hasUniqueValue": {
-                                                    "type": "boolean",
-                                                    "description": "Whether or not the property's value must be unique. Once set, this can't be changed."
-                                              },
-                                              "fieldType": {
-                                                    "type": "string",
-                                                    "description": "Controls how the property appears in HubSpot.",
-                                                    "enum": [
-                                                          "textarea",
-                                                          "text",
-                                                          "date",
-                                                          "file",
-                                                          "number",
-                                                          "select",
-                                                          "radio",
-                                                          "checkbox",
-                                                          "booleancheckbox",
-                                                          "calculation_equation"
-                                                    ],
-                                                    "example": "select",
-                                                    "required": true
-                                              },
-                                              "externalOptions": {
-                                                    "type": "boolean",
-                                                    "description": "Applicable only for 'enumeration' type properties.  Should be set to true in conjunction with a 'referencedObjectType' of 'OWNER'.  Otherwise false."
-                                              }
-                                        },
-                                        "required": [
-                                              "fieldType",
-                                              "groupName",
-                                              "label",
-                                              "name",
-                                              "type"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -4325,158 +1645,17 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}',
-    description: 'Create a property. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create a property',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "hidden": {
-                                  "type": "boolean",
-                                  "description": "If true, the property won't be visible and can't be used in HubSpot."
-                            },
-                            "displayOrder": {
-                                  "type": "integer",
-                                  "description": "Properties are displayed in order starting with the lowest positive integer value. Values of -1 will cause the property to be displayed after any positive values.",
-                                  "example": 2
-                            },
-                            "description": {
-                                  "type": "string",
-                                  "description": "A description of the property that will be shown as help text in HubSpot."
-                            },
-                            "label": {
-                                  "type": "string",
-                                  "description": "A human-readable property label that will be shown in HubSpot.",
-                                  "example": "My Contact Property",
-                                  "required": true
-                            },
-                            "type": {
-                                  "type": "string",
-                                  "description": "The data type of the property.",
-                                  "enum": [
-                                        "string",
-                                        "number",
-                                        "date",
-                                        "datetime",
-                                        "enumeration",
-                                        "bool"
-                                  ],
-                                  "example": "enumeration",
-                                  "required": true
-                            },
-                            "formField": {
-                                  "type": "boolean",
-                                  "description": "Whether or not the property can be used in a HubSpot form."
-                            },
-                            "groupName": {
-                                  "type": "string",
-                                  "description": "The name of the property group the property belongs to.",
-                                  "example": "contactinformation",
-                                  "required": true
-                            },
-                            "referencedObjectType": {
-                                  "type": "string",
-                                  "description": "Should be set to 'OWNER' when 'externalOptions' is true, which causes the property to dynamically pull option values from the current HubSpot users."
-                            },
-                            "name": {
-                                  "type": "string",
-                                  "description": "The internal property name, which must be used when referencing the property via the API.",
-                                  "required": true
-                            },
-                            "options": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "hidden": {
-                                                    "type": "boolean",
-                                                    "description": "Hidden options won't be shown in HubSpot.",
-                                                    "example": false,
-                                                    "required": true
-                                              },
-                                              "displayOrder": {
-                                                    "type": "integer",
-                                                    "description": "Options are shown in order starting with the lowest positive integer value. Values of -1 will cause the option to be displayed after any positive values.",
-                                                    "example": 1,
-                                                    "required": true
-                                              },
-                                              "description": {
-                                                    "type": "string",
-                                                    "description": "A description of the option.",
-                                                    "example": "Choice number one"
-                                              },
-                                              "label": {
-                                                    "type": "string",
-                                                    "description": "A human-readable option label that will be shown in HubSpot.",
-                                                    "example": "Option A",
-                                                    "required": true
-                                              },
-                                              "value": {
-                                                    "type": "string",
-                                                    "description": "The internal value of the option, which must be used when setting the property value through the API.",
-                                                    "example": "A",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "displayOrder",
-                                              "hidden",
-                                              "label",
-                                              "value"
-                                        ],
-                                        "description": "Defines a enumeration property option"
-                                  },
-                                  "description": "A list of valid options for the property. This field is required for enumerated properties."
-                            },
-                            "calculationFormula": {
-                                  "type": "string",
-                                  "description": "Represents a formula that is used to compute a calculated property."
-                            },
-                            "hasUniqueValue": {
-                                  "type": "boolean",
-                                  "description": "Whether or not the property's value must be unique. Once set, this can't be changed."
-                            },
-                            "fieldType": {
-                                  "type": "string",
-                                  "description": "Controls how the property appears in HubSpot.",
-                                  "enum": [
-                                        "textarea",
-                                        "text",
-                                        "date",
-                                        "file",
-                                        "number",
-                                        "select",
-                                        "radio",
-                                        "checkbox",
-                                        "booleancheckbox",
-                                        "calculation_equation"
-                                  ],
-                                  "example": "select",
-                                  "required": true
-                            },
-                            "externalOptions": {
-                                  "type": "boolean",
-                                  "description": "Applicable only for 'enumeration' type properties.  Should be set to true in conjunction with a 'referencedObjectType' of 'OWNER'.  Otherwise false."
-                            }
-                      },
-                      "required": [
-                            "fieldType",
-                            "groupName",
-                            "label",
-                            "name",
-                            "type"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
@@ -4500,115 +1679,33 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/groups',
-    description: 'Create a property group. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create a property group',
     inputSchema: {
           "type": "object",
           "properties": {
                 "objectType": {
                       "type": "string",
                       "description": "Path parameter objectType"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "name": {
-                                  "type": "string",
-                                  "description": "The internal property group name, which must be used when referencing the property group via the API.",
-                                  "example": "mypropertygroup",
-                                  "required": true
-                            },
-                            "displayOrder": {
-                                  "type": "integer",
-                                  "description": "Property groups are displayed in order starting with the lowest positive integer value. Values of -1 will cause the property group to be displayed after any positive values.",
-                                  "example": -1
-                            },
-                            "label": {
-                                  "type": "string",
-                                  "description": "A human-readable label that will be shown in HubSpot.",
-                                  "example": "My Property Group",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "label",
-                            "name"
-                      ],
-                      "description": "Object with properties"
                 }
           },
           "required": [
-                "objectType",
-                "body"
+                "objectType"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/read',
-    description: 'Read a batch of invoices by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
+    description: 'Read a batch of invoices by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
           "properties": {
                 "archived": {
                       "type": "boolean",
                       "description": "Whether to return only results that have been archived."
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "propertiesWithHistory": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object and their histories.",
-                                  "required": true
-                            },
-                            "idProperty": {
-                                  "type": "string",
-                                  "description": "When using a custom unique value property to retrieve records, the name of the property. Do not include this parameter if retrieving by record ID."
-                            },
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs",
-                            "properties",
-                            "propertiesWithHistory"
-                      ],
-                      "description": "Specifies the input for reading a batch of CRM objects, including arrays of object IDs, requested property names (with optional history), and an optional unique identifying property."
                 }
           },
-          "required": [
-                "body"
-          ]
+          "required": []
     }
   },
   {
@@ -4679,220 +1776,41 @@ const toolsRaw: ToolRaw[] = [
                 "idProperty": {
                       "type": "string",
                       "description": "The name of a property whose values are unique for this object"
-                },
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key value pairs representing the properties of the object.",
-                                  "example": "{\"property_date\":\"1572480000000\",\"property_radio\":\"option_1\",\"property_number\":\"17\",\"property_string\":\"value\",\"property_checkbox\":\"false\",\"property_dropdown\":\"choice_b\",\"property_multiple_checkboxes\":\"chocolate;strawberry\"}",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Represents the input required to create or update a CRM object, containing an object with property names and their corresponding values."
                 }
           },
           "required": [
-                "invoiceId",
-                "body"
+                "invoiceId"
           ]
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/archive',
-    description: 'Archive a batch of invoices by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
+    description: 'Archive a batch of invoices by ID',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "string parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/create',
-    description: 'Create a batch of invoices. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
+    description: 'Create a batch of invoices',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "associations": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "types": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "object",
-                                                                            "properties": {
-                                                                                  "associationCategory": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  },
-                                                                                  "associationTypeId": {
-                                                                                        "type": "object",
-                                                                                        "description": "Complex schema (recursion limit reached)",
-                                                                                        "required": true
-                                                                                  }
-                                                                            },
-                                                                            "required": [
-                                                                                  "associationCategory",
-                                                                                  "associationTypeId"
-                                                                            ],
-                                                                            "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                                      },
-                                                                      "description": "Array of items",
-                                                                      "required": true
-                                                                },
-                                                                "to": {
-                                                                      "type": "object",
-                                                                      "properties": {
-                                                                            "id": {
-                                                                                  "type": "string",
-                                                                                  "description": "string parameter",
-                                                                                  "required": true
-                                                                            }
-                                                                      },
-                                                                      "required": true,
-                                                                      "description": "Object with properties"
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "to",
-                                                                "types"
-                                                          ],
-                                                          "description": "Object with properties"
-                                                    },
-                                                    "description": "Array of items"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "string parameter"
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "object parameter",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "properties"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/update',
-    description: 'Update a batch of invoices by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
+    description: 'Update a batch of invoices by internal ID, or unique property values',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object",
-                                                    "example": "my_unique_property_name"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "A unique identifier for tracing the request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The id to be updated. This can be the object id, or the unique property value of the idProperty property",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key-value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Contains an array of CRM object records to be processed in a batch operation, each defined by their ID and properties."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
@@ -4933,256 +1851,31 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices',
-    description: 'Create. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "associations": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "types": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "associationCategory": {
-                                                                      "type": "string",
-                                                                      "description": "The category of the association, such as \"HUBSPOT_DEFINED\".",
-                                                                      "enum": [
-                                                                            "HUBSPOT_DEFINED",
-                                                                            "USER_DEFINED",
-                                                                            "INTEGRATOR_DEFINED"
-                                                                      ],
-                                                                      "required": true
-                                                                },
-                                                                "associationTypeId": {
-                                                                      "type": "integer",
-                                                                      "description": "The ID representing the specific type of association.",
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "associationCategory",
-                                                                "associationTypeId"
-                                                          ],
-                                                          "description": "Defines the type, direction, and details of the relationship between two CRM objects."
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              },
-                                              "to": {
-                                                    "type": "object",
-                                                    "properties": {
-                                                          "id": {
-                                                                "type": "string",
-                                                                "description": "string parameter",
-                                                                "required": true
-                                                          }
-                                                    },
-                                                    "required": true,
-                                                    "description": "Object with properties"
-                                              }
-                                        },
-                                        "required": [
-                                              "to",
-                                              "types"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Array of items"
-                            },
-                            "properties": {
-                                  "type": "object",
-                                  "description": "Key-value pairs for setting properties for the new object.",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "properties"
-                      ],
-                      "description": "Is the input object used to create a new CRM object, containing the properties to be set and optional associations to link the new record with other CRM objects."
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/upsert',
-    description: 'Create or update a batch of invoices by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
+    description: 'Create or update a batch of invoices by unique property values',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "inputs": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "idProperty": {
-                                                    "type": "string",
-                                                    "description": "The name of a property whose values are unique for this object"
-                                              },
-                                              "objectWriteTraceId": {
-                                                    "type": "string",
-                                                    "description": "An identifier for tracing the creation request."
-                                              },
-                                              "id": {
-                                                    "type": "string",
-                                                    "description": "The unique ID of the object.",
-                                                    "required": true
-                                              },
-                                              "properties": {
-                                                    "type": "object",
-                                                    "description": "Key value pairs representing the properties of the object.",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "id",
-                                              "properties"
-                                        ],
-                                        "description": "Represents an object used in batch upsert operations, containing an object’s unique identifier, its properties, and optionally the unique property name and a write trace ID."
-                                  },
-                                  "description": "Array of items",
-                                  "required": true
-                            }
-                      },
-                      "required": [
-                            "inputs"
-                      ],
-                      "description": "Object with properties"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/search',
-    description: 'POST /crm/v3/objects/invoices/search. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}',
+    description: '(API v3) POST /crm/v3/objects/invoices/search',
     inputSchema: {
           "type": "object",
-          "properties": {
-                "body": {
-                      "type": "object",
-                      "properties": {
-                            "query": {
-                                  "type": "string",
-                                  "description": "The search query string, up to 3000 characters."
-                            },
-                            "limit": {
-                                  "type": "integer",
-                                  "description": "The maximum results to return, up to 200 objects."
-                            },
-                            "after": {
-                                  "type": "string",
-                                  "description": "A paging cursor token for retrieving subsequent pages."
-                            },
-                            "sorts": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "Specifies sorting order based on object properties."
-                            },
-                            "properties": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "string",
-                                        "description": "string parameter"
-                                  },
-                                  "description": "A list of property names to include in the response."
-                            },
-                            "filterGroups": {
-                                  "type": "array",
-                                  "items": {
-                                        "type": "object",
-                                        "properties": {
-                                              "filters": {
-                                                    "type": "array",
-                                                    "items": {
-                                                          "type": "object",
-                                                          "properties": {
-                                                                "highValue": {
-                                                                      "type": "string",
-                                                                      "description": "The upper boundary value when using ranged-based filters."
-                                                                },
-                                                                "propertyName": {
-                                                                      "type": "string",
-                                                                      "description": "The name of the property to apply the filter to.",
-                                                                      "required": true
-                                                                },
-                                                                "values": {
-                                                                      "type": "array",
-                                                                      "items": {
-                                                                            "type": "string",
-                                                                            "description": "string parameter"
-                                                                      },
-                                                                      "description": "The values to match against the property."
-                                                                },
-                                                                "value": {
-                                                                      "type": "string",
-                                                                      "description": "The value to match against the property."
-                                                                },
-                                                                "operator": {
-                                                                      "type": "string",
-                                                                      "description": "null",
-                                                                      "enum": [
-                                                                            "EQ",
-                                                                            "NEQ",
-                                                                            "LT",
-                                                                            "LTE",
-                                                                            "GT",
-                                                                            "GTE",
-                                                                            "BETWEEN",
-                                                                            "IN",
-                                                                            "NOT_IN",
-                                                                            "HAS_PROPERTY",
-                                                                            "NOT_HAS_PROPERTY",
-                                                                            "CONTAINS_TOKEN",
-                                                                            "NOT_CONTAINS_TOKEN"
-                                                                      ],
-                                                                      "required": true
-                                                                }
-                                                          },
-                                                          "required": [
-                                                                "operator",
-                                                                "propertyName"
-                                                          ],
-                                                          "description": "Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against. "
-                                                    },
-                                                    "description": "Array of items",
-                                                    "required": true
-                                              }
-                                        },
-                                        "required": [
-                                              "filters"
-                                        ],
-                                        "description": "Object with properties"
-                                  },
-                                  "description": "Up to 6 groups of filters defining additional query criteria."
-                            }
-                      },
-                      "required": [],
-                      "description": "Describes a search request"
-                }
-          },
-          "required": [
-                "body"
-          ]
+          "properties": {},
+          "required": []
     }
   },
   {
@@ -5239,59 +1932,76 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
- 
-  // For long names, use abbreviated format
-  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
-  const version = parts.find(p => p.match(/v\d+/)) || 'v3';
-  const pathSegments = parts.filter(p => !p.match(/v\d+/) && !p.startsWith('{'));
- 
-  // Create a mapping for common long patterns
+  
+  // Smart abbreviations mapping for Claude Desktop compatibility
   const shortMappings: Record<string, string> = {
     'associations': 'assoc',
-    'definitions': 'def', 
-    'configurations': 'config',
-    'batch': 'b',
+    'batch': 'b', 
     'objects': 'obj',
     'properties': 'props',
+    'configurations': 'config',
+    'definitions': 'def',
     'schemas': 'schema',
     'enablement': 'enable',
     'library': 'lib',
     'default': 'def'
   };
- 
-  // Shorten segments
-  const shortSegments = pathSegments.map(segment => {
-    // Apply mappings
+  
+  // Split into meaningful segments
+  const segments = cleanEndpoint.split('/').filter(s => s && !s.startsWith('{'));
+  
+  // Extract version
+  const version = segments.find(s => s.match(/^v\d+$/)) || 'v3';
+  const nonVersionSegments = segments.filter(s => !s.match(/^v\d+$/));
+  
+  // Apply intelligent abbreviations but preserve more uniqueness
+  const shortSegments = nonVersionSegments.map((segment, index) => {
     if (shortMappings[segment]) {
       return shortMappings[segment];
     }
-    
-    // Truncate long segments  
+    // For uniqueness, keep more characters for distinctive segments
     if (segment.length > 8) {
-      return segment.substring(0, 6);
+      // For long segments, keep first 4 + last 2 chars for uniqueness
+      return segment.substring(0, 4) + segment.slice(-2);
+    }
+    return segment;
+  });
+  
+  // Build base name with more segments for uniqueness: method_version_segments
+  const baseParts = [method.toLowerCase(), version, ...shortSegments];
+  let baseName = baseParts.join('_');
+  
+  // Create a simple hash for uniqueness from full endpoint
+  const hash = cleanEndpoint.split('').reduce((a, b) => {
+    a = ((a << 5) - a) + b.charCodeAt(0);
+    return a & a; // Convert to 32-bit integer
+  }, 0);
+  const hashStr = Math.abs(hash).toString(36).slice(0, 3); // 3 char hash
+  
+  // If too long, progressively truncate while maintaining uniqueness
+  if (baseName.length > 55) { // Leave room for hash
+    // Try with fewer segments first
+    const limitedSegments = shortSegments.slice(0, 3); // max 3 segments
+    baseName = [method.toLowerCase(), version, ...limitedSegments].join('_');
+    
+    // If still too long, truncate each segment more aggressively
+    if (baseName.length > 55) {
+      const veryShortSegments = limitedSegments.map((seg, idx) => 
+        seg.length > 3 ? seg.substring(0, 3) : seg
+      );
+      baseName = [method.toLowerCase(), version, ...veryShortSegments].join('_');
     }
     
-    return segment;
-  }).slice(0, 4); // Limit to 4 segments max
- 
-  // Build short name
-  let shortName = `${method.toLowerCase()}_${version}_${shortSegments.join('_')}`;
- 
-  // Add uniqueness suffix if needed
-  if (shortName.length > 60) {
-    const hash = Math.abs(cleanEndpoint.split('').reduce((a, b) => {
-      a = ((a << 5) - a) + b.charCodeAt(0);
-      return a & a;
-    }, 0));
-    shortName = `${method.toLowerCase()}_${version}_${shortSegments[0] || 'api'}_${hash.toString(36)}`;
+    // Final fallback: hard truncate
+    if (baseName.length > 55) {
+      baseName = baseName.substring(0, 55);
+    }
   }
- 
-  // Final length check
-  if (shortName.length > 63) {
-    shortName = shortName.substring(0, 60) + '_' + Math.random().toString(36).substring(2, 5);
-  }
- 
-  return shortName;
+  
+  // Add hash for uniqueness guarantee
+  const finalName = `${baseName}_${hashStr}`;
+  
+  return finalName.replace(/_+$/, '');
 }
 
 // Function to substitute path parameters in endpoint template
