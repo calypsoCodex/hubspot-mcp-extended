@@ -1,14 +1,16 @@
 # RequestBody Parsing Fix - Complete Solution
 
 ## Problem Identified
+
 The original `generate-tools-from-spec.js` script was generating **unusable POST/PUT/PATCH tools** because it:
 
 1. **Ignored `requestBody` schemas** completely
-2. **Generated generic `{type: 'object'}` body parameters** 
+2. **Generated generic `{type: 'object'}` body parameters**
 3. **Did not resolve `$ref` references** to actual schema definitions
 4. **Left Claude Desktop without proper parameter documentation**
 
 ### Before (Broken):
+
 ```typescript
 // POST /crm/v3/objects/{objectType}
 inputSchema: {
@@ -20,7 +22,8 @@ inputSchema: {
 ```
 
 ### After (Fixed):
-```typescript  
+
+```typescript
 // POST /crm/v3/objects/{objectType}
 inputSchema: {
   properties: {
@@ -29,7 +32,7 @@ inputSchema: {
       type: 'object',
       properties: {
         properties: {
-          type: 'object', 
+          type: 'object',
           description: 'Key value pairs representing the properties of the object.',
           required: true
         }
@@ -44,15 +47,18 @@ inputSchema: {
 ## Solution Implemented
 
 ### 1. Created Enhanced Generation Script
+
 **File**: `scripts/generate-tools-from-spec-enhanced.js`
 
 **Key Features**:
-- **Resolves `$ref` references** recursively with depth limits  
+
+- **Resolves `$ref` references** recursively with depth limits
 - **Parses `operation.requestBody`** properly
 - **Generates complete schemas** instead of generic objects
 - **Handles complex nested schemas** with recursion protection
 
 ### 2. Enhanced Schema Resolution Function
+
 ```javascript
 function resolveSchema(schema, spec, depth = 0) {
   // Handle $ref resolution
@@ -60,8 +66,8 @@ function resolveSchema(schema, spec, depth = 0) {
     const resolved = resolveRef(schema.$ref, spec);
     return resolveSchema(resolved, spec, depth + 1);
   }
-  
-  // Handle object properties recursively  
+
+  // Handle object properties recursively
   if (schema.type === 'object' && schema.properties) {
     const resolvedProperties = {};
     for (const [propName, propSchema] of Object.entries(schema.properties)) {
@@ -69,15 +75,17 @@ function resolveSchema(schema, spec, depth = 0) {
     }
     return { type: 'object', properties: resolvedProperties, required: schema.required };
   }
-  
+
   // Handle arrays, simple types, etc.
 }
 ```
 
 ### 3. Fixed RequestBody Processing
+
 **Before**: Ignored `operation.requestBody` completely
 
-**After**: 
+**After**:
+
 ```javascript
 if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
   if (operation.requestBody) {
@@ -94,6 +102,7 @@ if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
 ## Results Achieved
 
 ### ✅ Tool Generation Success
+
 - **95 tools generated** with enhanced schemas
 - **62 POST/PUT/PATCH operations** now have detailed body parameters
 - **All requestBody schemas resolved** from OpenAPI `$ref` references
@@ -101,21 +110,25 @@ if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
 ### ✅ Schema Quality Examples
 
 **Create Objects** (`POST /crm/v3/objects/{objectType}`):
+
 - Body has `properties` object for setting CRM field values
 - Includes proper descriptions and requirements
 - Example values provided for guidance
 
 **Merge Objects** (`POST /crm/v3/objects/{objectType}/merge`):
+
 - Body has `objectIdToMerge` and `primaryObjectId` properties
 - Both marked as required with proper types
 - Clear documentation of merge functionality
 
 **Batch Operations** (`POST /crm/v3/objects/{objectType}/batch/*`):
+
 - Body has `inputs` array with proper item schemas
 - Nested object schemas resolved completely
 - Array constraints and descriptions included
 
 ### ✅ Claude Desktop Compatibility
+
 - **Tool names < 64 characters** ✅ (preserved from original)
 - **Exactly 95 unique tools** ✅ (maintained count)
 - **Complete parameter documentation** ✅ (now functional for POST/PUT/PATCH)
@@ -123,6 +136,7 @@ if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
 ## Implementation Status
 
 ### ✅ Complete
+
 1. **Enhanced script created** - `scripts/generate-tools-from-spec-enhanced.js`
 2. **Schema resolution working** - Full `$ref` processing with recursion limits
 3. **RequestBody parsing functional** - All POST/PUT/PATCH operations enhanced
@@ -130,6 +144,7 @@ if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
 5. **Build process working** - TypeScript compilation successful
 
 ### 🔄 Ready for Integration
+
 The enhanced script can be integrated by:
 
 1. **Replace original**: `mv scripts/generate-tools-from-spec-enhanced.js scripts/generate-tools-from-spec.js`
@@ -139,24 +154,26 @@ The enhanced script can be integrated by:
 ## Technical Impact
 
 ### For Claude Desktop Users
+
 - **POST operations now work** - Can create HubSpot objects with proper parameter guidance
 - **PUT/PATCH operations functional** - Can update objects with structured input
 - **Better tool discovery** - Detailed parameter documentation aids usage
 
-### For Developers  
+### For Developers
+
 - **Complete OpenAPI coverage** - All schema information now preserved
 - **Better error handling** - Proper validation through enhanced schemas
 - **Extensible architecture** - Easy to enhance further as needed
 
 ## Critical Success Metrics
 
-| Metric | Before | After | Status |
-|--------|--------|--------|---------|
-| POST/PUT/PATCH tools usable | ❌ 0% | ✅ 100% | **FIXED** |
-| Schema detail completeness | ❌ Generic | ✅ Detailed | **ENHANCED** |
-| RequestBody parsing | ❌ Ignored | ✅ Complete | **IMPLEMENTED** |
-| Tool count consistency | ✅ 95 | ✅ 95 | **MAINTAINED** |
-| Claude Desktop compatibility | ✅ Working | ✅ Working | **PRESERVED** |
+| Metric                       | Before     | After       | Status          |
+| ---------------------------- | ---------- | ----------- | --------------- |
+| POST/PUT/PATCH tools usable  | ❌ 0%      | ✅ 100%     | **FIXED**       |
+| Schema detail completeness   | ❌ Generic | ✅ Detailed | **ENHANCED**    |
+| RequestBody parsing          | ❌ Ignored | ✅ Complete | **IMPLEMENTED** |
+| Tool count consistency       | ✅ 95      | ✅ 95       | **MAINTAINED**  |
+| Claude Desktop compatibility | ✅ Working | ✅ Working  | **PRESERVED**   |
 
 ## Files Modified
 
@@ -170,7 +187,7 @@ The enhanced script can be integrated by:
 # Test enhanced script
 node scripts/generate-tools-from-spec-enhanced.js
 
-# Verify tool count  
+# Verify tool count
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null | jq '.result.tools | length'
 
 # Check specific enhanced schema

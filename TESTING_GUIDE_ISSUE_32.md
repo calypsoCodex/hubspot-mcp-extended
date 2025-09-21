@@ -7,6 +7,7 @@ This branch `fix/requestbody-parsing-enhancement` resolves **Issue #32**: POST/P
 ## 📥 How to Test This Branch
 
 ### 1. Clone and Switch to This Branch
+
 ```bash
 git clone https://github.com/your-username/hubspot-mcp-extended.git
 cd hubspot-mcp-extended
@@ -14,6 +15,7 @@ git checkout fix/requestbody-parsing-enhancement
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
@@ -21,6 +23,7 @@ npm install
 ### 3. Verify the Fix Works
 
 #### A. Test Enhanced Schema Generation
+
 ```bash
 # Run the enhanced script
 node scripts/generate-tools-from-spec-enhanced.js
@@ -30,6 +33,7 @@ node scripts/generate-tools-from-spec-enhanced.js
 ```
 
 #### B. Build and Test Tools
+
 ```bash
 # Build the project
 npm run build
@@ -40,12 +44,14 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 ```
 
 #### C. Compare Schema Improvements
+
 ```bash
 # See before/after comparison
 node scripts/compare-schema-improvements.js
 ```
 
 #### D. Validate Enhanced Schemas
+
 ```bash
 # Check that POST tools now have detailed body schemas
 grep -A20 -B5 '"body":' src/index.ts | head -50
@@ -65,14 +71,16 @@ grep -A20 -B5 '"body":' src/index.ts | head -50
    - Nested object resolution
 
 ### ❌ Before This Fix:
+
 ```json
 "body": {
-  "type": "object", 
+  "type": "object",
   "description": "Request body data"
 }
 ```
 
 ### ✅ After This Fix:
+
 ```json
 "body": {
   "type": "object",
@@ -91,18 +99,21 @@ grep -A20 -B5 '"body":' src/index.ts | head -50
 ## 🧪 Specific Tests to Run
 
 ### Test 1: Merge Operation Schema
+
 ```bash
 grep -A30 'merge' src/index.ts | grep -A20 '"body":'
 # Should show objectIdToMerge and primaryObjectId properties
 ```
 
-### Test 2: Create Operation Schema  
+### Test 2: Create Operation Schema
+
 ```bash
 grep -A30 'POST.*{objectType}\"' src/index.ts | grep -A20 '"body":'
 # Should show properties and associations structure
 ```
 
 ### Test 3: Batch Operations Schema
+
 ```bash
 grep -A30 'batch/create' src/index.ts | grep -A20 '"body":'
 # Should show inputs array with detailed item schemas
@@ -127,7 +138,7 @@ npm run build && echo "Build successful"
 ## 📝 What Files Were Changed
 
 - `scripts/generate-tools-from-spec-enhanced.js` - Complete rewrite with requestBody parsing
-- `src/index.ts` - Regenerated with enhanced schemas  
+- `src/index.ts` - Regenerated with enhanced schemas
 - `REQUESTBODY_PARSING_FIX.md` - Detailed documentation
 - `test-enhanced-schemas.js` - Validation script
 - `scripts/compare-schema-improvements.js` - Before/after demo
@@ -144,8 +155,9 @@ If this branch works correctly, you should see:
 ## 🚀 Ready for Claude Desktop
 
 After this fix, Claude Desktop users will be able to:
+
 - **Create HubSpot objects** with proper parameter guidance
-- **Update existing objects** with structured input validation  
+- **Update existing objects** with structured input validation
 - **Understand required fields** for all create/update operations
 
 ---

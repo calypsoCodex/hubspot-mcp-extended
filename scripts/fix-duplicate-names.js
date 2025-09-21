@@ -18,17 +18,17 @@ while ((match = toolRegex.exec(content)) !== null) {
   matches.push({
     name: match[1],
     fullMatch: match[0],
-    index: match.index
+    index: match.index,
   });
 }
 
 // Find duplicates
 const nameCount = {};
-matches.forEach(match => {
+matches.forEach((match) => {
   nameCount[match.name] = (nameCount[match.name] || 0) + 1;
 });
 
-const duplicates = Object.keys(nameCount).filter(name => nameCount[name] > 1);
+const duplicates = Object.keys(nameCount).filter((name) => nameCount[name] > 1);
 console.log(`Found ${duplicates.length} duplicate names:`, duplicates);
 
 // Create uniqueness mappings
@@ -38,12 +38,12 @@ let updatedContent = content;
 // Sort matches by index (reverse order to avoid index shifting)
 const sortedMatches = matches.sort((a, b) => b.index - a.index);
 
-sortedMatches.forEach(match => {
+sortedMatches.forEach((match) => {
   if (duplicates.includes(match.name)) {
     // Generate unique name by adding suffix
     nameUsageCount[match.name] = (nameUsageCount[match.name] || 0) + 1;
     const suffix = nameUsageCount[match.name];
-    
+
     let newName = match.name;
     if (suffix > 1) {
       // Add distinguishing suffix based on position/context
@@ -57,14 +57,15 @@ sortedMatches.forEach(match => {
         newName = match.name + '_' + suffix;
       }
     }
-    
+
     // Replace in content
     const oldPattern = match.fullMatch;
     const newPattern = oldPattern.replace(match.name, newName);
-    updatedContent = updatedContent.substring(0, match.index) + 
-                    newPattern + 
-                    updatedContent.substring(match.index + oldPattern.length);
-    
+    updatedContent =
+      updatedContent.substring(0, match.index) +
+      newPattern +
+      updatedContent.substring(match.index + oldPattern.length);
+
     console.log(`  ✅ ${match.name} → ${newName}`);
   }
 });
@@ -80,10 +81,13 @@ const { execSync } = require('child_process');
 try {
   execSync('npm run build', { stdio: 'inherit', cwd: path.join(__dirname, '..') });
   console.log('✅ Rebuild successful!');
-  
+
   // Verify fix
   console.log('🔍 Verifying fix...');
-  execSync('node scripts/audit-tools.js | grep "duplicate names"', { stdio: 'inherit', cwd: path.join(__dirname, '..') });
+  execSync('node scripts/audit-tools.js | grep "duplicate names"', {
+    stdio: 'inherit',
+    cwd: path.join(__dirname, '..'),
+  });
 } catch (error) {
   console.log('Build completed, checking results...');
 }

@@ -21,10 +21,10 @@ function resolveRef(ref, spec) {
   if (!ref || !ref.startsWith('#/')) {
     return null;
   }
-  
+
   const pathParts = ref.split('/').slice(1); // Remove '#'
   let resolved = spec;
-  
+
   for (const part of pathParts) {
     if (resolved && typeof resolved === 'object' && part in resolved) {
       resolved = resolved[part];
@@ -33,7 +33,7 @@ function resolveRef(ref, spec) {
       return null;
     }
   }
-  
+
   return resolved;
 }
 
@@ -43,11 +43,11 @@ function resolveSchema(schema, spec, depth = 0) {
     console.warn('⚠️ Maximum recursion depth reached, stopping schema resolution');
     return { type: 'object', description: 'Complex schema (recursion limit reached)' };
   }
-  
+
   if (!schema) {
     return { type: 'object', description: 'No schema available' };
   }
-  
+
   // Handle $ref
   if (schema.$ref) {
     const resolved = resolveRef(schema.$ref, spec);
@@ -56,46 +56,46 @@ function resolveSchema(schema, spec, depth = 0) {
     }
     return { type: 'object', description: `Reference: ${schema.$ref}` };
   }
-  
+
   // Handle object type with properties
   if (schema.type === 'object' && schema.properties) {
     const resolvedProperties = {};
     const required = schema.required || [];
-    
+
     for (const [propName, propSchema] of Object.entries(schema.properties)) {
       resolvedProperties[propName] = resolveSchema(propSchema, spec, depth + 1);
-      
+
       // Mark as required if it's in the required array
       if (required.includes(propName)) {
         resolvedProperties[propName].required = true;
       }
     }
-    
+
     return {
       type: 'object',
       properties: resolvedProperties,
       required: required,
       description: schema.description || 'Object with properties',
-      additionalProperties: schema.additionalProperties
+      additionalProperties: schema.additionalProperties,
     };
   }
-  
+
   // Handle array type
   if (schema.type === 'array' && schema.items) {
     return {
       type: 'array',
       items: resolveSchema(schema.items, spec, depth + 1),
-      description: schema.description || 'Array of items'
+      description: schema.description || 'Array of items',
     };
   }
-  
+
   // Handle simple types
   return {
     type: schema.type || 'string',
     description: schema.description || `${schema.type || 'string'} parameter`,
     enum: schema.enum,
     pattern: schema.pattern,
-    example: schema.example
+    example: schema.example,
   };
 }
 
@@ -122,63 +122,64 @@ console.log(`✅ ${toolCount} tools generated with enhanced schemas and descript
 
 // Enhanced description generator with examples and guidance
 function enhanceDescription(operation, path, method) {
-  const baseDescription = operation.summary || operation.description || `${method.toUpperCase()} ${path}`;
-  
+  const baseDescription =
+    operation.summary || operation.description || `${method.toUpperCase()} ${path}`;
+
   // Add specific guidance for common problematic operations
   if (method.toUpperCase() === 'POST') {
     // Search operations
     if (path.includes('/search')) {
       return `${baseDescription}. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}`;
     }
-    
-    // Batch read operations  
+
+    // Batch read operations
     if (path.includes('/batch/read')) {
       return `${baseDescription}. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}`;
     }
-    
+
     // Batch create operations
     if (path.includes('/batch/create')) {
       return `${baseDescription}. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}`;
     }
-    
+
     // Batch update operations
     if (path.includes('/batch/update')) {
       return `${baseDescription}. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}`;
     }
-    
+
     // Batch archive operations
     if (path.includes('/batch/archive')) {
       return `${baseDescription}. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}`;
     }
-    
+
     // Single object create
     if (path.includes('/objects/{objectType}') && !path.includes('/batch')) {
       return `${baseDescription}. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}`;
     }
-    
+
     // Merge operations
     if (path.includes('/merge')) {
       return `${baseDescription}. REQUIRES body parameter with merge details. Example: {body: {objectIdToMerge: "123", primaryObjectId: "456"}}`;
     }
-    
+
     // Association operations
     if (path.includes('/associations/') && path.includes('/batch/create')) {
       return `${baseDescription}. REQUIRES body parameter with association details. Example: {body: {inputs: [{"from": {"id": "123"}, "to": {"id": "456"}, "types": [{"associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 1}]}]}}`;
     }
   }
-  
+
   // PATCH operations
   if (method.toUpperCase() === 'PATCH') {
     if (path.includes('/objects/{objectType}/{objectId}')) {
       return `${baseDescription}. REQUIRES body parameter with properties to update. Example: {body: {properties: {"firstname": "Updated Name", "email": "newemail@example.com"}}}`;
     }
   }
-  
+
   // Add general POST guidance if no specific pattern matched
   if (method.toUpperCase() === 'POST') {
     return `${baseDescription}. REQUIRES body parameter with request data. Check the inputSchema for required body structure.`;
   }
-  
+
   return baseDescription;
 }
 
@@ -217,25 +218,26 @@ function generateInputSchemaEnhanced(operation, path, method, spec) {
 
   // ENHANCED: Parse requestBody with $ref resolution
   if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
-    
     if (operation.requestBody) {
       const contentType = operation.requestBody.content?.['application/json'];
       if (contentType && contentType.schema) {
         // Resolve the schema completely
         const resolvedBodySchema = resolveSchema(contentType.schema, spec);
-        
+
         properties.body = {
           ...resolvedBodySchema,
-          description: resolvedBodySchema.description || 'Request body data with resolved schema'
+          description: resolvedBodySchema.description || 'Request body data with resolved schema',
         };
-        
+
         // Mark body as required if specified in requestBody
         if (operation.requestBody.required !== false) {
           required.push('body');
         }
-        
-        console.log(`📝 Enhanced schema for ${operation.method?.toUpperCase()} ${path}:`, 
-                   JSON.stringify(resolvedBodySchema, null, 2).substring(0, 200) + '...');
+
+        console.log(
+          `📝 Enhanced schema for ${operation.method?.toUpperCase()} ${path}:`,
+          JSON.stringify(resolvedBodySchema, null, 2).substring(0, 200) + '...'
+        );
       }
     } else {
       // Fallback for operations without explicit requestBody
@@ -491,14 +493,15 @@ console.log('🔧 Now run: npm run build && npm run test');
 
 // Optional: Write a comparison report
 const schemaComparisonReport = tools
-  .filter(tool => ['POST', 'PUT', 'PATCH'].includes(tool.method))
+  .filter((tool) => ['POST', 'PUT', 'PATCH'].includes(tool.method))
   .slice(0, 5) // First 5 POST/PUT/PATCH operations for sample
-  .map(tool => ({
+  .map((tool) => ({
     method: tool.method,
     endpoint: tool.endpointTemplate,
-    hasEnhancedSchema: tool.inputSchema.properties.body && 
-                      (tool.inputSchema.properties.body.type !== 'object' ||
-                       tool.inputSchema.properties.body.properties)
+    hasEnhancedSchema:
+      tool.inputSchema.properties.body &&
+      (tool.inputSchema.properties.body.type !== 'object' ||
+        tool.inputSchema.properties.body.properties),
   }));
 
 console.log('\n📝 Sample enhanced schemas:');

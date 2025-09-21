@@ -10,16 +10,16 @@ let content = fs.readFileSync(filePath, 'utf8');
 
 // Smart abbreviations mapping based on project rules
 const shortMappings = {
-  'associations': 'assoc',
-  'batch': 'b', 
-  'objects': 'obj',
-  'properties': 'props',
-  'configurations': 'config',
-  'definitions': 'def',
-  'schemas': 'schema',
-  'enablement': 'enable',
-  'library': 'lib',
-  'default': 'def'
+  associations: 'assoc',
+  batch: 'b',
+  objects: 'obj',
+  properties: 'props',
+  configurations: 'config',
+  definitions: 'def',
+  schemas: 'schema',
+  enablement: 'enable',
+  library: 'lib',
+  default: 'def',
 };
 
 // Create the correct deterministicName function
@@ -81,9 +81,12 @@ try {
 // Quick verification
 console.log('🔍 Quick verification...');
 try {
-  const result = execSync('echo \'{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}\' | node build/index.js --stdio 2>/dev/null | jq -r ".result.tools[] | select(.name | length > 64) | .name" | wc -l', { encoding: 'utf8' });
+  const result = execSync(
+    'echo \'{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}\' | node build/index.js --stdio 2>/dev/null | jq -r ".result.tools[] | select(.name | length > 64) | .name" | wc -l',
+    { encoding: 'utf8' }
+  );
   const longNames = parseInt(result.trim());
-  
+
   if (longNames === 0) {
     console.log('🎉 SUCCESS: All tool names are now under 64 characters!');
   } else {
