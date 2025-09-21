@@ -190,7 +190,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubs
 
 ## 🎯 Implementation Status
 
-1. ✅ **Local build**: Working with 71 tools
+1. ✅ **Local build**: Working with 95 tools
 2. ✅ **Docker Compose**: Persistent container with `docker exec` access
 3. ✅ **macOS compatibility**: Native deployment without GNU dependencies
 4. ✅ **Environment variables**: Secure `.env` handling
