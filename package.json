@@ -21,7 +21,7 @@
     "test:coverage": "jest --coverage",
     "validate:names": "ts-node scripts/validate-names.ts",
     "regenerate:specs": "node scripts/combine-crm-complete.js && node scripts/combine-crm-extended.js",
-    "regenerate:tools": "node scripts/generate-tools-from-spec.js && npm run build",
+    "regenerate:tools": "node scripts/generate-tools-from-spec-enhanced.js && npm run build",
     "regenerate:manifest": "node scripts/generate-tool-manifest.js",
     "test:tools": "node test-schemas.js && node test-real-tool-call.js",
     "regenerate:all": "npm run regenerate:specs && npm run regenerate:tools && npm run test:tools && npm run regenerate:manifest",

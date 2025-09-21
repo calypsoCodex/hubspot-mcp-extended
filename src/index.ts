@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
- * Generated on: 2025-09-21T19:35:23.530Z
+ * Generated on: 2025-09-21T14:46:13.522Z
  * Total tools: 95
  */
 
@@ -1932,11 +1932,76 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
-  // Extract meaningful operation name from endpoint
-  const parts = cleanEndpoint.split('/');
-  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
-  // Combine method and operation for deterministic naming
-  return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
+  
+  // Smart abbreviations mapping for Claude Desktop compatibility
+  const shortMappings: Record<string, string> = {
+    'associations': 'assoc',
+    'batch': 'b', 
+    'objects': 'obj',
+    'properties': 'props',
+    'configurations': 'config',
+    'definitions': 'def',
+    'schemas': 'schema',
+    'enablement': 'enable',
+    'library': 'lib',
+    'default': 'def'
+  };
+  
+  // Split into meaningful segments
+  const segments = cleanEndpoint.split('/').filter(s => s && !s.startsWith('{'));
+  
+  // Extract version
+  const version = segments.find(s => s.match(/^v\d+$/)) || 'v3';
+  const nonVersionSegments = segments.filter(s => !s.match(/^v\d+$/));
+  
+  // Apply intelligent abbreviations but preserve more uniqueness
+  const shortSegments = nonVersionSegments.map((segment, index) => {
+    if (shortMappings[segment]) {
+      return shortMappings[segment];
+    }
+    // For uniqueness, keep more characters for distinctive segments
+    if (segment.length > 8) {
+      // For long segments, keep first 4 + last 2 chars for uniqueness
+      return segment.substring(0, 4) + segment.slice(-2);
+    }
+    return segment;
+  });
+  
+  // Build base name with more segments for uniqueness: method_version_segments
+  const baseParts = [method.toLowerCase(), version, ...shortSegments];
+  let baseName = baseParts.join('_');
+  
+  // Create a simple hash for uniqueness from full endpoint
+  const hash = cleanEndpoint.split('').reduce((a, b) => {
+    a = ((a << 5) - a) + b.charCodeAt(0);
+    return a & a; // Convert to 32-bit integer
+  }, 0);
+  const hashStr = Math.abs(hash).toString(36).slice(0, 3); // 3 char hash
+  
+  // If too long, progressively truncate while maintaining uniqueness
+  if (baseName.length > 55) { // Leave room for hash
+    // Try with fewer segments first
+    const limitedSegments = shortSegments.slice(0, 3); // max 3 segments
+    baseName = [method.toLowerCase(), version, ...limitedSegments].join('_');
+    
+    // If still too long, truncate each segment more aggressively
+    if (baseName.length > 55) {
+      const veryShortSegments = limitedSegments.map((seg, idx) => 
+        seg.length > 3 ? seg.substring(0, 3) : seg
+      );
+      baseName = [method.toLowerCase(), version, ...veryShortSegments].join('_');
+    }
+    
+    // Final fallback: hard truncate
+    if (baseName.length > 55) {
+      baseName = baseName.substring(0, 55);
+    }
+  }
+  
+  // Add hash for uniqueness guarantee
+  const finalName = `${baseName}_${hashStr}`;
+  
+  return finalName.replace(/_+$/, '');
 }
 
 // Function to substitute path parameters in endpoint template
