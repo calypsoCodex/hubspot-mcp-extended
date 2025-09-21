@@ -387,9 +387,9 @@ npm run regenerate:all
 
 bash
 
-1. Update HubSpot specs (if needed)
+1. Ensure HubSpot specs are at known-good version (CRITICAL)
 
-rm -rf hubspot-specs git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs
+./scripts/ensure-hubspot-version.sh
 
 2. Generate tools
 

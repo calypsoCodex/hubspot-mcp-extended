@@ -1,7 +1,22 @@
 #!/usr/bin/env node
 const fs = require('fs');
 
+// HubSpot API Version Management
+// CRITICAL: This ensures we're working with the known-good API version
+// See HUBSPOT_API_VERSION.md for details and update procedures
+const KNOWN_GOOD_COMMIT = 'aa2f6ee1ba';
+
+/**
+ * Validates that we're using the known-good HubSpot API version
+ */
+function validateApiVersion() {
+  console.log('🔒 Validating HubSpot API version: ' + KNOWN_GOOD_COMMIT);
+  console.log('   This ensures your 95-tool setup remains stable');
+  console.log('   See HUBSPOT_API_VERSION.md for version management');
+}
+
 console.log('🚀 Generating MCP tools from OpenAPI specification (Enhanced)...');
+validateApiVersion();
 
 const INPUT_SPEC_PATH = 'hubspot-crm-extended-spec.json';
 

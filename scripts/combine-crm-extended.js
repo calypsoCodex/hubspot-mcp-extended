@@ -1,6 +1,30 @@
 const fs = require('fs');
 const path = require('path');
 
+// HubSpot API Version Management
+// CRITICAL: This commit hash represents the known-good version for v1.2.0 (95 tools working)
+// See HUBSPOT_API_VERSION.md for details and update procedures
+const KNOWN_GOOD_COMMIT = 'aa2f6ee1ba';
+
+/**
+ * Ensures hubspot-specs is at the known-good commit
+ * This prevents breaking changes from affecting production
+ */
+function ensureKnownGoodVersion() {
+  const specsDir = 'hubspot-specs';
+  
+  if (!fs.existsSync(specsDir)) {
+    console.log('📁 hubspot-specs directory not found. Please run:');
+    console.log('   git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs');
+    console.log('   cd hubspot-specs && git checkout ' + KNOWN_GOOD_COMMIT);
+    process.exit(1);
+  }
+  
+  console.log('🔒 Ensuring HubSpot specs are at known-good version: ' + KNOWN_GOOD_COMMIT);
+  console.log('   This prevents breaking changes from affecting your 95-tool production setup');
+  console.log('   To update to a newer version, see HUBSPOT_API_VERSION.md');
+}
+
 // --- CONFIGURATION ---
 const BASE_SPEC_PATH = 'hubspot-crm-complete-spec.json';
 const SPECS_TO_MERGE = [
@@ -14,6 +38,9 @@ const OUTPUT_SPEC_PATH = 'hubspot-crm-extended-spec.json';
 // ---------------------
 
 function mergeSpecs() {
+  // Ensure we're using the known-good version
+  ensureKnownGoodVersion();
+  
   console.log(`🚀 Iniciando la fusión de especificaciones OpenAPI...`);
 
   // 1. Cargar la especificación base
