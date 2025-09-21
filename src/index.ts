@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MCP Server generated from OpenAPI spec for hubspot-crm-extended-api v1.0.0
- * Generated on: 2025-09-21T13:14:16.344Z
+ * Generated on: 2025-09-21T13:45:31.826Z
  * Total tools: 95
  * Enhanced with requestBody schema resolution
  */
@@ -41,7 +41,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/read',
-    description: 'Read a batch of objects by internal ID, or unique property values',
+    description: 'Read a batch of objects by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -155,7 +155,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'PATCH',
     endpointTemplate: '/crm/v3/objects/{objectType}/{objectId}',
-    description: 'Update',
+    description: 'Update. REQUIRES body parameter with properties to update. Example: {body: {properties: {"firstname": "Updated Name", "email": "newemail@example.com"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -193,7 +193,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/merge',
-    description: 'Merge two objects with same type',
+    description: 'Merge two objects with same type. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -231,7 +231,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/archive',
-    description: 'Archive a batch of objects by ID',
+    description: 'Archive a batch of objects by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -383,7 +383,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/create',
-    description: 'Create a batch of objects',
+    description: 'Create a batch of objects. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -484,7 +484,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/update',
-    description: 'Update a batch of objects by internal ID, or unique property values',
+    description: 'Update a batch of objects by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -545,7 +545,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/gdpr-delete',
-    description: 'GDPR DELETE',
+    description: 'GDPR DELETE. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -581,7 +581,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/batch/upsert',
-    description: 'Create or update a batch of objects by unique property values',
+    description: 'Create or update a batch of objects by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -658,7 +658,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -746,7 +746,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/search',
-    description: '(API v3) POST /crm/v3/objects/{objectType}/search',
+    description: 'POST /crm/v3/objects/{objectType}/search. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -868,7 +868,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/associations/{fromObjectType}/{toObjectType}/batch/create',
-    description: 'Create a batch of associations',
+    description: 'Create a batch of associations. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -946,7 +946,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/associations/{fromObjectType}/{toObjectType}/batch/read',
-    description: 'Read a batch of associations',
+    description: 'Read a batch of associations. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -997,7 +997,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/associations/{fromObjectType}/{toObjectType}/batch/archive',
-    description: 'Archive a batch of associations',
+    description: 'Archive a batch of associations. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1075,7 +1075,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/objects/v4/{objectType}/batch/upsert',
-    description: 'Create or update a batch of objects by unique property values',
+    description: 'Create or update a batch of objects by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1135,7 +1135,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/gdpr-delete',
-    description: 'GDPR DELETE',
+    description: 'GDPR DELETE. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1171,7 +1171,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/definitions/configurations/{fromObjectType}/{toObjectType}/batch/purge',
-    description: 'Delete',
+    description: 'Delete. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1228,7 +1228,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/read',
-    description: 'Read a batch of objects by internal ID, or unique property values',
+    description: 'Read a batch of objects by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1342,7 +1342,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'PATCH',
     endpointTemplate: '/crm/v4/objects/{objectType}/{objectId}',
-    description: 'Update',
+    description: 'Update. REQUIRES body parameter with properties to update. Example: {body: {properties: {"firstname": "Updated Name", "email": "newemail@example.com"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1380,7 +1380,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/objects/v4/{objectType}/merge',
-    description: 'Merge two objects with same type',
+    description: 'Merge two objects with same type. REQUIRES body parameter with merge details. Example: {body: {objectIdToMerge: "123", primaryObjectId: "456"}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1418,7 +1418,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/create',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1520,7 +1520,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/archive',
-    description: 'Delete',
+    description: 'Delete. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1598,7 +1598,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/usage/high-usage-report/{userId}',
-    description: 'Report',
+    description: 'Report. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1620,7 +1620,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/labels/archive',
-    description: 'Delete Specific Labels',
+    description: 'Delete Specific Labels. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1722,7 +1722,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/read',
-    description: 'Read',
+    description: 'Read. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1831,7 +1831,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1919,7 +1919,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/update',
-    description: 'Update a batch of objects by internal ID, or unique property values',
+    description: 'Update a batch of objects by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -1980,7 +1980,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/batch/associate/default',
-    description: ' Create Default Associations',
+    description: ' Create Default Associations. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2051,7 +2051,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/create',
-    description: 'Create a batch of objects',
+    description: 'Create a batch of objects. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2152,7 +2152,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/definitions/configurations/{fromObjectType}/{toObjectType}/batch/create',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2220,7 +2220,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/objects/{objectType}/batch/archive',
-    description: 'Archive a batch of objects by ID',
+    description: 'Archive a batch of objects by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2515,7 +2515,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/{fromObjectType}/{toObjectType}/labels',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2562,7 +2562,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v4/associations/definitions/configurations/{fromObjectType}/{toObjectType}/batch/update',
-    description: 'Update',
+    description: 'Update. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -2645,7 +2645,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm-object-schemas/v3/schemas',
-    description: 'Create a new schema',
+    description: 'Create a new schema. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3024,7 +3024,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm-object-schemas/v3/schemas/{objectType}/associations',
-    description: 'Create an association',
+    description: 'Create an association. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3091,7 +3091,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/read',
-    description: 'Read a batch of quotes by internal ID, or unique property values',
+    description: 'Read a batch of quotes by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3251,7 +3251,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/archive',
-    description: 'Archive a batch of quotes by ID',
+    description: 'Archive a batch of quotes by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3292,7 +3292,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/create',
-    description: 'Create a batch of quotes',
+    description: 'Create a batch of quotes. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3388,7 +3388,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/update',
-    description: 'Update a batch of quotes by internal ID, or unique property values',
+    description: 'Update a batch of quotes by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3479,7 +3479,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3562,7 +3562,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/batch/upsert',
-    description: 'Create or update a batch of quotes by unique property values',
+    description: 'Create or update a batch of quotes by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3617,7 +3617,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/quotes/search',
-    description: '(API v3) POST /crm/v3/objects/quotes/search',
+    description: 'POST /crm/v3/objects/quotes/search. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -3756,7 +3756,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/batch/archive',
-    description: 'Archive a batch of properties',
+    description: 'Archive a batch of properties. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4075,7 +4075,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/batch/read',
-    description: 'Read a batch of properties',
+    description: 'Read a batch of properties. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4128,7 +4128,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/batch/create',
-    description: 'Create a batch of properties',
+    description: 'Create a batch of properties. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4325,7 +4325,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}',
-    description: 'Create a property',
+    description: 'Create a property. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4500,7 +4500,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/properties/{objectType}/groups',
-    description: 'Create a property group',
+    description: 'Create a property group. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4545,7 +4545,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/read',
-    description: 'Read a batch of invoices by internal ID, or unique property values',
+    description: 'Read a batch of invoices by internal ID, or unique property values. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4705,7 +4705,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/archive',
-    description: 'Archive a batch of invoices by ID',
+    description: 'Archive a batch of invoices by ID. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4746,7 +4746,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/create',
-    description: 'Create a batch of invoices',
+    description: 'Create a batch of invoices. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4842,7 +4842,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/update',
-    description: 'Update a batch of invoices by internal ID, or unique property values',
+    description: 'Update a batch of invoices by internal ID, or unique property values. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -4933,7 +4933,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices',
-    description: 'Create',
+    description: 'Create. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -5016,7 +5016,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/batch/upsert',
-    description: 'Create or update a batch of invoices by unique property values',
+    description: 'Create or update a batch of invoices by unique property values. REQUIRES body parameter with request data. Check the inputSchema for required body structure.',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -5071,7 +5071,7 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/invoices/search',
-    description: '(API v3) POST /crm/v3/objects/invoices/search',
+    description: 'POST /crm/v3/objects/invoices/search. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}',
     inputSchema: {
           "type": "object",
           "properties": {
@@ -5239,59 +5239,11 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
   const cleanEndpoint = endpointTemplate.replace(HUBSPOT_API_BASE_URL, '');
- 
-  // For long names, use abbreviated format
-  const parts = cleanEndpoint.split('/').filter(p => p && p !== 'crm');
-  const version = parts.find(p => p.match(/v\d+/)) || 'v3';
-  const pathSegments = parts.filter(p => !p.match(/v\d+/) && !p.startsWith('{'));
- 
-  // Create a mapping for common long patterns
-  const shortMappings: Record<string, string> = {
-    'associations': 'assoc',
-    'definitions': 'def', 
-    'configurations': 'config',
-    'batch': 'b',
-    'objects': 'obj',
-    'properties': 'props',
-    'schemas': 'schema',
-    'enablement': 'enable',
-    'library': 'lib',
-    'default': 'def'
-  };
- 
-  // Shorten segments
-  const shortSegments = pathSegments.map(segment => {
-    // Apply mappings
-    if (shortMappings[segment]) {
-      return shortMappings[segment];
-    }
-    
-    // Truncate long segments  
-    if (segment.length > 8) {
-      return segment.substring(0, 6);
-    }
-    
-    return segment;
-  }).slice(0, 4); // Limit to 4 segments max
- 
-  // Build short name
-  let shortName = `${method.toLowerCase()}_${version}_${shortSegments.join('_')}`;
- 
-  // Add uniqueness suffix if needed
-  if (shortName.length > 60) {
-    const hash = Math.abs(cleanEndpoint.split('').reduce((a, b) => {
-      a = ((a << 5) - a) + b.charCodeAt(0);
-      return a & a;
-    }, 0));
-    shortName = `${method.toLowerCase()}_${version}_${shortSegments[0] || 'api'}_${hash.toString(36)}`;
-  }
- 
-  // Final length check
-  if (shortName.length > 63) {
-    shortName = shortName.substring(0, 60) + '_' + Math.random().toString(36).substring(2, 5);
-  }
- 
-  return shortName;
+  // Extract meaningful operation name from endpoint
+  const parts = cleanEndpoint.split('/');
+  const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
+  // Combine method and operation for deterministic naming
+  return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
 }
 
 // Function to substitute path parameters in endpoint template
