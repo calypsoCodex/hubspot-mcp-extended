@@ -14,14 +14,16 @@ const KNOWN_GOOD_COMMIT = 'aa2f6ee1ba';
  */
 function ensureKnownGoodVersion() {
   const specsDir = 'hubspot-specs';
-  
+
   if (!fs.existsSync(specsDir)) {
     console.log('📁 hubspot-specs directory not found. Please run:');
-    console.log('   git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs');
+    console.log(
+      '   git clone https://github.com/HubSpot/HubSpot-public-api-spec-collection.git hubspot-specs'
+    );
     console.log('   cd hubspot-specs && git checkout ' + KNOWN_GOOD_COMMIT);
     process.exit(1);
   }
-  
+
   console.log('🔒 Ensuring HubSpot specs are at known-good version: ' + KNOWN_GOOD_COMMIT);
   console.log('   This prevents breaking changes from affecting your 95-tool production setup');
   console.log('   To update to a newer version, see HUBSPOT_API_VERSION.md');
