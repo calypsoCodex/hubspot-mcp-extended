@@ -2,7 +2,7 @@
 
 ## Current Sprint (≤ 6 tasks, single-line format)
 
-- [ ] **ACTIVE** [P:0-critical] Pin HubSpot API specs to known-good commit hash (Issue #35)
+- [x] **COMPLETED** [P:0-critical] Pin HubSpot API specs to known-good commit hash (Issue #35)
 - [ ] [P:1-process] Create GitHub issue templates for P0/P1/P2/P3 priorities  
 - [ ] [P:2-monitoring] Implement hubspot-api-monitor.yml workflow for weekly checks
 - [ ] [P:2-tooling] Create version release checklist template in .github/
