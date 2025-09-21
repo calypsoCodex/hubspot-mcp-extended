@@ -110,8 +110,7 @@ for (const [path, methods] of Object.entries(spec.paths)) {
       const tool = {
         method: method.toUpperCase(),
         endpointTemplate: path,
-        description:
-          operation.summary || operation.description || `(API v3) ${method.toUpperCase()} ${path}`,
+        description: enhanceDescription(operation, path, method),
         inputSchema: generateInputSchemaEnhanced(operation, path, method, spec),
       };
       tools.push(tool);
@@ -119,7 +118,69 @@ for (const [path, methods] of Object.entries(spec.paths)) {
   }
 }
 
-console.log(`✅ ${toolCount} tools generated with enhanced schemas`);
+console.log(`✅ ${toolCount} tools generated with enhanced schemas and descriptions`);
+
+// Enhanced description generator with examples and guidance
+function enhanceDescription(operation, path, method) {
+  const baseDescription = operation.summary || operation.description || `${method.toUpperCase()} ${path}`;
+  
+  // Add specific guidance for common problematic operations
+  if (method.toUpperCase() === 'POST') {
+    // Search operations
+    if (path.includes('/search')) {
+      return `${baseDescription}. REQUIRES body parameter with search criteria. Example: {body: {filterGroups: [{filters: [{propertyName: "email", operator: "EQ", value: "john@example.com"}]}], properties: ["firstname", "lastname", "email"]}}`;
+    }
+    
+    // Batch read operations  
+    if (path.includes('/batch/read')) {
+      return `${baseDescription}. REQUIRES body parameter with object IDs and properties to retrieve. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}], properties: ["firstname", "lastname", "email"], propertiesWithHistory: []}}`;
+    }
+    
+    // Batch create operations
+    if (path.includes('/batch/create')) {
+      return `${baseDescription}. REQUIRES body parameter with objects to create. Example: {body: {inputs: [{"properties": {"firstname": "John", "lastname": "Doe", "email": "john@example.com"}}]}}`;
+    }
+    
+    // Batch update operations
+    if (path.includes('/batch/update')) {
+      return `${baseDescription}. REQUIRES body parameter with objects to update. Example: {body: {inputs: [{"id": "123", "properties": {"firstname": "John Updated"}}]}}`;
+    }
+    
+    // Batch archive operations
+    if (path.includes('/batch/archive')) {
+      return `${baseDescription}. REQUIRES body parameter with object IDs to archive. Example: {body: {inputs: [{"id": "123"}, {"id": "456"}]}}`;
+    }
+    
+    // Single object create
+    if (path.includes('/objects/{objectType}') && !path.includes('/batch')) {
+      return `${baseDescription}. REQUIRES body parameter with object properties. Example for companies: {body: {properties: {"name": "Company Name", "domain": "example.com", "industry": "COMPUTER_SOFTWARE"}}}`;
+    }
+    
+    // Merge operations
+    if (path.includes('/merge')) {
+      return `${baseDescription}. REQUIRES body parameter with merge details. Example: {body: {objectIdToMerge: "123", primaryObjectId: "456"}}`;
+    }
+    
+    // Association operations
+    if (path.includes('/associations/') && path.includes('/batch/create')) {
+      return `${baseDescription}. REQUIRES body parameter with association details. Example: {body: {inputs: [{"from": {"id": "123"}, "to": {"id": "456"}, "types": [{"associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 1}]}]}}`;
+    }
+  }
+  
+  // PATCH operations
+  if (method.toUpperCase() === 'PATCH') {
+    if (path.includes('/objects/{objectType}/{objectId}')) {
+      return `${baseDescription}. REQUIRES body parameter with properties to update. Example: {body: {properties: {"firstname": "Updated Name", "email": "newemail@example.com"}}}`;
+    }
+  }
+  
+  // Add general POST guidance if no specific pattern matched
+  if (method.toUpperCase() === 'POST') {
+    return `${baseDescription}. REQUIRES body parameter with request data. Check the inputSchema for required body structure.`;
+  }
+  
+  return baseDescription;
+}
 
 // Enhanced function to generate input schema with proper requestBody parsing
 function generateInputSchemaEnhanced(operation, path, method, spec) {
