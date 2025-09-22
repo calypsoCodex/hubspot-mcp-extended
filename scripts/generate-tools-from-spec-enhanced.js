@@ -69,7 +69,7 @@ function resolveSchema(schema, spec, depth = 0, visited = new Set()) {
     if (visited.has(schema.$ref)) {
       return { type: 'object', description: `Circular reference: ${schema.$ref}` };
     }
-    
+
     visited.add(schema.$ref);
     const resolved = resolveRef(schema.$ref, spec);
     if (resolved) {
@@ -247,19 +247,19 @@ function generateInputSchemaEnhanced(operation, path, method, spec) {
 
         // FLATTEN the body schema properties into the main inputSchema
         if (resolvedBodySchema.type === 'object' && resolvedBodySchema.properties) {
-          Object.keys(resolvedBodySchema.properties).forEach(propName => {
+          Object.keys(resolvedBodySchema.properties).forEach((propName) => {
             const propSchema = resolvedBodySchema.properties[propName];
             properties[propName] = {
               ...propSchema,
               description: propSchema.description || `Request body parameter: ${propName}`,
             };
-            
+
             // Add to required if it was required in the body schema
             if (resolvedBodySchema.required && resolvedBodySchema.required.includes(propName)) {
               required.push(propName);
             }
           });
-          
+
           console.log(
             `📝 Enhanced schema for ${method?.toUpperCase()} ${path}: flattened ${Object.keys(resolvedBodySchema.properties).length} body properties`
           );

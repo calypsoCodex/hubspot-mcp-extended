@@ -82,6 +82,7 @@ cp .env.backup .env
 ### Current Version: v1.2.3
 
 **Latest improvements:**
+
 - ✅ **Docker Compose Authentication**: Fixed Step 3 setup issues
 - ✅ **RequestBody Support**: All POST tools include proper body parameters (search, batch operations, etc.)
 - ✅ **Enhanced Troubleshooting**: Automated validation scripts and better documentation
@@ -420,7 +421,7 @@ This skips Docker and helps identify basic setup issues.
 - **Status**: 🎉 **PERMANENTLY FIXED** in v1.2.4
 - **Previous Issue**: Search tools (quotes/search, invoices/search) and batch operations were failing with JSON body errors
 - **Root Cause**: MCP server handler wasn't constructing requestBody correctly for POST requests
-- **Solution Applied**: 
+- **Solution Applied**:
   - ✅ **Enhanced Handler**: Automatically collects non-path parameters and builds JSON requestBody
   - ✅ **Parameter Addition**: All search tools now have `filterGroups`, `properties`, `limit`, `query`, `after`, `sorts`
   - ✅ **Batch Tools Fixed**: All batch operations now have proper `inputs` parameter with correct schema

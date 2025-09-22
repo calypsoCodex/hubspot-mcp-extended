@@ -449,7 +449,21 @@ const toolsRaw: ToolRaw[] = [
                     },
                     operator: {
                       type: 'string',
-                      enum: ['EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', 'NOT_CONTAINS_TOKEN'],
+                      enum: [
+                        'EQ',
+                        'NEQ',
+                        'LT',
+                        'LTE',
+                        'GT',
+                        'GTE',
+                        'BETWEEN',
+                        'IN',
+                        'NOT_IN',
+                        'HAS_PROPERTY',
+                        'NOT_HAS_PROPERTY',
+                        'CONTAINS_TOKEN',
+                        'NOT_CONTAINS_TOKEN',
+                      ],
                       description: 'The filter operator.',
                     },
                     value: {
@@ -459,7 +473,8 @@ const toolsRaw: ToolRaw[] = [
                     values: {
                       type: 'array',
                       items: { type: 'string' },
-                      description: 'The values to match against the property (for IN/NOT_IN operators).',
+                      description:
+                        'The values to match against the property (for IN/NOT_IN operators).',
                     },
                     highValue: {
                       type: 'string',
@@ -1622,7 +1637,21 @@ const toolsRaw: ToolRaw[] = [
                     },
                     operator: {
                       type: 'string',
-                      enum: ['EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', 'NOT_CONTAINS_TOKEN'],
+                      enum: [
+                        'EQ',
+                        'NEQ',
+                        'LT',
+                        'LTE',
+                        'GT',
+                        'GTE',
+                        'BETWEEN',
+                        'IN',
+                        'NOT_IN',
+                        'HAS_PROPERTY',
+                        'NOT_HAS_PROPERTY',
+                        'CONTAINS_TOKEN',
+                        'NOT_CONTAINS_TOKEN',
+                      ],
                       description: 'The filter operator.',
                     },
                     value: {
@@ -1632,7 +1661,8 @@ const toolsRaw: ToolRaw[] = [
                     values: {
                       type: 'array',
                       items: { type: 'string' },
-                      description: 'The values to match against the property (for IN/NOT_IN operators).',
+                      description:
+                        'The values to match against the property (for IN/NOT_IN operators).',
                     },
                     highValue: {
                       type: 'string',
@@ -2162,7 +2192,21 @@ const toolsRaw: ToolRaw[] = [
                     },
                     operator: {
                       type: 'string',
-                      enum: ['EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', 'NOT_CONTAINS_TOKEN'],
+                      enum: [
+                        'EQ',
+                        'NEQ',
+                        'LT',
+                        'LTE',
+                        'GT',
+                        'GTE',
+                        'BETWEEN',
+                        'IN',
+                        'NOT_IN',
+                        'HAS_PROPERTY',
+                        'NOT_HAS_PROPERTY',
+                        'CONTAINS_TOKEN',
+                        'NOT_CONTAINS_TOKEN',
+                      ],
                       description: 'The filter operator.',
                     },
                     value: {
@@ -2172,7 +2216,8 @@ const toolsRaw: ToolRaw[] = [
                     values: {
                       type: 'array',
                       items: { type: 'string' },
-                      description: 'The values to match against the property (for IN/NOT_IN operators).',
+                      description:
+                        'The values to match against the property (for IN/NOT_IN operators).',
                     },
                     highValue: {
                       type: 'string',
@@ -2385,7 +2430,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     // Add body for POST/PATCH/PUT requests
     if (['POST', 'PATCH', 'PUT'].includes(method)) {
       if ((args as any).body) {
-        config.data = (args as any).body;  // Traditional approach
+        config.data = (args as any).body; // Traditional approach
       } else {
         // Enhanced: Collect non-path parameters as body
         const bodyData: Record<string, any> = {};
