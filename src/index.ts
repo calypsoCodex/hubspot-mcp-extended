@@ -316,13 +316,76 @@ const toolsRaw: ToolRaw[] = [
   {
     method: 'POST',
     endpointTemplate: '/crm/v3/objects/{objectType}/search',
-    description: '(API v3) POST /crm/v3/objects/{objectType}/search',
+    description: '(API v3) POST /crm/v3/objects/{objectType}/search - Advanced search with filters',
     inputSchema: {
       type: 'object',
       properties: {
         objectType: {
           type: 'string',
           description: 'Path parameter objectType',
+        },
+        query: {
+          type: 'string',
+          description: 'The search query string, up to 3000 characters.',
+        },
+        limit: {
+          type: 'integer',
+          description: 'The maximum results to return, up to 200 objects.',
+        },
+        after: {
+          type: 'string',
+          description: 'A paging cursor token for retrieving subsequent pages.',
+        },
+        sorts: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Specifies sorting order based on object properties.',
+        },
+        properties: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'A list of property names to include in the response.',
+        },
+        filterGroups: {
+          type: 'array',
+          description: 'Up to 6 groups of filters defining additional query criteria.',
+          items: {
+            type: 'object',
+            properties: {
+              filters: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    propertyName: {
+                      type: 'string',
+                      description: 'The name of the property to apply the filter to.',
+                    },
+                    operator: {
+                      type: 'string',
+                      enum: ['EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', 'NOT_CONTAINS_TOKEN'],
+                      description: 'The filter operator.',
+                    },
+                    value: {
+                      type: 'string',
+                      description: 'The value to match against the property.',
+                    },
+                    values: {
+                      type: 'array',
+                      items: { type: 'string' },
+                      description: 'The values to match against the property (for IN/NOT_IN operators).',
+                    },
+                    highValue: {
+                      type: 'string',
+                      description: 'The upper boundary value when using ranged-based filters.',
+                    },
+                  },
+                  required: ['propertyName', 'operator'],
+                },
+              },
+            },
+            required: ['filters'],
+          },
         },
       },
       required: ['objectType'],
