@@ -61,11 +61,11 @@ jobs:
             TOOL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools | length // 0' 2>/dev/null || echo "0")
             echo "Found $TOOL_COUNT tools"
             
-            if [ "$TOOL_COUNT" = "95" ]; then
-              echo "✅ SUCCESS: Exactly 95 tools validated"
+            if [ "$TOOL_COUNT" = "106" ]; then
+              echo "✅ SUCCESS: Exactly 106 tools validated (95 original + 11 line_items)"
               echo "status=success" >> $GITHUB_OUTPUT
             else
-              echo "❌ CRITICAL: Expected 95 tools, found $TOOL_COUNT"
+              echo "❌ CRITICAL: Expected 106 tools, found $TOOL_COUNT"
               echo "This violates the project's core requirement"
               echo "status=failed" >> $GITHUB_OUTPUT
               exit 1

@@ -1,7 +1,7 @@
 {
   "name": "hubspot-mcp-extended",
-  "version": "1.2.3",
-  "description": "HubSpot MCP Extended Server - Professional alternative to basic HubSpot MCP with 95 comprehensive tools for complete CRM integration",
+  "version": "1.3.0",
+  "description": "HubSpot MCP Extended Server - Professional alternative to basic HubSpot MCP with 106 comprehensive tools for complete CRM integration including line items",
   "private": true,
   "main": "build/index.js",
   "files": [

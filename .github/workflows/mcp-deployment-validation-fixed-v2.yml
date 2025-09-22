@@ -70,11 +70,11 @@ jobs:
           echo "count=$TOOL_COUNT" >> $GITHUB_OUTPUT
           echo "Response received, processing..."
           
-          if [ "$TOOL_COUNT" != "95" ]; then
-            echo "❌ CRITICAL FAILURE: Expected exactly 95 tools, found: $TOOL_COUNT"
+          if [ "$TOOL_COUNT" != "106" ]; then
+            echo "❌ CRITICAL FAILURE: Expected exactly 106 tools, found: $TOOL_COUNT"
             echo "This violates the core project requirement."
             echo ""
-            echo "Expected: 95 tools (project specification)"
+            echo "Expected: 106 tools (95 original + 11 line_items)"
             echo "Actual: $TOOL_COUNT tools"
             echo ""
             echo "🚨 This must be fixed before deployment!"
@@ -82,7 +82,7 @@ jobs:
             exit 1
           fi
           
-          echo "✅ CRITICAL SUCCESS: Exactly 95 tools validated"
+          echo "✅ CRITICAL SUCCESS: Exactly 106 tools validated (95 original + 11 line_items)"
           echo "passed=true" >> $GITHUB_OUTPUT
 
       - name: Validate tool name length constraints (Claude Desktop)
@@ -222,14 +222,14 @@ jobs:
           echo "Deployment method: ${{ matrix.deployment }}"
           echo "Tool count: $TOOL_COUNT"
           
-          if [ "$TOOL_COUNT" != "95" ]; then
+          if [ "$TOOL_COUNT" != "106" ]; then
             echo "❌ CRITICAL: Deployment validation failed"
-            echo "Expected: 95 tools"
+            echo "Expected: 106 tools (95 original + 11 line_items)"
             echo "Found: $TOOL_COUNT tools"
             exit 1
           fi
           
-          echo "✅ Deployment validation passed: 95 tools confirmed"
+          echo "✅ Deployment validation passed: 106 tools confirmed (95 original + 11 line_items)"
 
   # Validate critical files integrity
   file-integrity-check:
