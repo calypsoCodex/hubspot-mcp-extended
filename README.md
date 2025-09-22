@@ -185,16 +185,41 @@ Add this configuration to your Claude Desktop MCP settings:
 
 #### Option 1: Docker Compose (Recommended)
 
-This method uses the running Docker container:
-json { "mcpServers": { "hubspot": { "command": "docker", "args": ["exec", "-i", "hubspot-mcp-extended", "node", "build/index.js", "--stdio"] } }
+This method uses the running Docker container with proper environment variable handling:
+
+```json
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "-e",
+        "HUBSPOT_ACCESS_TOKEN",
+        "hubspot-mcp-extended",
+        "node",
+        "build/index.js",
+        "--stdio"
+      ]
+    }
+  }
 }
+```
 
 **Advantages:**
 
 - ✅ No need for local file paths
 - ✅ Uses the persistent container from `docker compose up -d`
-- ✅ Environment variables already configured
+- ✅ Environment variables properly inherited with `-e` flag
 - ✅ Faster startup (container already running)
+
+**Prerequisites:**
+
+1. ✅ Make sure the Docker container is running: `docker compose ps`
+2. ✅ Container should show status "Up" (not "Restarting")
+3. ✅ Environment variable `HUBSPOT_ACCESS_TOKEN` must be set in your shell
+4. ✅ Use exactly `hubspot-mcp-extended` as the container name
 
 #### Option 2: Docker Run (Alternative)
 
@@ -216,8 +241,33 @@ json { "mcpServers": { "hubspot": { "command": "node", "args": ["/full/path/to/h
 
 1. ✅ Make sure the Docker container is running: `docker compose ps`
 2. ✅ Container should show status "Up" (not "Restarting")
-3. ✅ Environment variables are automatically loaded from .env
-4. ✅ Use exactly `hubspot-mcp-extended` as the container name
+3. ✅ Environment variables must be available in your shell: `echo $HUBSPOT_ACCESS_TOKEN`
+4. ✅ If the environment variable is not set, run: `export HUBSPOT_ACCESS_TOKEN=$(cat .env | grep HUBSPOT_ACCESS_TOKEN | cut -d'=' -f2)`
+5. ✅ Use exactly `hubspot-mcp-extended` as the container name
+
+**🔍 Troubleshooting Authentication Issues:**
+
+If you get "OAuth token expired" errors, verify your environment:
+
+```bash
+# Check if container is running
+docker compose ps
+
+# Verify environment variable in your shell
+echo $HUBSPOT_ACCESS_TOKEN
+
+# Test the MCP server directly
+echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i -e HUBSPOT_ACCESS_TOKEN hubspot-mcp-extended node build/index.js --stdio
+
+# If tools/list shows 95 tools but authentication still fails, check your HubSpot token:
+# 1. Go to HubSpot Developer Account → Private Apps
+# 2. Regenerate your access token
+# 3. Update your .env file
+# 4. Restart Docker Compose: docker compose down && docker compose up -d
+
+# Use the automated validation script for comprehensive troubleshooting:
+./scripts/validate-docker-setup.sh
+```
 
 **For all configurations:**
 
@@ -254,6 +304,10 @@ echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "ge
 
 Test Docker deployment
 ./scripts/verify-docker-project.sh
+
+# Automated Docker setup validation (NEW!)
+
+./scripts/validate-docker-setup.sh
 
 ## 🔧 Troubleshooting
 

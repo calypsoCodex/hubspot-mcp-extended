@@ -4,6 +4,27 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] - 2024-09-22
+
+### 🐛 Fixed
+
+- **Docker Compose Authentication Bug**: Fixed Docker Compose configuration (Step 3 in README) that was causing authentication failures
+  - Updated `docker-compose.yml` to include `env_file: - .env` for proper environment variable inheritance
+  - Fixed Claude Desktop configuration to use `-e HUBSPOT_ACCESS_TOKEN` flag for Docker exec commands
+  - Resolved issue where `docker exec` wasn't inheriting environment variables from the container
+- **Documentation Improvements**: Enhanced README with better troubleshooting section and clearer Docker setup instructions
+
+### ✨ Added
+
+- **Docker Setup Validation Script**: New `scripts/validate-docker-setup.sh` for automated environment validation
+- **Enhanced Configuration Examples**: Added `claude_config_examples/docker_compose_config.json` with working Docker Compose setup
+- **Comprehensive Troubleshooting Guide**: Expanded documentation with step-by-step debugging instructions
+
+### 🔧 Changed
+
+- **Docker Compose Method**: Updated recommended configuration in README for better reliability
+- **Environment Variable Handling**: Improved documentation on how environment variables work with Docker exec
+
 ## [1.2.0] - 2024-09-21
 
 ### 🎉 **HISTORIC MILESTONE: 100% Tool Functionality Achievement**
