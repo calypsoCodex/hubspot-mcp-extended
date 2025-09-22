@@ -174,18 +174,35 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubs
 
 ### 4. Connect to Claude Desktop
 
-To integrate this MCP server with Claude Desktop, you need to add the configuration to your Claude Desktop MCP settings file.
+Configure Claude Desktop to use your MCP server. Choose the option that matches your Step 3 deployment method:
 
-**Location of the settings file:**
+**Location of Claude Desktop settings file:**
 
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
-Add this configuration to your Claude Desktop MCP settings:
+#### Option A: For Local Deployment (if you used `deploy-local.sh`)
 
-#### Option 1: Docker Compose (Recommended)
+```json
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "node",
+      "args": ["/full/path/to/hubspot-mcp-extended/build/index.js", "--stdio"],
+      "env": {
+        "HUBSPOT_ACCESS_TOKEN": "your-hubspot-private-app-token"
+      }
+    }
+  }
+}
+```
 
-This method uses the running Docker container with proper environment variable handling:
+**Replace**:
+
+- `/full/path/to/hubspot-mcp-extended/` with your actual project directory
+- `your-hubspot-private-app-token` with your actual token
+
+#### Option B: For Docker Deployment (if you used `deploy.sh`)
 
 ```json
 {
@@ -207,43 +224,16 @@ This method uses the running Docker container with proper environment variable h
 }
 ```
 
-**Advantages:**
+**Prerequisites**:
 
-- ✅ No need for local file paths
-- ✅ Uses the persistent container from `docker compose up -d`
-- ✅ Environment variables properly inherited with `-e` flag
-- ✅ Faster startup (container already running)
-
-**Prerequisites:**
-
-1. ✅ Make sure the Docker container is running: `docker compose ps`
-2. ✅ Container should show status "Up" (not "Restarting")
-3. ✅ Environment variable `HUBSPOT_ACCESS_TOKEN` must be set in your shell
-4. ✅ Use exactly `hubspot-mcp-extended` as the container name
-
-#### Option 2: Docker Run (Alternative)
-
-If you prefer to run without Docker Compose:
-json { "mcpServers": { "hubspot": { "command": "docker", "args": [ "run", "-i", "--rm", "--env-file", "/full/path/to/hubspot-mcp-extended/.env", "hubspot-mcp-extended", "node", "build/index.js", "--stdio" ] } }
-}
-
-**Replace `/full/path/to/hubspot-mcp-extended/` with your actual project directory.**
-
-#### Option 3: Direct Node.js (Development)
-
-For development or if you prefer not to use Docker:
-json { "mcpServers": { "hubspot": { "command": "node", "args": ["/full/path/to/hubspot-mcp-extended/build/index.js", "--stdio"], "env": { "HUBSPOT_ACCESS_TOKEN": "your-hubspot-private-app-token" } } }
-}
+1. Container must be running: `docker compose ps`
+2. Set environment variable: `export HUBSPOT_ACCESS_TOKEN=$(cat .env | grep HUBSPOT_ACCESS_TOKEN | cut -d'=' -f2)`
 
 ### Important Setup Notes:
 
-**For Docker Compose (Option 1 - Recommended):**
-
-1. ✅ Make sure the Docker container is running: `docker compose ps`
-2. ✅ Container should show status "Up" (not "Restarting")
-3. ✅ Environment variables must be available in your shell: `echo $HUBSPOT_ACCESS_TOKEN`
-4. ✅ If the environment variable is not set, run: `export HUBSPOT_ACCESS_TOKEN=$(cat .env | grep HUBSPOT_ACCESS_TOKEN | cut -d'=' -f2)`
-5. ✅ Use exactly `hubspot-mcp-extended` as the container name
+- **Restart Claude Desktop** after making these changes
+- **Test connection** by asking Claude to list your HubSpot contacts
+- **Tool Count**: This server provides exactly 95 tools - if you see fewer, check your deployment logs
 
 **🔍 Troubleshooting Authentication Issues:**
 
