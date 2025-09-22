@@ -45,8 +45,27 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to read',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the object to read',
+              },
+            },
+            required: ['id'],
+          },
+        },
+        properties: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'A list of property names to include in the response',
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -132,8 +151,22 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to archive',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the object to archive',
+              },
+            },
+            required: ['id'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -234,8 +267,23 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to create',
+          items: {
+            type: 'object',
+            properties: {
+              properties: {
+                type: 'object',
+                description: 'Object properties to set',
+                additionalProperties: true,
+              },
+            },
+            required: ['properties'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -249,8 +297,27 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to update',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the object to update',
+              },
+              properties: {
+                type: 'object',
+                description: 'Object properties to update',
+                additionalProperties: true,
+              },
+            },
+            required: ['id', 'properties'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -279,8 +346,27 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to create or update',
+          items: {
+            type: 'object',
+            properties: {
+              properties: {
+                type: 'object',
+                description: 'Object properties to set',
+                additionalProperties: true,
+              },
+              idProperty: {
+                type: 'string',
+                description: 'Property name to use as unique identifier',
+              },
+            },
+            required: ['properties'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -406,8 +492,42 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter toObjectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of associations to create',
+          items: {
+            type: 'object',
+            properties: {
+              from: {
+                type: 'object',
+                properties: {
+                  id: {
+                    type: 'string',
+                    description: 'The ID of the source object',
+                  },
+                },
+                required: ['id'],
+              },
+              to: {
+                type: 'object',
+                properties: {
+                  id: {
+                    type: 'string',
+                    description: 'The ID of the target object',
+                  },
+                },
+                required: ['id'],
+              },
+              type: {
+                type: 'string',
+                description: 'The association type',
+              },
+            },
+            required: ['from', 'to', 'type'],
+          },
+        },
       },
-      required: ['fromObjectType', 'toObjectType'],
+      required: ['fromObjectType', 'toObjectType', 'inputs'],
     },
   },
   {
@@ -444,8 +564,42 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter toObjectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of associations to archive',
+          items: {
+            type: 'object',
+            properties: {
+              from: {
+                type: 'object',
+                properties: {
+                  id: {
+                    type: 'string',
+                    description: 'The ID of the source object',
+                  },
+                },
+                required: ['id'],
+              },
+              to: {
+                type: 'object',
+                properties: {
+                  id: {
+                    type: 'string',
+                    description: 'The ID of the target object',
+                  },
+                },
+                required: ['id'],
+              },
+              type: {
+                type: 'string',
+                description: 'The association type',
+              },
+            },
+            required: ['from', 'to', 'type'],
+          },
+        },
       },
-      required: ['fromObjectType', 'toObjectType'],
+      required: ['fromObjectType', 'toObjectType', 'inputs'],
     },
   },
   {
@@ -459,8 +613,27 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to create or update',
+          items: {
+            type: 'object',
+            properties: {
+              properties: {
+                type: 'object',
+                description: 'Object properties to set',
+                additionalProperties: true,
+              },
+              idProperty: {
+                type: 'string',
+                description: 'Property name to use as unique identifier',
+              },
+            },
+            required: ['properties'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -509,8 +682,27 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to read',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the object to read',
+              },
+            },
+            required: ['id'],
+          },
+        },
+        properties: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'A list of property names to include in the response',
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -745,8 +937,27 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to update',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the object to update',
+              },
+              properties: {
+                type: 'object',
+                description: 'Object properties to update',
+                additionalProperties: true,
+              },
+            },
+            required: ['id', 'properties'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -780,8 +991,23 @@ const toolsRaw: ToolRaw[] = [
           type: 'string',
           description: 'Path parameter objectType',
         },
+        inputs: {
+          type: 'array',
+          description: 'Array of objects to create',
+          items: {
+            type: 'object',
+            properties: {
+              properties: {
+                type: 'object',
+                description: 'Object properties to set',
+                additionalProperties: true,
+              },
+            },
+            required: ['properties'],
+          },
+        },
       },
-      required: ['objectType'],
+      required: ['objectType', 'inputs'],
     },
   },
   {
@@ -1241,8 +1467,24 @@ const toolsRaw: ToolRaw[] = [
     description: 'Create a batch of quotes',
     inputSchema: {
       type: 'object',
-      properties: {},
-      required: [],
+      properties: {
+        inputs: {
+          type: 'array',
+          description: 'Array of quotes to create',
+          items: {
+            type: 'object',
+            properties: {
+              properties: {
+                type: 'object',
+                description: 'Quote properties to set',
+                additionalProperties: true,
+              },
+            },
+            required: ['properties'],
+          },
+        },
+      },
+      required: ['inputs'],
     },
   },
   {
@@ -1251,8 +1493,28 @@ const toolsRaw: ToolRaw[] = [
     description: 'Update a batch of quotes by internal ID, or unique property values',
     inputSchema: {
       type: 'object',
-      properties: {},
-      required: [],
+      properties: {
+        inputs: {
+          type: 'array',
+          description: 'Array of quotes to update',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the quote to update',
+              },
+              properties: {
+                type: 'object',
+                description: 'Quote properties to update',
+                additionalProperties: true,
+              },
+            },
+            required: ['id', 'properties'],
+          },
+        },
+      },
+      required: ['inputs'],
     },
   },
   {
@@ -1320,7 +1582,71 @@ const toolsRaw: ToolRaw[] = [
     description: '(API v3) POST /crm/v3/objects/quotes/search',
     inputSchema: {
       type: 'object',
-      properties: {},
+      properties: {
+        query: {
+          type: 'string',
+          description: 'The search query string, up to 3000 characters.',
+        },
+        limit: {
+          type: 'integer',
+          description: 'The maximum results to return, up to 200 objects.',
+        },
+        after: {
+          type: 'string',
+          description: 'A paging cursor token for retrieving subsequent pages.',
+        },
+        sorts: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Specifies sorting order based on object properties.',
+        },
+        properties: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'A list of property names to include in the response.',
+        },
+        filterGroups: {
+          type: 'array',
+          description: 'Up to 6 groups of filters defining additional query criteria.',
+          items: {
+            type: 'object',
+            properties: {
+              filters: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    propertyName: {
+                      type: 'string',
+                      description: 'The name of the property to apply the filter to.',
+                    },
+                    operator: {
+                      type: 'string',
+                      enum: ['EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', 'NOT_CONTAINS_TOKEN'],
+                      description: 'The filter operator.',
+                    },
+                    value: {
+                      type: 'string',
+                      description: 'The value to match against the property.',
+                    },
+                    values: {
+                      type: 'array',
+                      items: { type: 'string' },
+                      description: 'The values to match against the property (for IN/NOT_IN operators).',
+                    },
+                    highValue: {
+                      type: 'string',
+                      description: 'The upper boundary value when using ranged-based filters.',
+                    },
+                  },
+                  required: ['propertyName', 'operator'],
+                },
+              },
+            },
+            required: ['filters'],
+          },
+        },
+      },
       required: [],
     },
   },
@@ -1681,8 +2007,24 @@ const toolsRaw: ToolRaw[] = [
     description: 'Create a batch of invoices',
     inputSchema: {
       type: 'object',
-      properties: {},
-      required: [],
+      properties: {
+        inputs: {
+          type: 'array',
+          description: 'Array of invoices to create',
+          items: {
+            type: 'object',
+            properties: {
+              properties: {
+                type: 'object',
+                description: 'Invoice properties to set',
+                additionalProperties: true,
+              },
+            },
+            required: ['properties'],
+          },
+        },
+      },
+      required: ['inputs'],
     },
   },
   {
@@ -1691,8 +2033,28 @@ const toolsRaw: ToolRaw[] = [
     description: 'Update a batch of invoices by internal ID, or unique property values',
     inputSchema: {
       type: 'object',
-      properties: {},
-      required: [],
+      properties: {
+        inputs: {
+          type: 'array',
+          description: 'Array of invoices to update',
+          items: {
+            type: 'object',
+            properties: {
+              id: {
+                type: 'string',
+                description: 'The internal ID of the invoice to update',
+              },
+              properties: {
+                type: 'object',
+                description: 'Invoice properties to update',
+                additionalProperties: true,
+              },
+            },
+            required: ['id', 'properties'],
+          },
+        },
+      },
+      required: ['inputs'],
     },
   },
   {
@@ -1760,7 +2122,71 @@ const toolsRaw: ToolRaw[] = [
     description: '(API v3) POST /crm/v3/objects/invoices/search',
     inputSchema: {
       type: 'object',
-      properties: {},
+      properties: {
+        query: {
+          type: 'string',
+          description: 'The search query string, up to 3000 characters.',
+        },
+        limit: {
+          type: 'integer',
+          description: 'The maximum results to return, up to 200 objects.',
+        },
+        after: {
+          type: 'string',
+          description: 'A paging cursor token for retrieving subsequent pages.',
+        },
+        sorts: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Specifies sorting order based on object properties.',
+        },
+        properties: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'A list of property names to include in the response.',
+        },
+        filterGroups: {
+          type: 'array',
+          description: 'Up to 6 groups of filters defining additional query criteria.',
+          items: {
+            type: 'object',
+            properties: {
+              filters: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    propertyName: {
+                      type: 'string',
+                      description: 'The name of the property to apply the filter to.',
+                    },
+                    operator: {
+                      type: 'string',
+                      enum: ['EQ', 'NEQ', 'LT', 'LTE', 'GT', 'GTE', 'BETWEEN', 'IN', 'NOT_IN', 'HAS_PROPERTY', 'NOT_HAS_PROPERTY', 'CONTAINS_TOKEN', 'NOT_CONTAINS_TOKEN'],
+                      description: 'The filter operator.',
+                    },
+                    value: {
+                      type: 'string',
+                      description: 'The value to match against the property.',
+                    },
+                    values: {
+                      type: 'array',
+                      items: { type: 'string' },
+                      description: 'The values to match against the property (for IN/NOT_IN operators).',
+                    },
+                    highValue: {
+                      type: 'string',
+                      description: 'The upper boundary value when using ranged-based filters.',
+                    },
+                  },
+                  required: ['propertyName', 'operator'],
+                },
+              },
+            },
+            required: ['filters'],
+          },
+        },
+      },
       required: [],
     },
   },
@@ -1957,20 +2383,33 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     };
 
     // Add body for POST/PATCH/PUT requests
-    if (['POST', 'PATCH', 'PUT'].includes(method) && (args as any).body) {
-      config.data = (args as any).body;
-    }
-
-    // Add query parameters (except path params and body)
-    const queryParams: Record<string, any> = {};
-    Object.keys(args as Record<string, any>).forEach((key) => {
-      // Skip path parameters that were already substituted and body
-      if (!endpointTemplate.includes(`{${key}}`) && key !== 'body') {
-        queryParams[key] = (args as Record<string, any>)[key];
+    if (['POST', 'PATCH', 'PUT'].includes(method)) {
+      if ((args as any).body) {
+        config.data = (args as any).body;  // Traditional approach
+      } else {
+        // Enhanced: Collect non-path parameters as body
+        const bodyData: Record<string, any> = {};
+        Object.keys(args as Record<string, any>).forEach((key) => {
+          if (!endpointTemplate.includes(`{${key}}`)) {
+            bodyData[key] = (args as Record<string, any>)[key];
+          }
+        });
+        if (Object.keys(bodyData).length > 0) {
+          config.data = bodyData;
+        }
       }
-    });
-    if (Object.keys(queryParams).length > 0) {
-      config.params = queryParams;
+    } else {
+      // Add query parameters for GET requests (except path params)
+      const queryParams: Record<string, any> = {};
+      Object.keys(args as Record<string, any>).forEach((key) => {
+        // Skip path parameters that were already substituted
+        if (!endpointTemplate.includes(`{${key}}`)) {
+          queryParams[key] = (args as Record<string, any>)[key];
+        }
+      });
+      if (Object.keys(queryParams).length > 0) {
+        config.params = queryParams;
+      }
     }
 
     // Make the API request

@@ -53,7 +53,7 @@ function resolveRef(ref, spec) {
 }
 
 // Enhanced schema resolution with $ref support
-function resolveSchema(schema, spec, depth = 0) {
+function resolveSchema(schema, spec, depth = 0, visited = new Set()) {
   if (depth > 10) {
     console.warn('⚠️ Maximum recursion depth reached, stopping schema resolution');
     return { type: 'object', description: 'Complex schema (recursion limit reached)' };
@@ -63,11 +63,17 @@ function resolveSchema(schema, spec, depth = 0) {
     return { type: 'object', description: 'No schema available' };
   }
 
-  // Handle $ref
+  // Handle $ref with circular reference protection
   if (schema.$ref) {
+    // Prevent circular references
+    if (visited.has(schema.$ref)) {
+      return { type: 'object', description: `Circular reference: ${schema.$ref}` };
+    }
+    
+    visited.add(schema.$ref);
     const resolved = resolveRef(schema.$ref, spec);
     if (resolved) {
-      return resolveSchema(resolved, spec, depth + 1);
+      return resolveSchema(resolved, spec, depth + 1, new Set(visited));
     }
     return { type: 'object', description: `Reference: ${schema.$ref}` };
   }
@@ -78,7 +84,7 @@ function resolveSchema(schema, spec, depth = 0) {
     const required = schema.required || [];
 
     for (const [propName, propSchema] of Object.entries(schema.properties)) {
-      resolvedProperties[propName] = resolveSchema(propSchema, spec, depth + 1);
+      resolvedProperties[propName] = resolveSchema(propSchema, spec, depth + 1, new Set(visited));
 
       // Mark as required if it's in the required array
       if (required.includes(propName)) {
@@ -99,7 +105,7 @@ function resolveSchema(schema, spec, depth = 0) {
   if (schema.type === 'array' && schema.items) {
     return {
       type: 'array',
-      items: resolveSchema(schema.items, spec, depth + 1),
+      items: resolveSchema(schema.items, spec, depth + 1, new Set(visited)),
       description: schema.description || 'Array of items',
     };
   }
@@ -231,7 +237,7 @@ function generateInputSchemaEnhanced(operation, path, method, spec) {
     });
   }
 
-  // ENHANCED: Parse requestBody with $ref resolution
+  // ENHANCED: Parse requestBody with $ref resolution and flatten fields
   if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase())) {
     if (operation.requestBody) {
       const contentType = operation.requestBody.content?.['application/json'];
@@ -239,20 +245,35 @@ function generateInputSchemaEnhanced(operation, path, method, spec) {
         // Resolve the schema completely
         const resolvedBodySchema = resolveSchema(contentType.schema, spec);
 
-        properties.body = {
-          ...resolvedBodySchema,
-          description: resolvedBodySchema.description || 'Request body data with resolved schema',
-        };
+        // FLATTEN the body schema properties into the main inputSchema
+        if (resolvedBodySchema.type === 'object' && resolvedBodySchema.properties) {
+          Object.keys(resolvedBodySchema.properties).forEach(propName => {
+            const propSchema = resolvedBodySchema.properties[propName];
+            properties[propName] = {
+              ...propSchema,
+              description: propSchema.description || `Request body parameter: ${propName}`,
+            };
+            
+            // Add to required if it was required in the body schema
+            if (resolvedBodySchema.required && resolvedBodySchema.required.includes(propName)) {
+              required.push(propName);
+            }
+          });
+          
+          console.log(
+            `📝 Enhanced schema for ${method?.toUpperCase()} ${path}: flattened ${Object.keys(resolvedBodySchema.properties).length} body properties`
+          );
+        } else {
+          // Fallback: if we can't flatten, add as body parameter
+          properties.body = {
+            ...resolvedBodySchema,
+            description: resolvedBodySchema.description || 'Request body data with resolved schema',
+          };
 
-        // Mark body as required if specified in requestBody
-        if (operation.requestBody.required !== false) {
-          required.push('body');
+          if (operation.requestBody.required !== false) {
+            required.push('body');
+          }
         }
-
-        console.log(
-          `📝 Enhanced schema for ${operation.method?.toUpperCase()} ${path}:`,
-          JSON.stringify(resolvedBodySchema, null, 2).substring(0, 200) + '...'
-        );
       }
     } else {
       // Fallback for operations without explicit requestBody

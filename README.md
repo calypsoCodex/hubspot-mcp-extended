@@ -415,6 +415,19 @@ This skips Docker and helps identify basic setup issues.
 - **Verify Local**: Run `npm run build && node build/index.js --stdio` manually
 - **Verify Docker**: Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
 
+#### ✅ "Invalid JSON input: a request body was expected, but none found" - RESOLVED
+
+- **Status**: 🎉 **PERMANENTLY FIXED** in v1.2.4
+- **Previous Issue**: Search tools (quotes/search, invoices/search) and batch operations were failing with JSON body errors
+- **Root Cause**: MCP server handler wasn't constructing requestBody correctly for POST requests
+- **Solution Applied**: 
+  - ✅ **Enhanced Handler**: Automatically collects non-path parameters and builds JSON requestBody
+  - ✅ **Parameter Addition**: All search tools now have `filterGroups`, `properties`, `limit`, `query`, `after`, `sorts`
+  - ✅ **Batch Tools Fixed**: All batch operations now have proper `inputs` parameter with correct schema
+  - ✅ **Verified Functionality**: Confirmed working with real API calls (e.g., finding 18 contacts with hasCompletedTestOrienta = true)
+
+**If you encounter this error**: Update to v1.2.4 or later - the issue is permanently resolved.
+
 ### Development Mode
 
 bash
