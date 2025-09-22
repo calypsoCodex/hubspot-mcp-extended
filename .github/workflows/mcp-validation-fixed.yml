@@ -51,7 +51,7 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Validate exactly 95 tools
+      - name: Validate exactly 106 tools
         id: tool-check
         run: |
           echo "🔍 Validating MCP tool count..."
@@ -108,7 +108,7 @@ jobs:
           FILE_SIZE=$(wc -c < src/index.ts)
           if [ "$FILE_SIZE" -lt 10000 ]; then
             echo "❌ CRITICAL: src/index.ts is too small ($FILE_SIZE bytes)"
-            echo "Expected size: >10KB (contains 95 tool definitions)"
+            echo "Expected size: >10KB (contains 106 tool definitions)"
             exit 1
           fi
           
@@ -211,7 +211,7 @@ jobs:
             
             if (toolStatus === 'success' && deployStatus === 'success') {
               report += '✅ **All validations passed!**\n\n';
-              report += '- Tool count: 95 tools ✅\n';
+              report += '- Tool count: 106 tools ✅\n';
               report += '- Claude Desktop compatibility: ✅\n';
               report += '- Deployment methods: ✅\n';
               report += '\n🚀 Ready for merge!';

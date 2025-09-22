@@ -44,19 +44,19 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Validate exact tool count (95 tools)
+      - name: Validate exact tool count (106 tools)
         run: |
           echo "🔍 Validating tool count..."
           TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null | jq '.result.tools | length')
           echo "Found $TOOL_COUNT tools"
           
-          if [ "$TOOL_COUNT" -ne 95 ]; then
-            echo "❌ FAIL: Expected 95 tools, found $TOOL_COUNT"
+          if [ "$TOOL_COUNT" -ne 106 ]; then
+            echo "❌ FAIL: Expected 106 tools, found $TOOL_COUNT"
             echo "This violates the critical tool count requirement."
             exit 1
           fi
           
-          echo "✅ PASS: Exactly 95 tools detected"
+          echo "✅ PASS: Exactly 106 tools detected (95 original + 11 line_items)"
 
       - name: Validate tool name length constraints
         run: |
@@ -404,7 +404,7 @@ jobs:
           RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null)
           TOOL_COUNT=$(echo "$RESPONSE" | jq '.result.tools | length')
           
-          if [ "$TOOL_COUNT" -ne 95 ]; then
+          if [ "$TOOL_COUNT" -ne 106 ]; then
             echo "❌ CRITICAL: Tool count validation failed in final check"
             exit 1
           fi
@@ -418,7 +418,7 @@ jobs:
           echo "📋 Deployment Readiness Summary" >> $GITHUB_STEP_SUMMARY
           echo "=================================" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- ✅ Tool Validation: 95 tools validated" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Tool Validation: 106 tools validated (95 original + 11 line_items)" >> $GITHUB_STEP_SUMMARY
           echo "- ✅ Security Scanning: Completed" >> $GITHUB_STEP_SUMMARY  
           echo "- ✅ Performance Validation: Passed" >> $GITHUB_STEP_SUMMARY
           echo "- ✅ Documentation Quality: Validated" >> $GITHUB_STEP_SUMMARY
