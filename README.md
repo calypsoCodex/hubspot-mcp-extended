@@ -39,6 +39,53 @@ A secure, production-ready Model Context Protocol (MCP) server with 95 comprehen
 
 💡 **First time?** You can skip Docker and use `./deploy-local.sh` for quick testing!
 
+## 🔄 Updating to Latest Version
+
+### For Existing Users
+
+If you already have HubSpot MCP Extended installed and want to update to the latest version:
+
+#### Option 1: Git Update (Recommended)
+
+```bash
+# Navigate to your project directory
+cd hubspot-mcp-extended
+
+# Pull the latest changes
+git pull origin main
+
+# Rebuild the project
+npm install
+npm run build
+
+# If using Docker, rebuild the image
+docker compose down
+docker compose up -d --build
+```
+
+#### Option 2: Fresh Installation
+
+```bash
+# Backup your .env file first
+cp .env .env.backup
+
+# Remove old installation
+rm -rf hubspot-mcp-extended
+
+# Fresh clone and setup
+git clone https://github.com/calypsoCodex/hubspot-mcp-extended.git
+cd hubspot-mcp-extended
+cp .env.backup .env
+./deploy-local.sh  # or ./deploy.sh for Docker
+```
+
+### Current Version: v1.2.3
+
+**Latest improvements:**
+- ✅ **Docker Compose Authentication**: Fixed Step 3 setup issues
+- ✅ **RequestBody Support**: All POST tools include proper body parameters (search, batch operations, etc.)
+- ✅ **Enhanced Troubleshooting**: Automated validation scripts and better documentation
+
 ## 🔧 Quick Start
 
 ### 1. Clone Repository
