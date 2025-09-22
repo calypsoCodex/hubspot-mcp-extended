@@ -15,16 +15,16 @@ coverage:
     - 'test*/**/*'
     - '*.test.*'
     - '**/*.test.*'
-    
+
   # Ignore tool parameter definitions (metadata/config)
   ignore_lines:
     - "type: 'string'"
     - "type: 'array'"
     - "type: 'object'"
     - "type: 'integer'"
-    - "description:"
-    - "items:"
-    - "enum:"
+    - 'description:'
+    - 'items:'
+    - 'enum:'
 
 # Flags for different areas of codebase
 flags:

@@ -26,7 +26,7 @@ interface ToolWithMeta {
 const NAME_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
 
 /**
- * Sanitize tool names to comply with MCP naming requirements
+ * Sanitize tool names to comply with MCP naming requirements with smart truncation
  * @param name Original tool name
  * @returns Sanitized name that should comply with ^[a-zA-Z0-9_-]{1,64}$
  */
@@ -51,9 +51,19 @@ function sanitizeName(name: string): string {
   // Ensure only valid characters [a-zA-Z0-9_-]
   sanitized = sanitized.replace(/[^a-zA-Z0-9_-]/g, '');
 
-  // Trim to max 64 chars (preserving start)
+  // Smart truncation to preserve unique suffixes
   if (sanitized.length > 64) {
-    sanitized = sanitized.substring(0, 64);
+    // Extract meaningful suffix (last action after last dash/underscore)
+    const lastSeparatorIndex = Math.max(sanitized.lastIndexOf('-'), sanitized.lastIndexOf('_'));
+    if (lastSeparatorIndex > 50) {
+      // Only if we have enough room for meaningful prefix
+      const suffix = sanitized.substring(lastSeparatorIndex);
+      const prefix = sanitized.substring(0, 64 - suffix.length);
+      sanitized = prefix + suffix;
+    } else {
+      // Fallback to simple truncation
+      sanitized = sanitized.substring(0, 64);
+    }
   }
 
   return sanitized;
