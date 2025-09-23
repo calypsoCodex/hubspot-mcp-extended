@@ -4981,9 +4981,23 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       },
     };
 
-    // Add body for POST/PATCH/PUT requests
-    if (['POST', 'PATCH', 'PUT'].includes(method) && (args as any).body) {
-      config.data = (args as any).body;
+    // Add body for POST/PATCH/PUT requests (ENHANCED: Two-part solution pattern)
+    if (['POST', 'PATCH', 'PUT'].includes(method)) {
+      if ((args as any).body) {
+        // Traditional approach: explicit body parameter
+        config.data = (args as any).body;
+      } else {
+        // ENHANCED: Collect non-path parameters as requestBody (resolves Issue #38)
+        const bodyData: Record<string, any> = {};
+        Object.keys(args as Record<string, any>).forEach((key) => {
+          if (!endpointTemplate.includes(`{${key}}`)) {
+            bodyData[key] = (args as Record<string, any>)[key];
+          }
+        });
+        if (Object.keys(bodyData).length > 0) {
+          config.data = bodyData;
+        }
+      }
     }
 
     // Add query parameters (except path params and body)
