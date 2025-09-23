@@ -44,6 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 #### 📊 Impact
 
 - **Before**: Invoices stuck in 'draft' status (no line items support)
+
   ```javascript
   Invoice {
     amount_billed: 924.54,  // ← HubSpot ignores without line items
@@ -62,7 +63,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 #### 💡 Solution Pattern Discovered
 
-- **Root Cause**: Line items gap due to missing **specific endpoints** (not generic `{objectType}`)  
+- **Root Cause**: Line items gap due to missing **specific endpoints** (not generic `{objectType}`)
 - **Solution**: Required explicit endpoint definitions following `invoices`/`quotes` pattern
 - **Tool Generation**: Generic `{objectType}` endpoints not converted to specific tools by current generator
 - **Naming**: Enhanced sanitization preserves unique suffixes in long tool names

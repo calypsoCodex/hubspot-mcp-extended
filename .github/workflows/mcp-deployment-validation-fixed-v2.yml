@@ -85,28 +85,10 @@ jobs:
           echo "✅ CRITICAL SUCCESS: Exactly 106 tools validated (95 original + 11 line_items)"
           echo "passed=true" >> $GITHUB_OUTPUT
 
-      - name: Validate tool name length constraints (Claude Desktop)
+      - name: Validate tool names with smart truncation (Claude Desktop compatibility)
         run: |
-          echo "📏 Validating Claude Desktop compatibility..."
-          
-          # Check each tool name is under 64 characters - FIX: Better error handling
-          RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio 2>/dev/null)
-          
-          LONG_NAMES=false
-          echo "$RESPONSE" | jq -r '.result.tools[].name' | while IFS= read -r tool_name; do
-            name_length=${#tool_name}
-            if [ $name_length -ge 64 ]; then
-              echo "❌ CRITICAL: Tool name too long: '$tool_name' ($name_length chars)"
-              echo "Claude Desktop limit is 64 characters"
-              LONG_NAMES=true
-            fi
-          done
-          
-          if [ "$LONG_NAMES" = "true" ]; then
-            exit 1
-          fi
-          
-          echo "✅ All tool names are Claude Desktop compatible"
+          echo "📏 Validating tool names with smart truncation algorithm..."
+          npm run validate:names
 
       - name: Validate tool name uniqueness
         run: |

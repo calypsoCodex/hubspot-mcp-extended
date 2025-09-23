@@ -76,25 +76,11 @@ jobs:
             exit 1
           fi
 
-      - name: Validate tool names (Claude Desktop compatibility)
+      - name: Validate tool names with smart truncation (Claude Desktop compatibility)  
         if: steps.tool-check.outputs.status == 'success'
         run: |
-          echo "📏 Validating tool name lengths for Claude Desktop..."
-          
-          if RESPONSE=$(timeout 60 bash -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio' 2>/dev/null); then
-            # Check each tool name length
-            LONG_NAMES=$(echo "$RESPONSE" | jq -r '.result.tools[] | select(.name | length >= 64) | .name' 2>/dev/null || echo "")
-            
-            if [ -n "$LONG_NAMES" ]; then
-              echo "❌ CRITICAL: Tool names too long for Claude Desktop (>= 64 chars):"
-              echo "$LONG_NAMES"
-              exit 1
-            else
-              echo "✅ All tool names are Claude Desktop compatible (< 64 chars)"
-            fi
-          else
-            echo "⚠️ WARNING: Could not validate tool names (tool listing failed)"
-          fi
+          echo "📏 Validating tool names with smart truncation algorithm..."
+          npm run validate:names
 
       - name: Check file integrity
         run: |
