@@ -157,7 +157,9 @@ async function testSchemas() {
 
     console.log(
       `\n📏 Tool name length check with smart truncation: ${
-        hasValidNames ? '✅ ALL VALID AFTER SANITIZATION' : `❌ ${longNames.length} NAMES STILL TOO LONG`
+        hasValidNames
+          ? '✅ ALL VALID AFTER SANITIZATION'
+          : `❌ ${longNames.length} NAMES STILL TOO LONG`
       }`
     );
 

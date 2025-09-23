@@ -44,7 +44,7 @@ for (const [invoicePath, methods] of Object.entries(invoiceEndpoints)) {
   const adaptedMethods = JSON.parse(JSON.stringify(methods));
 
   // Update each method to reference line_items instead of invoices
-  for (const [method, methodConfig] of Object.entries(adaptedMethods)) {
+  for (const [, methodConfig] of Object.entries(adaptedMethods)) {
     // Update summary and description
     if (methodConfig.summary) {
       methodConfig.summary = methodConfig.summary.replace(/invoice/gi, 'line item');
