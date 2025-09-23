@@ -22,12 +22,12 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 
 ### Step 2: Common Tool Name Mappings
 
-| Old Name (v1.2.4) | New Name (v1.3.0) | Function |
-|---|---|---|
+| Old Name (v1.2.4)                       | New Name (v1.3.0)                                  | Function                |
+| --------------------------------------- | -------------------------------------------------- | ----------------------- |
 | `post_v3_crm_obj_invoices_b_create_dp2` | `post-crm-v3-objects-invoices-batch-create_create` | Create invoices (batch) |
-| `post_v3_crm_obj_invoices_invoices` | `post-crm-v3-objects-invoices_invoices` | Create single invoice |
-| `get_v3_crm_obj_invoices_hn0` | `get-crm-v3-objects-invoices-var_var` | Get invoice by ID |
-| `post_v3_crm_obj_search_rb7` | `post-crm-v3-objects-objtype-search_search` | Search objects |
+| `post_v3_crm_obj_invoices_invoices`     | `post-crm-v3-objects-invoices_invoices`            | Create single invoice   |
+| `get_v3_crm_obj_invoices_hn0`           | `get-crm-v3-objects-invoices-var_var`              | Get invoice by ID       |
+| `post_v3_crm_obj_search_rb7`            | `post-crm-v3-objects-objtype-search_search`        | Search objects          |
 
 ### Step 3: Line Items Tools (NEW in v1.3.0)
 
@@ -47,6 +47,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js
 **IMMEDIATE ACTION**: Update your Claude Desktop prompts/workflows to use the new tool names.
 
 **Example Migration**:
+
 ```javascript
 // OLD (broken):
 post_v3_crm_obj_invoices_b_create_dp2({inputs: [...]})
