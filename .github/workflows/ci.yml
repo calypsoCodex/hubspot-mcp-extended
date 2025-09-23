@@ -163,12 +163,12 @@ jobs:
           
           echo "Docker tool count: $TOOL_COUNT"
           
-          if [ "$TOOL_COUNT" != "95" ]; then
-            echo "❌ Docker image validation failed: Expected 95 tools, found $TOOL_COUNT"
+          if [ "$TOOL_COUNT" != "106" ]; then
+            echo "❌ Docker image validation failed: Expected 106 tools, found $TOOL_COUNT"
             exit 1
           fi
           
-          echo "✅ Docker image validates 95 tools correctly"
+          echo "✅ Docker image validates 106 tools correctly (95 original + 11 line_items)"
 
       - name: Docker security scan with Trivy
         continue-on-error: true

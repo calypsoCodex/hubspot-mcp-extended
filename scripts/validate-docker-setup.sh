@@ -62,10 +62,10 @@ TOOL_COUNT=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | \
     docker exec -i hubspot-mcp-extended node build/index.js --stdio 2>/dev/null | \
     jq '.result.tools | length' 2>/dev/null || echo "0")
 
-if [ "$TOOL_COUNT" = "95" ]; then
-    echo "✅ MCP server responding: $TOOL_COUNT tools available"
+if [ "$TOOL_COUNT" = "106" ]; then
+    echo "✅ MCP server responding: $TOOL_COUNT tools available (95 original + 11 line_items)"
 else
-    echo "❌ MCP server issue: Expected 95 tools, got $TOOL_COUNT"
+    echo "❌ MCP server issue: Expected 106 tools, got $TOOL_COUNT"
     echo "   This might indicate a build or configuration problem"
     exit 1
 fi
@@ -76,10 +76,10 @@ TEST_RESPONSE=$(echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | \
     docker exec -i -e HUBSPOT_ACCESS_TOKEN hubspot-mcp-extended node build/index.js --stdio 2>/dev/null | \
     jq '.result.tools | length' 2>/dev/null || echo "0")
 
-if [ "$TEST_RESPONSE" = "95" ]; then
-    echo "✅ Docker exec with environment variables: $TEST_RESPONSE tools available"
+if [ "$TEST_RESPONSE" = "106" ]; then
+    echo "✅ Docker exec with environment variables: $TEST_RESPONSE tools available (95 original + 11 line_items)"
 else
-    echo "❌ Docker exec with env vars failed: Expected 95 tools, got $TEST_RESPONSE"
+    echo "❌ Docker exec with env vars failed: Expected 106 tools, got $TEST_RESPONSE"
     exit 1
 fi
 

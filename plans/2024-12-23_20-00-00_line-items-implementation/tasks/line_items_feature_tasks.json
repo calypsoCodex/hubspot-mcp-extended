@@ -1,0 +1,44 @@
+[
+  {
+    "id": "P2-1",
+    "title": "Research and analyze HubSpot line items API endpoints",
+    "content": "Identify all missing line items endpoints from HubSpot API spec and determine required tools",
+    "status": "completed",
+    "priority": "P2-FEATURES"
+  },
+  {
+    "id": "P2-2",
+    "title": "Create feature branch for line items implementation",
+    "content": "Create feature/line-items-api-support branch following project rules",
+    "status": "completed",
+    "priority": "P2-FEATURES"
+  },
+  {
+    "id": "P2-3",
+    "title": "Add line items endpoints to HubSpot spec",
+    "content": "Update hubspot-crm-extended-spec.json with line_items object endpoints (basic, batch, search)",
+    "status": "completed",
+    "priority": "P2-FEATURES"
+  },
+  {
+    "id": "P2-4",
+    "title": "Generate line items tools with enhanced tool generator",
+    "content": "Run generate-tools-from-spec-enhanced.js to add line items tools - SUCCESS: 106 tools generated (95→106), 11 new line_items tools",
+    "status": "completed",
+    "priority": "P2-FEATURES"
+  },
+  {
+    "id": "P2-5",
+    "title": "Fix naming collision issues",
+    "content": "Resolve duplicate sanitized tool names preventing Claude Desktop compatibility - SUCCESS: Smart truncation algorithm implemented",
+    "status": "completed",
+    "priority": "P2-FEATURES"
+  },
+  {
+    "id": "P2-6",
+    "title": "Validate and test line items functionality",
+    "content": "Test line items CRUD operations, verify requestBody handling, and test real API integration - SUCCESS: All validations passing",
+    "status": "completed",
+    "priority": "P2-FEATURES"
+  }
+]

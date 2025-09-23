@@ -49,10 +49,10 @@ jobs:
           
           echo "Found $TOOL_COUNT tools"
           
-          if [ "$TOOL_COUNT" = "95" ]; then
-            echo "✅ SUCCESS: Exactly 95 tools validated"
+          if [ "$TOOL_COUNT" = "106" ]; then
+            echo "✅ SUCCESS: Exactly 106 tools validated (95 original + 11 line_items)"
           else
-            echo "⚠️ WARNING: Expected 95 tools, found $TOOL_COUNT"
+            echo "⚠️ WARNING: Expected 106 tools, found $TOOL_COUNT"
             echo "This may indicate a build issue"
           fi
 

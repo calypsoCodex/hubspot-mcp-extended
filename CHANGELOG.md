@@ -4,6 +4,70 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2024-12-23
+
+### 🎉 **CRITICAL BREAKTHROUGH: Line Items API Support Added**
+
+#### ✨ Added
+
+- **Comprehensive Line Items API Support (P2-FEATURES)**: Resolved critical gap preventing real-world invoice workflows
+  - **Added 8 new line_items endpoints** to HubSpot spec (70→78 total paths)
+  - **Generated 11 new line_items tools** (95→106 total tools)
+  - **Full CRUD operations**: create, read, update, delete, batch operations, search
+  - **Complete compatibility** with HubSpot line items API v3
+
+- **Line Items Tools Available**:
+  - `post-/crm/v3/objects/line_items_line_items` - Create individual line items
+  - `post-/crm/v3/objects/line_items/batch/create_create` - Batch create line items
+  - `post-/crm/v3/objects/line_items/search_search` - Search line items with filters
+  - `get-/crm/v3/objects/line_items/{lineItemId}_{lineItemId}` - Get specific line item
+  - `patch-/crm/v3/objects/line_items/{lineItemId}_{lineItemId}` - Update line item
+  - `delete-/crm/v3/objects/line_items/{lineItemId}_{lineItemId}` - Delete line item
+  - `post-/crm/v3/objects/line_items/batch/read_read` - Batch read line items
+  - `post-/crm/v3/objects/line_items/batch/update_update` - Batch update line items
+  - `post-/crm/v3/objects/line_items/batch/archive_archive` - Batch archive line items
+  - `post-/crm/v3/objects/line_items/batch/upsert_upsert` - Batch upsert line items
+  - `get-/crm/v3/objects/line_items_line_items` - List all line items
+
+- **Technical Infrastructure Enhancements**:
+  - **Created `add-line-items-endpoints.js`** - Automated script for spec enhancement following invoice/quotes pattern
+  - **Enhanced `validate-names.ts`** - Intelligent suffix preservation for long tool names to prevent collisions
+  - **Improved tool generation** - Maintains 100% backward compatibility while adding new functionality
+
+#### 🐛 Fixed
+
+- **Tool Name Collision Resolution (CRITICAL)**: Fixed duplicate tool names preventing Claude Desktop compatibility
+  - **Before**: Two tools sanitized to same name `post-crm-v4-associations-definitions-configurations-var-var-batc`
+  - **After**: Smart truncation preserves unique suffixes (`post-crm-v4-associations-definitions-configurations-var-v_create` vs `...v_update`)
+  - **All 106 tool names** now comply with Claude Desktop requirements (`^[a-zA-Z0-9_-]{1,64}$`)
+
+#### 📊 Impact
+
+- **Before**: Invoices stuck in 'draft' status (no line items support)
+
+  ```javascript
+  Invoice {
+    amount_billed: 924.54,  // ← HubSpot ignores without line items
+    status: "draft"         // ← Cannot be "open" without line items
+  }
+  ```
+
+- **After**: Full invoice management with line items, products, tax rates
+  ```javascript
+  // Now possible:
+  create_line_item({name: "TF PRIVAT", quantity: 3, price: 21.04})
+  batch_create_line_items([multiple_items])
+  search_line_items({filterGroups: [...], properties: [...]})
+  // → Enables invoices with real totals and "open" status
+  ```
+
+#### 💡 Solution Pattern Discovered
+
+- **Root Cause**: Line items gap due to missing **specific endpoints** (not generic `{objectType}`)
+- **Solution**: Required explicit endpoint definitions following `invoices`/`quotes` pattern
+- **Tool Generation**: Generic `{objectType}` endpoints not converted to specific tools by current generator
+- **Naming**: Enhanced sanitization preserves unique suffixes in long tool names
+
 ## [1.2.4] - 2024-09-22
 
 ### 🎉 **CRITICAL BREAKTHROUGH: RequestBody Parameters Fully Resolved**

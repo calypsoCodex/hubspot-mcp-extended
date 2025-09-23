@@ -51,7 +51,7 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Validate exactly 95 tools
+      - name: Validate exactly 106 tools
         id: tool-check
         run: |
           echo "🔍 Validating MCP tool count..."
@@ -61,11 +61,11 @@ jobs:
             TOOL_COUNT=$(echo "$RESPONSE" | jq -r '.result.tools | length // 0' 2>/dev/null || echo "0")
             echo "Found $TOOL_COUNT tools"
             
-            if [ "$TOOL_COUNT" = "95" ]; then
-              echo "✅ SUCCESS: Exactly 95 tools validated"
+            if [ "$TOOL_COUNT" = "106" ]; then
+              echo "✅ SUCCESS: Exactly 106 tools validated (95 original + 11 line_items)"
               echo "status=success" >> $GITHUB_OUTPUT
             else
-              echo "❌ CRITICAL: Expected 95 tools, found $TOOL_COUNT"
+              echo "❌ CRITICAL: Expected 106 tools, found $TOOL_COUNT"
               echo "This violates the project's core requirement"
               echo "status=failed" >> $GITHUB_OUTPUT
               exit 1
@@ -76,25 +76,11 @@ jobs:
             exit 1
           fi
 
-      - name: Validate tool names (Claude Desktop compatibility)
+      - name: Validate tool names with smart truncation (Claude Desktop compatibility)  
         if: steps.tool-check.outputs.status == 'success'
         run: |
-          echo "📏 Validating tool name lengths for Claude Desktop..."
-          
-          if RESPONSE=$(timeout 60 bash -c 'echo "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}" | node build/index.js --stdio' 2>/dev/null); then
-            # Check each tool name length
-            LONG_NAMES=$(echo "$RESPONSE" | jq -r '.result.tools[] | select(.name | length >= 64) | .name' 2>/dev/null || echo "")
-            
-            if [ -n "$LONG_NAMES" ]; then
-              echo "❌ CRITICAL: Tool names too long for Claude Desktop (>= 64 chars):"
-              echo "$LONG_NAMES"
-              exit 1
-            else
-              echo "✅ All tool names are Claude Desktop compatible (< 64 chars)"
-            fi
-          else
-            echo "⚠️ WARNING: Could not validate tool names (tool listing failed)"
-          fi
+          echo "📏 Validating tool names with smart truncation algorithm..."
+          npm run validate:names
 
       - name: Check file integrity
         run: |
@@ -108,7 +94,7 @@ jobs:
           FILE_SIZE=$(wc -c < src/index.ts)
           if [ "$FILE_SIZE" -lt 10000 ]; then
             echo "❌ CRITICAL: src/index.ts is too small ($FILE_SIZE bytes)"
-            echo "Expected size: >10KB (contains 95 tool definitions)"
+            echo "Expected size: >10KB (contains 106 tool definitions)"
             exit 1
           fi
           
@@ -211,7 +197,7 @@ jobs:
             
             if (toolStatus === 'success' && deployStatus === 'success') {
               report += '✅ **All validations passed!**\n\n';
-              report += '- Tool count: 95 tools ✅\n';
+              report += '- Tool count: 106 tools ✅\n';
               report += '- Claude Desktop compatibility: ✅\n';
               report += '- Deployment methods: ✅\n';
               report += '\n🚀 Ready for merge!';

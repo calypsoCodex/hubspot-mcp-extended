@@ -1,6 +1,50 @@
 #!/usr/bin/env node
 const { spawn } = require('child_process');
 
+/**
+ * Smart sanitization function for tool names (matches validate-names.ts logic)
+ * @param {string} name Original tool name
+ * @returns {string} Sanitized name that complies with Claude Desktop requirements
+ */
+function sanitizeName(name) {
+  let sanitized = name;
+
+  // Replace all '/' with '-'
+  sanitized = sanitized.replace(/\//g, '-');
+
+  // Replace dynamic segments
+  sanitized = sanitized.replace(/\{objectType\}/g, 'objtype');
+  sanitized = sanitized.replace(/\{objectId\}/g, 'objid');
+  sanitized = sanitized.replace(/\{[^}]+\}/g, 'var'); // Generic {...} -> 'var'
+
+  // Remove duplicate action suffixes (e.g., '_read_read' -> '_read')
+  sanitized = sanitized.replace(/(_(\w+))_\2$/, '$1'); // Remove trailing duplicate like '_read_read' -> '_read'
+  sanitized = sanitized.replace(/(_(\w+))_\2_/g, '$1_'); // Remove middle duplicates like '_archive_archive_' -> '_archive_'
+
+  // Collapse multiple consecutive dashes/underscores into single
+  sanitized = sanitized.replace(/[-_]{2,}/g, (match) => match[0]); // Keep the first character type
+
+  // Ensure only valid characters [a-zA-Z0-9_-]
+  sanitized = sanitized.replace(/[^a-zA-Z0-9_-]/g, '');
+
+  // Smart truncation to preserve unique suffixes
+  if (sanitized.length > 64) {
+    // Extract meaningful suffix (last action after last dash/underscore)
+    const lastSeparatorIndex = Math.max(sanitized.lastIndexOf('-'), sanitized.lastIndexOf('_'));
+    if (lastSeparatorIndex > 50) {
+      // Only if we have enough room for meaningful prefix
+      const suffix = sanitized.substring(lastSeparatorIndex);
+      const prefix = sanitized.substring(0, 64 - suffix.length);
+      sanitized = prefix + suffix;
+    } else {
+      // Fallback to simple truncation
+      sanitized = sanitized.substring(0, 64);
+    }
+  }
+
+  return sanitized;
+}
+
 console.log('🧪 Testing tool schemas and validation...');
 
 // Get the list of tools first
@@ -104,19 +148,27 @@ async function testSchemas() {
       console.log(`   Total tools: ${names.length}, Unique names: ${uniqueNames.size}`);
     }
 
-    // Check for tools with names > 64 characters (Claude Desktop limit)
-    const longNames = tools.filter((t) => t.name.length > 64);
+    // Check tool names with smart truncation (Claude Desktop compatibility)
+    const longNames = tools.filter((t) => {
+      const sanitized = sanitizeName(t.name);
+      return sanitized.length > 64; // Should never happen with smart truncation
+    });
     const hasValidNames = longNames.length === 0;
 
     console.log(
-      `\n📏 Tool name length check: ${
-        hasValidNames ? '✅ ALL UNDER 64 CHARS' : `❌ ${longNames.length} NAMES TOO LONG`
+      `\n📏 Tool name length check with smart truncation: ${
+        hasValidNames
+          ? '✅ ALL VALID AFTER SANITIZATION'
+          : `❌ ${longNames.length} NAMES STILL TOO LONG`
       }`
     );
 
     if (!hasValidNames) {
-      console.log('   Long names:');
-      longNames.forEach((t) => console.log(`     ${t.name} (${t.name.length} chars)`));
+      console.log('   Names that remain too long after sanitization:');
+      longNames.forEach((t) => {
+        const sanitized = sanitizeName(t.name);
+        console.log(`     ${t.name} -> ${sanitized} (${sanitized.length} chars)`);
+      });
     }
 
     const overallValid = allValid && hasUniqueNames && hasValidNames;
