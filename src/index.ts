@@ -4857,6 +4857,50 @@ const hubspotTools: HubSpotTool[] = toolsRaw.map((tool) => ({
   },
 }));
 
+/**
+ * Smart sanitization function for tool names (Claude Desktop compatibility)
+ * @param name Original tool name
+ * @returns Sanitized name that complies with ^[a-zA-Z0-9_-]{1,64}$
+ */
+function sanitizeToolName(name: string): string {
+  let sanitized = name;
+
+  // Replace all '/' with '-'
+  sanitized = sanitized.replace(/\//g, '-');
+
+  // Replace dynamic segments
+  sanitized = sanitized.replace(/\{objectType\}/g, 'objtype');
+  sanitized = sanitized.replace(/\{objectId\}/g, 'objid');
+  sanitized = sanitized.replace(/\{[^}]+\}/g, 'var'); // Generic {...} -> 'var'
+
+  // Remove duplicate action suffixes (e.g., '_read_read' -> '_read')
+  sanitized = sanitized.replace(/(_(\w+))_\2$/, '$1'); // Remove trailing duplicate like '_read_read' -> '_read'
+  sanitized = sanitized.replace(/(_(\w+))_\2_/g, '$1_'); // Remove middle duplicates like '_archive_archive_' -> '_archive_'
+
+  // Collapse multiple consecutive dashes/underscores into single
+  sanitized = sanitized.replace(/[-_]{2,}/g, (match) => match[0]); // Keep the first character type
+
+  // Ensure only valid characters [a-zA-Z0-9_-]
+  sanitized = sanitized.replace(/[^a-zA-Z0-9_-]/g, '');
+
+  // Smart truncation to preserve unique suffixes
+  if (sanitized.length > 64) {
+    // Extract meaningful suffix (last action after last dash/underscore)
+    const lastSeparatorIndex = Math.max(sanitized.lastIndexOf('-'), sanitized.lastIndexOf('_'));
+    if (lastSeparatorIndex > 50) {
+      // Only if we have enough room for meaningful prefix
+      const suffix = sanitized.substring(lastSeparatorIndex);
+      const prefix = sanitized.substring(0, 64 - suffix.length);
+      sanitized = prefix + suffix;
+    } else {
+      // Fallback to simple truncation
+      sanitized = sanitized.substring(0, 64);
+    }
+  }
+
+  return sanitized;
+}
+
 // Generate deterministic tool names from method and endpoint template
 function generateToolName(method: string, endpointTemplate: string): string {
   // Remove API base URL if present
@@ -4865,7 +4909,9 @@ function generateToolName(method: string, endpointTemplate: string): string {
   const parts = cleanEndpoint.split('/');
   const operation = parts[parts.length - 1] || parts[parts.length - 2] || 'unknown';
   // Combine method and operation for deterministic naming
-  return `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
+  const rawName = `${method.toLowerCase()}-${cleanEndpoint}_${operation}`;
+  // Apply smart sanitization for Claude Desktop compatibility
+  return sanitizeToolName(rawName);
 }
 
 // Function to substitute path parameters in endpoint template
