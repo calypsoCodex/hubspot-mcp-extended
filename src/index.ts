@@ -5049,7 +5049,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error('HubSpot MCP Server running on stdio');
+  // Removed log message to prevent JSON contamination in MCP clients
 }
 
 if (require.main === module) {
