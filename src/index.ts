@@ -4966,9 +4966,22 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   }
 
   try {
+    // COMPATIBILITY FIX: Map shortened parameter names to full names
+    // Tool names use short forms (objtype, objid) to stay under 64 char limit
+    // But API expects full parameter names (objectType, objectId)
+    const normalizedArgs = { ...(args as Record<string, any>) };
+    if (normalizedArgs.objtype && !normalizedArgs.objectType) {
+      normalizedArgs.objectType = normalizedArgs.objtype;
+      delete normalizedArgs.objtype;
+    }
+    if (normalizedArgs.objid && !normalizedArgs.objectId) {
+      normalizedArgs.objectId = normalizedArgs.objid;
+      delete normalizedArgs.objid;
+    }
+
     // Use metadata to build the request
     const { method, endpointTemplate } = tool.meta;
-    const endpoint = substituteEndpoint(endpointTemplate, args as Record<string, any>);
+    const endpoint = substituteEndpoint(endpointTemplate, normalizedArgs);
     const fullUrl = `${HUBSPOT_API_BASE_URL}${endpoint}`;
 
     // Prepare request config
@@ -4983,15 +4996,15 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     // Add body for POST/PATCH/PUT requests (ENHANCED: Two-part solution pattern)
     if (['POST', 'PATCH', 'PUT'].includes(method)) {
-      if ((args as any).body) {
+      if (normalizedArgs.body) {
         // Traditional approach: explicit body parameter
-        config.data = (args as any).body;
+        config.data = normalizedArgs.body;
       } else {
         // ENHANCED: Collect non-path parameters as requestBody (resolves Issue #38)
         const bodyData: Record<string, any> = {};
-        Object.keys(args as Record<string, any>).forEach((key) => {
+        Object.keys(normalizedArgs).forEach((key) => {
           if (!endpointTemplate.includes(`{${key}}`)) {
-            bodyData[key] = (args as Record<string, any>)[key];
+            bodyData[key] = normalizedArgs[key];
           }
         });
         if (Object.keys(bodyData).length > 0) {
@@ -5002,10 +5015,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     // Add query parameters (except path params and body)
     const queryParams: Record<string, any> = {};
-    Object.keys(args as Record<string, any>).forEach((key) => {
+    Object.keys(normalizedArgs).forEach((key) => {
       // Skip path parameters that were already substituted and body
       if (!endpointTemplate.includes(`{${key}}`) && key !== 'body') {
-        queryParams[key] = (args as Record<string, any>)[key];
+        queryParams[key] = normalizedArgs[key];
       }
     });
     if (Object.keys(queryParams).length > 0) {
