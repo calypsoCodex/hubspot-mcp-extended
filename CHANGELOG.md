@@ -4,6 +4,25 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2025-10-08
+
+### 🐛 Fixed
+
+- **Claude Desktop Parameter Compatibility**: Fixed parameter name mismatch causing "Unable to infer object type" errors
+  - Tool names use shortened forms (`objtype`, `objid`) to comply with 64-character limit
+  - Claude may infer parameter names from tool names instead of schema definitions
+  - Added normalization layer to accept both shortened and full parameter names
+  - **Resolves**: Beta tester issue where contact search failed with `{objectType}` literal in URL
+  - **Impact**: All dynamic object tools now work correctly regardless of parameter name used
+
+### 🔧 Technical Details
+
+- Introduced parameter mapping in request handler:
+  - `objtype` → `objectType`
+  - `objid` → `objectId`
+- Maintains backward compatibility with both naming conventions
+- No breaking changes to existing tool schemas or functionality
+
 ## [1.3.0] - 2024-12-23
 
 ### 🎉 **CRITICAL BREAKTHROUGH: Line Items API Support Added**
