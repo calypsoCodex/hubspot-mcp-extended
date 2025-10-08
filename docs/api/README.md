@@ -6,11 +6,15 @@ The HubSpot MCP Extended Server provides comprehensive access to HubSpot's APIs 
 
 ## Authentication
 
-All tools require a HubSpot Private App token with appropriate scopes. Configure your API key in the `.env` file:
+All tools require a HubSpot access token with appropriate scopes. You can use either a **Private App** or **Connected App** token. Configure your API key in the `.env` file:
 
 ```bash
-HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token-here
+HUBSPOT_ACCESS_TOKEN=your-hubspot-access-token-here
 ```
+
+For instructions on obtaining your token, see:
+- **Private App**: Settings → Integrations → Private Apps → Create app → Copy Access token
+- **Connected App**: Settings → Integrations → Connected Apps → Select app → Auth tab → Copy Access token
 
 ## Tool Categories
 

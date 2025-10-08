@@ -15,8 +15,8 @@ This project uses environment variables to manage sensitive configuration data s
 2. **Edit the `.env` file with your actual values:**
 
    ```bash
-   # Required: Your HubSpot Private App Token
-   HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token-here
+   # Required: Your HubSpot Access Token (from Private App or Connected App)
+   HUBSPOT_ACCESS_TOKEN=your-hubspot-access-token-here
 
    # Note: Must be exactly HUBSPOT_ACCESS_TOKEN (not API_KEY_PRIVATE_APPS)
    ```
@@ -34,17 +34,25 @@ This project uses environment variables to manage sensitive configuration data s
 - ✅ **Mask credentials in logs** - Only first 15 characters of API keys are shown
 - ✅ **Validate required variables** - Script exits if required credentials are missing
 
-### HubSpot Private App Token
+### HubSpot Access Token
 
-To get your HubSpot Private App Token:
+To get your HubSpot Access Token, you can use either:
 
+**Option A: Private App**
 1. Log in to your HubSpot Developer Account
-2. Navigate to **Apps** → **Private Apps**
+2. Navigate to **Settings** → **Integrations** → **Private Apps**
 3. Create a new private app or select an existing one
 4. Configure required scopes (CRM permissions)
-5. Copy the generated token (starts with `pat-eu1-` or similar)
+5. Copy the **Access token** (format: `pat-na1-...` or `pat-eu1-...`)
 
-**⚠️ Important:** Never share or commit your private app token to version control.
+**Option B: Connected App**
+1. Log in to your HubSpot Developer Account
+2. Navigate to **Settings** → **Integrations** → **Connected Apps**
+3. Select your Connected App
+4. Go to the **Auth** tab
+5. Copy the **Access token** (format: `pat-na1-...` or `pat-eu1-...`)
+
+**⚠️ Important:** Never share or commit your access token to version control.
 
 ## Previous Security Issues Fixed
 

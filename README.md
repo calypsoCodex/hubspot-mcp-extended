@@ -30,7 +30,7 @@ A secure, production-ready Model Context Protocol (MCP) server with 106 comprehe
 
 - **Node.js** (v20 or higher)
 - **npm** (for dependency management)
-- **HubSpot Private App** with appropriate scopes
+- **HubSpot Private App or Connected App** with appropriate scopes and access token
 - **Claude Desktop** or compatible MCP client
 
 ### Optional (For Full Deployment)
@@ -115,10 +115,21 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 
 **Get your HubSpot token:**
 
-1. Go to HubSpot Developer Account → Private Apps
+You can use either a **Private App** or **Connected App**:
+
+**Option A: Private App** (Recommended for personal use)
+1. Go to HubSpot Developer Account → Settings → Integrations → **Private Apps**
 2. Create a new private app with required scopes (Contacts, Companies, Deals, etc.)
-3. Copy the access token
-4. Paste it in your .env file
+3. Copy the **Access token** (format: `pat-na1-...`)
+
+**Option B: Connected App** (If you already have one)
+1. Go to HubSpot Developer Account → Settings → Integrations → **Connected Apps**
+2. Select your Connected App → **Auth** tab
+3. Copy the **Access token** (format: `pat-na1-...`)
+
+4. Paste the token in your `.env` file as `HUBSPOT_ACCESS_TOKEN`
+
+📖 **For detailed authentication instructions**, see [HubSpot Authentication Guide](docs/HUBSPOT_AUTHENTICATION.md)
 
 ### ⚠️ Important: Tool Listing vs Tool Execution
 
@@ -299,9 +310,9 @@ echo $HUBSPOT_ACCESS_TOKEN
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i -e HUBSPOT_ACCESS_TOKEN hubspot-mcp-extended node build/index.js --stdio
 
 # If tools/list shows 106 tools but authentication still fails, check your HubSpot token:
-# 1. Go to HubSpot Developer Account → Private Apps
-# 2. Regenerate your access token
-# 3. Update your .env file
+# 1. Go to HubSpot Developer Account → Settings → Integrations → Private Apps or Connected Apps
+# 2. Verify or regenerate your access token
+# 3. Update your .env file with the new token
 # 4. Restart Docker Compose: docker compose down && docker compose up -d
 
 # Use the automated validation script for comprehensive troubleshooting:
@@ -384,7 +395,7 @@ This skips Docker and helps identify basic setup issues.
 - **Solution**:
   - ✅ **Tool listing works**: You can see 106 tools without API key
   - ❌ **Tool execution fails**: You need valid HUBSPOT_ACCESS_TOKEN in .env
-  - **Fix**: Copy your HubSpot Private App token to .env file
+  - **Fix**: Copy your HubSpot access token (from Private App or Connected App) to .env file
 
 #### "HUBSPOT_ACCESS_TOKEN variable is not set"
 

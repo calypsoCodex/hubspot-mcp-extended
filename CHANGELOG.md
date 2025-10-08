@@ -4,6 +4,24 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2025-10-08
+
+### 📚 Documentation
+
+- **Authentication Clarification**: Updated all documentation to clarify both Private Apps and Connected Apps work
+  - Added clear instructions for **Option A: Private App** and **Option B: Connected App**
+  - Created comprehensive authentication guide: `docs/HUBSPOT_AUTHENTICATION.md`
+  - Updated token format examples: `pat-na1-...` (works for both methods)
+  - **Resolves**: Confusion for users who have Connected Apps but documentation only mentioned Private Apps
+  - **Files updated**: README.md, QUICK_START_GUIDE.md, .env.example, docs/SECURITY.md, docs/api/README.md, docs/deployment/README.md
+
+### 🔧 Technical Details
+
+- Both Private Apps and Connected Apps generate identical token format
+- Tokens typically do not expire automatically
+- Added navigation paths for both methods in HubSpot settings
+- Included scopes recommendations and security best practices
+
 ## [1.3.1] - 2025-10-08
 
 ### 🐛 Fixed

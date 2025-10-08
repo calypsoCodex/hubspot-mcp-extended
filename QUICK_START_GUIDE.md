@@ -14,13 +14,27 @@
 
 ### Step 1: Get HubSpot API Token (2 minutes)
 
+You can use either a **Private App** or a **Connected App** to get your access token:
+
+#### Option A: Private App (Recommended for personal use)
+
 1. Go to [HubSpot Developer Account](https://app.hubspot.com/)
 2. Navigate to **Settings** → **Integrations** → **Private Apps**
 3. Click **"Create a private app"**
 4. Grant these scopes:
    - **CRM** → All permissions (contacts, companies, deals, etc.)
    - **Standard** → Read access
-5. Click **"Create app"** and copy your access token
+5. Click **"Create app"** and copy your **Access token** (format: `pat-na1-...`)
+
+#### Option B: Connected App (If you already have one)
+
+1. Go to [HubSpot Developer Account](https://app.hubspot.com/)
+2. Navigate to **Settings** → **Integrations** → **Connected Apps**
+3. Select your existing Connected App (e.g., "Salty-Tomato")
+4. Go to the **Auth** tab
+5. Copy your **Access token** (format: `pat-na1-...`)
+
+> **Note**: Both options generate an access token that works with this MCP server. The token format `pat-na1-...` does not expire automatically.
 
 ### Step 2: Clone and Setup (2 minutes)
 

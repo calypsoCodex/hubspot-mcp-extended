@@ -8,7 +8,7 @@ This guide covers different deployment options for the HubSpot MCP Extended Serv
 
 - Node.js ≥ 20.0.0
 - npm or yarn
-- HubSpot Private App with API access
+- HubSpot access token (from Private App or Connected App)
 
 ### Setup
 
