@@ -4,20 +4,21 @@
 
 # HubSpot MCP Extended
 
-A secure, production-ready Model Context Protocol (MCP) server with 95 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
+A secure, production-ready Model Context Protocol (MCP) server with 106 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
 
-## 🆕 Recent Improvements
+## 🆕 Recent Improvements (v1.3.1)
 
+- ✅ **Claude Desktop Parameter Compatibility**: Fixed parameter name mismatch causing "Unable to infer object type" errors
+- ✅ **Line Items API Support**: Added 11 new tools for complete invoice workflow functionality (95→106 tools)
+- ✅ **Smart Parameter Mapping**: Automatic normalization of shortened parameter names (objtype/objectType, objid/objectId)
 - ✅ **Fixed macOS Compatibility**: Deployment script now works natively on macOS without requiring GNU coreutils
-- ✅ **Complete Tool Implementation**: All 95 HubSpot tools are now fully implemented and verified
 - ✅ **Docker Compose Integration**: Optimized for persistent container with `docker exec` access
 - ✅ **Enhanced Deployment Verification**: Automatic validation of tool count and JSON response integrity
-- ✅ **Improved Error Handling**: Graceful handling of missing environment variables during deployment
 - ✅ **Cross-Platform Support**: Works on macOS, Linux, and Windows with consistent behavior
 
 ## 🚀 Features
 
-- **95 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, and more
+- **106 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, quotes, invoices, and line items
 - **Docker Support** - Containerized deployment for consistent environments
 - **Security First** - Environment variable-based configuration, no hardcoded secrets
 - **Production Ready** - Comprehensive error handling, logging, and testing
@@ -139,7 +140,7 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 - **Result**: Real data from your HubSpot account ✅
 - **Use case**: Actual AI assistant functionality
 
-**Why this design?** This allows you to verify the deployment works (95 tools listed) before configuring your API credentials, improving the setup experience.
+**Why this design?** This allows you to verify the deployment works (106 tools listed) before configuring your API credentials, improving the setup experience.
 
 #### 🔧 **Quick Validation Commands**
 
@@ -169,7 +170,7 @@ Perfect for first-time users or quick validation:
 - ✅ Validates Node.js setup
 - ✅ Installs dependencies
 - ✅ Builds the project
-- ✅ Verifies all 95 tools are **available** (tool listing)
+- ✅ Verifies all 106 tools are **available** (tool listing)
 - ✅ Provides next steps for Claude Desktop integration
 
 **Benefits:**
@@ -178,14 +179,14 @@ Perfect for first-time users or quick validation:
 - ⚡ Quick setup (2-3 minutes)
 - 🔍 Perfect for testing before full deployment
 
-> **Important**: This validates that 95 tools are **listed** correctly. To actually **use** the tools (make real API calls), you must configure your HubSpot API token in the `.env` file as described in the next steps.
+> **Important**: This validates that 106 tools are **listed** correctly. To actually **use** the tools (make real API calls), you must configure your HubSpot API token in the `.env` file as described in the next steps.
 
 #### Option B: Full Docker Deployment
 
 For production use with containerization:
 
 ```bash
-# Build and verify the MCP server (includes 95 tools verification)
+# Build and verify the MCP server (includes 106 tools verification)
 ./deploy.sh
 
 # If deployment completes successfully, start with Docker Compose
@@ -197,7 +198,7 @@ docker compose up -d
 **Deployment Verification**: The script automatically:
 
 - ✅ Builds the TypeScript code
-- ✅ Verifies exactly 95 tools are available
+- ✅ Verifies exactly 106 tools are available
 - ✅ Tests the MCP server locally
 - ✅ Builds the Docker image
 - ✅ Tests the Docker container
@@ -209,7 +210,7 @@ Verify the container is running (should show "Up" status)
 
 docker compose ps
 
-Check logs (should show "95 tools")
+Check logs (should show "106 tools")
 
 docker compose logs
 
@@ -281,7 +282,7 @@ Configure Claude Desktop to use your MCP server. Choose the option that matches 
 
 - **Restart Claude Desktop** after making these changes
 - **Test connection** by asking Claude to list your HubSpot contacts
-- **Tool Count**: This server provides exactly 95 tools - if you see fewer, check your deployment logs
+- **Tool Count**: This server provides exactly 106 tools - if you see fewer, check your deployment logs
 
 **🔍 Troubleshooting Authentication Issues:**
 
@@ -297,7 +298,7 @@ echo $HUBSPOT_ACCESS_TOKEN
 # Test the MCP server directly
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i -e HUBSPOT_ACCESS_TOKEN hubspot-mcp-extended node build/index.js --stdio
 
-# If tools/list shows 95 tools but authentication still fails, check your HubSpot token:
+# If tools/list shows 106 tools but authentication still fails, check your HubSpot token:
 # 1. Go to HubSpot Developer Account → Private Apps
 # 2. Regenerate your access token
 # 3. Update your .env file
@@ -312,7 +313,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i -e H
 - **Docker Required**: Make sure Docker is running before starting Claude Desktop (Options 1 & 2)
 - **Restart Claude**: Restart Claude Desktop after adding this configuration
 - **Verification**: You can verify the connection by asking Claude to list your HubSpot contacts or companies
-- **Tool Count**: This server provides exactly 95 tools - if you see fewer tools, check your deployment logs
+- **Tool Count**: This server provides exactly 106 tools - if you see fewer tools, check your deployment logs
 
 ## 🔐 Security
 
@@ -333,7 +334,7 @@ Run integration tests
 
 npm run test:integration
 
-Test tool listing (works without API key - shows 95 tools)
+Test tool listing (works without API key - shows 106 tools)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 
 # Test actual tool execution (requires valid API key in .env)
@@ -361,7 +362,7 @@ Test Docker deployment
 
 This skips Docker and helps identify basic setup issues.
 
-#### "Expected 95 tools, got: 0"
+#### "Expected 106 tools, got: 0"
 
 - **Cause**: Build failure or corrupted src/index.ts file
 - **Solution**:
@@ -375,13 +376,13 @@ This skips Docker and helps identify basic setup issues.
   npm run build
   ```
 
-- **Note**: Tool listing (showing 95 tools) should work WITHOUT an API key. If it doesn't, this indicates a build issue, not authentication.
+- **Note**: Tool listing (showing 106 tools) should work WITHOUT an API key. If it doesn't, this indicates a build issue, not authentication.
 
 #### "Tool shows but returns authentication error"
 
 - **Cause**: Confusion between tool listing (works without API key) vs tool execution (requires API key)
 - **Solution**:
-  - ✅ **Tool listing works**: You can see 95 tools without API key
+  - ✅ **Tool listing works**: You can see 106 tools without API key
   - ❌ **Tool execution fails**: You need valid HUBSPOT_ACCESS_TOKEN in .env
   - **Fix**: Copy your HubSpot Private App token to .env file
 
@@ -409,9 +410,20 @@ This skips Docker and helps identify basic setup issues.
 - **Fix**: Run `docker compose down && docker compose up -d` after fixing .env
 - **Expected**: Container should show "Up" status for docker exec to work
 
+#### "Unable to infer object type from: {objectType}" - RESOLVED ✅
+
+- **Status**: 🎉 **PERMANENTLY FIXED** in v1.3.1
+- **Previous Issue**: Tools like contact search were failing with literal `{objectType}` in URL
+- **Root Cause**: Tool names use shortened parameter names (`objtype`, `objid`) to meet 64-char limit, but Claude Desktop inferred parameter names from tool names instead of schemas
+- **Solution Applied**: 
+  - Added automatic parameter mapping: `objtype` → `objectType`, `objid` → `objectId`
+  - Both parameter naming conventions now work seamlessly
+  - No breaking changes - maintains backward compatibility
+- **For Users**: If on v1.3.0 or earlier, update to v1.3.1+ to get the fix
+
 #### "Tool count mismatch"
 
-- **Expected**: Exactly 95 tools should be available
+- **Expected**: Exactly 106 tools should be available
 - **Debug**: Check deployment logs for JSON parsing errors
 - **Verify Local**: Run `npm run build && node build/index.js --stdio` manually
 - **Verify Docker**: Run `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubspot-mcp-extended node build/index.js --stdio`
@@ -458,7 +470,7 @@ node -e "const tools = require('./build/index.js'); console.log('Tools:', tools.
 
 ## 🛠 Available Tools
 
-This server provides exactly 95 HubSpot tools across multiple CRM categories:
+This server provides exactly 106 HubSpot tools across multiple CRM categories:
 
 ### Core CRM Objects
 
@@ -468,6 +480,7 @@ This server provides exactly 95 HubSpot tools across multiple CRM categories:
 - **Tickets** - Handle customer service requests
 - **Quotes** - Generate and manage sales quotes
 - **Invoices** - Create and manage invoice records
+- **Line Items** - Manage product line items for invoices and quotes (NEW in v1.3.0)
 
 ### Advanced Features
 
@@ -477,7 +490,52 @@ This server provides exactly 95 HubSpot tools across multiple CRM categories:
 - **Search & Filtering** - Advanced search capabilities with up to 10,000 results
 - **Batch Operations** - Process up to 100 records at once
 
-See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 95 tools.
+See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 106 tools.
+
+## 💡 Usage Examples
+
+### Example 1: Search for Contacts by Email Domain
+
+Ask Claude Desktop:
+```
+"Find all contacts with email addresses from @asmalljob.com"
+```
+
+Claude will use: `post-crm-v3-objects-objtype-search_search` with:
+- `objectType: "contacts"` (or `objtype: "contacts"` - both work!)
+- `filterGroups` with email filter
+
+### Example 2: Create an Invoice with Line Items
+
+```
+"Create an invoice for Acme Corp with:
+- Item 1: Consulting Services - $500
+- Item 2: Software License - $1,200
+Total: $1,700"
+```
+
+Claude will:
+1. Use `post-crm-v3-objects-invoices_invoices` to create invoice
+2. Use `post-crm-v3-objects-line_items-batch-create_create` to add line items
+3. Associate line items with invoice
+
+### Example 3: Batch Update Deals
+
+```
+"Update all deals in stage 'negotiation' to set close_date to end of month"
+```
+
+Claude will:
+1. Search deals with `post-crm-v3-objects-objtype-search_search`
+2. Batch update with `post-crm-v3-objects-objtype-batch-update_update`
+
+### Parameter Compatibility Note
+
+**Tools work with both parameter naming conventions:**
+- ✅ Short names: `objtype`, `objid` (from tool names)
+- ✅ Full names: `objectType`, `objectId` (from schemas)
+
+The server automatically maps between them, so Claude can use either form.
 
 ## 🔄 Tool Regeneration
 
