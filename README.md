@@ -118,11 +118,13 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-private-app-token
 You can use either a **Private App** or **Connected App**:
 
 **Option A: Private App** (Recommended for personal use)
+
 1. Go to HubSpot Developer Account → Settings → Integrations → **Private Apps**
 2. Create a new private app with required scopes (Contacts, Companies, Deals, etc.)
 3. Copy the **Access token** (format: `pat-na1-...`)
 
 **Option B: Connected App** (If you already have one)
+
 1. Go to HubSpot Developer Account → Settings → Integrations → **Connected Apps**
 2. Select your Connected App → **Auth** tab
 3. Copy the **Access token** (format: `pat-na1-...`)
@@ -426,7 +428,7 @@ This skips Docker and helps identify basic setup issues.
 - **Status**: 🎉 **PERMANENTLY FIXED** in v1.3.1
 - **Previous Issue**: Tools like contact search were failing with literal `{objectType}` in URL
 - **Root Cause**: Tool names use shortened parameter names (`objtype`, `objid`) to meet 64-char limit, but Claude Desktop inferred parameter names from tool names instead of schemas
-- **Solution Applied**: 
+- **Solution Applied**:
   - Added automatic parameter mapping: `objtype` → `objectType`, `objid` → `objectId`
   - Both parameter naming conventions now work seamlessly
   - No breaking changes - maintains backward compatibility
@@ -508,11 +510,13 @@ See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 10
 ### Example 1: Search for Contacts by Email Domain
 
 Ask Claude Desktop:
+
 ```
 "Find all contacts with email addresses from @asmalljob.com"
 ```
 
 Claude will use: `post-crm-v3-objects-objtype-search_search` with:
+
 - `objectType: "contacts"` (or `objtype: "contacts"` - both work!)
 - `filterGroups` with email filter
 
@@ -526,6 +530,7 @@ Total: $1,700"
 ```
 
 Claude will:
+
 1. Use `post-crm-v3-objects-invoices_invoices` to create invoice
 2. Use `post-crm-v3-objects-line_items-batch-create_create` to add line items
 3. Associate line items with invoice
@@ -537,12 +542,14 @@ Claude will:
 ```
 
 Claude will:
+
 1. Search deals with `post-crm-v3-objects-objtype-search_search`
 2. Batch update with `post-crm-v3-objects-objtype-batch-update_update`
 
 ### Parameter Compatibility Note
 
 **Tools work with both parameter naming conventions:**
+
 - ✅ Short names: `objtype`, `objid` (from tool names)
 - ✅ Full names: `objectType`, `objectId` (from schemas)
 

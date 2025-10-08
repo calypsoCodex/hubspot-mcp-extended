@@ -31,9 +31,9 @@ Both methods generate an access token in the format: `pat-na1-xxxxxxxx-xxxx-xxxx
    - Add a description (optional)
 
 3. **Configure Scopes**
-   
+
    Grant the following scopes based on your needs:
-   
+
    **Essential CRM Scopes:**
    - `crm.objects.contacts.read` - Read contacts
    - `crm.objects.contacts.write` - Create/update contacts
@@ -42,7 +42,7 @@ Both methods generate an access token in the format: `pat-na1-xxxxxxxx-xxxx-xxxx
    - `crm.objects.deals.read` - Read deals
    - `crm.objects.deals.write` - Create/update deals
    - `crm.objects.owners.read` - Read owners
-   
+
    **Additional Scopes (Optional):**
    - `crm.schemas.contacts.read` - Contact schema
    - `crm.schemas.companies.read` - Company schema
@@ -126,6 +126,7 @@ To verify your Connected App has the necessary scopes:
 ## Token Security Best Practices
 
 ### ✅ DO:
+
 - Store tokens in `.env` file (git-ignored by default)
 - Use environment variables for deployment
 - Regenerate tokens if compromised
@@ -133,6 +134,7 @@ To verify your Connected App has the necessary scopes:
 - Keep tokens confidential
 
 ### ❌ DON'T:
+
 - Commit tokens to version control (git)
 - Share tokens in public channels
 - Use tokens in client-side code
@@ -146,11 +148,13 @@ To verify your Connected App has the necessary scopes:
 ### "Unable to authenticate with HubSpot"
 
 **Possible causes:**
+
 1. Token is expired or revoked
 2. Token format is incorrect
 3. Required scopes are missing
 
 **Solutions:**
+
 1. Verify token format starts with `pat-na1-` or `pat-eu1-`
 2. Regenerate token from Private Apps or Connected Apps
 3. Check scopes in HubSpot settings
@@ -160,6 +164,7 @@ To verify your Connected App has the necessary scopes:
 **Cause:** Missing required scopes
 
 **Solution:**
+
 1. Go to Private Apps or Connected Apps settings
 2. Add missing scopes (see Essential CRM Scopes above)
 3. Regenerate token if needed
@@ -171,6 +176,7 @@ To verify your Connected App has the necessary scopes:
 **Cause:** Environment variable not set correctly
 
 **Solution:**
+
 1. Verify `.env` file exists in project root
 2. Check variable name is exactly: `HUBSPOT_ACCESS_TOKEN`
 3. Ensure no extra spaces or quotes around token
@@ -180,14 +186,14 @@ To verify your Connected App has the necessary scopes:
 
 ## Comparison: Private App vs Connected App
 
-| Feature | Private App | Connected App |
-|---------|-------------|---------------|
-| **Setup Complexity** | Simple | Moderate |
-| **Token Format** | `pat-na1-...` | `pat-na1-...` |
-| **Expiration** | No expiration | No expiration (typically) |
-| **Use Case** | Personal/single-user | Organization-wide |
-| **Scope Management** | Per-app | Per-app |
-| **Best for MCP** | ✅ Recommended | ✅ Also works |
+| Feature              | Private App          | Connected App             |
+| -------------------- | -------------------- | ------------------------- |
+| **Setup Complexity** | Simple               | Moderate                  |
+| **Token Format**     | `pat-na1-...`        | `pat-na1-...`             |
+| **Expiration**       | No expiration        | No expiration (typically) |
+| **Use Case**         | Personal/single-user | Organization-wide         |
+| **Scope Management** | Per-app              | Per-app                   |
+| **Best for MCP**     | ✅ Recommended       | ✅ Also works             |
 
 ---
 
@@ -200,6 +206,7 @@ After obtaining your token:
 3. **Configure Claude Desktop**: Add the server to your Claude Desktop config
 
 For deployment instructions, see:
+
 - [Quick Start Guide](../QUICK_START_GUIDE.md)
 - [README](../README.md)
 - [Deployment Guide](deployment/README.md)

@@ -57,6 +57,7 @@ Updated all documentation to clarify that **both Private Apps and Connected Apps
 ### Token Format
 
 All tokens use the format:
+
 - `pat-na1-...` (North America)
 - `pat-eu1-...` (Europe)
 
@@ -67,11 +68,13 @@ Both Private App and Connected App tokens typically do not expire automatically 
 ### Where to Find Tokens
 
 **Private App:**
+
 ```
 Settings → Integrations → Private Apps → Create app → Copy Access token
 ```
 
 **Connected App:**
+
 ```
 Settings → Integrations → Connected Apps → Select app → Auth tab → Copy Access token
 ```
@@ -95,6 +98,7 @@ Before announcing to users:
 ## Related Issues
 
 This clarification addresses potential confusion from users who:
+
 - See "Connected Apps" in HubSpot but docs say "Private Apps"
 - Already have Connected Apps configured
 - Don't realize both authentication methods work the same way

@@ -13,6 +13,7 @@ HUBSPOT_ACCESS_TOKEN=your-hubspot-access-token-here
 ```
 
 For instructions on obtaining your token, see:
+
 - **Private App**: Settings → Integrations → Private Apps → Create app → Copy Access token
 - **Connected App**: Settings → Integrations → Connected Apps → Select app → Auth tab → Copy Access token
 

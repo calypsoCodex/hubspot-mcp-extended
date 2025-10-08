@@ -39,6 +39,7 @@ This project uses environment variables to manage sensitive configuration data s
 To get your HubSpot Access Token, you can use either:
 
 **Option A: Private App**
+
 1. Log in to your HubSpot Developer Account
 2. Navigate to **Settings** → **Integrations** → **Private Apps**
 3. Create a new private app or select an existing one
@@ -46,6 +47,7 @@ To get your HubSpot Access Token, you can use either:
 5. Copy the **Access token** (format: `pat-na1-...` or `pat-eu1-...`)
 
 **Option B: Connected App**
+
 1. Log in to your HubSpot Developer Account
 2. Navigate to **Settings** → **Integrations** → **Connected Apps**
 3. Select your Connected App
