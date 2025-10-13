@@ -16,12 +16,16 @@ A secure, production-ready Model Context Protocol (MCP) server with 106 comprehe
 - ✅ **Enhanced Deployment Verification**: Automatic validation of tool count and JSON response integrity
 - ✅ **Cross-Platform Support**: Works on macOS, Linux, and Windows with consistent behavior
 
+### 🔮 Planned Enhancements
+
+- 🔄 **Rate Limit Handling**: Automatic throttling and exponential backoff for HubSpot API limits (planned for v1.4.0)
+
 ## 🚀 Features
 
 - **106 HubSpot Tools** - Complete CRM functionality including contacts, companies, deals, tickets, quotes, invoices, and line items
 - **Docker Support** - Containerized deployment for consistent environments
-- **Security First** - Environment variable-based configuration, no hardcoded secrets
-- **Production Ready** - Comprehensive error handling, logging, and testing
+- **Security First** - Environment variable-based configuration, no hardcoded secrets, token redaction in logs
+- **Production Ready** - Comprehensive error handling, secure logging, and testing
 - **TypeScript** - Fully typed for reliability and developer experience
 
 ## 📋 Prerequisites
@@ -123,11 +127,11 @@ You can use either a **Private App** or **Connected App**:
 2. Create a new private app with required scopes (Contacts, Companies, Deals, etc.)
 3. Copy the **Access token** (format: `pat-na1-...`)
 
-**Option B: Connected App** (If you already have one)
+**Option B: Connected App** (For OAuth-based integrations)
 
 1. Go to HubSpot Developer Account → Settings → Integrations → **Connected Apps**
-2. Select your Connected App → **Auth** tab
-3. Copy the **Access token** (format: `pat-na1-...`)
+2. Complete OAuth flow to obtain access token
+3. Use the OAuth **access_token** (managed by your application, not PAT format)
 
 4. Paste the token in your `.env` file as `HUBSPOT_ACCESS_TOKEN`
 
@@ -142,7 +146,7 @@ You can use either a **Private App** or **Connected App**:
 - **Purpose**: Validate deployment and show available tools
 - **Works without**: HubSpot API token
 - **Command**: `echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio`
-- **Result**: Shows all 95 available tools ✅
+- **Result**: Shows all 106 available tools ✅
 - **Use case**: Deployment verification, Claude Desktop tool discovery
 
 #### 🚀 **Tool Execution Mode** (API Key Required)
@@ -160,7 +164,7 @@ You can use either a **Private App** or **Connected App**:
 ```bash
 # 1. Verify deployment (no API key needed)
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio | jq '.result.tools | length'
-# Expected output: 95
+# Expected output: 106
 
 # 2. Test tool execution (requires API key in .env)
 echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_v3_obj", "arguments": {"objectType": "contacts", "limit": "1"}}}' | node build/index.js --stdio
@@ -512,7 +516,7 @@ See [Tool Manifest](docs/TOOL_MANIFEST_FINAL.md) for the complete list of all 10
 Ask Claude Desktop:
 
 ```
-"Find all contacts with email addresses from @asmalljob.com"
+"Find all contacts with email addresses from @calypso.top"
 ```
 
 Claude will use: `post-crm-v3-objects-objtype-search_search` with:
@@ -585,9 +589,9 @@ npm run test:tools ./deploy.sh --allow-non-main
 
 ### Current Status
 
-- **Tools**: 95 (regenerated 2024-09-17)
+- **Tools**: 106 (includes Line Items API - updated 2025-01-13)
 - **Source**: HubSpot official OpenAPI specs
-- **Compatibility**: Claude Desktop (names < 64 chars)
+- **Compatibility**: Claude Desktop (names < 64 chars, parameter normalization)
 
 ## 🤝 Contributing
 
