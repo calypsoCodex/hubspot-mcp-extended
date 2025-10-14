@@ -23,18 +23,21 @@ Subject to payment of applicable fees and compliance with this Agreement, Licens
 ## 3. Licensing Tiers
 
 ### Startup License - $49/month
+
 - For organizations with <$1M annual revenue
 - Up to 10,000 API calls per month
 - Community support
 - Standard updates
 
 ### Business License - $149/month
+
 - For organizations with $1M-$10M annual revenue
 - Up to 100,000 API calls per month
 - Priority email support
 - Standard updates + bug fixes priority
 
 ### Enterprise License - Custom Pricing
+
 - For organizations with >$10M annual revenue
 - Unlimited API calls
 - Dedicated support with SLA

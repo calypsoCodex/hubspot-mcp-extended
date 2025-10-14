@@ -26,6 +26,7 @@ We take security seriously. If you discover a security vulnerability in this pro
 ### Alternative: Private Issue
 
 If you prefer, you can also report via:
+
 - [GitHub Discussions - Security Category](https://github.com/calypsoCodex/hubspot-mcp-extended/discussions)
 
 Please include the following information:
