@@ -73,11 +73,11 @@ This project is available under a **dual-license model**, allowing you to choose
 
 ## 📊 Commercial License Tiers
 
-| Tier           | Price     | Use Case                               | Support            |
-| -------------- | --------- | -------------------------------------- | ------------------ |
-| **Startup**    | $49/mo    | <$1M revenue, up to 10K API calls/mo   | Community          |
-| **Business**   | $149/mo   | $1M-$10M revenue, up to 100K API calls/mo | Priority Email     |
-| **Enterprise** | Custom    | >$10M revenue, unlimited               | Dedicated + SLA    |
+| Tier           | Price   | Use Case                                  | Support         |
+| -------------- | ------- | ----------------------------------------- | --------------- |
+| **Startup**    | $49/mo  | <$1M revenue, up to 10K API calls/mo      | Community       |
+| **Business**   | $149/mo | $1M-$10M revenue, up to 100K API calls/mo | Priority Email  |
+| **Enterprise** | Custom  | >$10M revenue, unlimited                  | Dedicated + SLA |
 
 ---
 
@@ -135,5 +135,5 @@ This dual-license model is compatible with:
 
 ---
 
-**Last Updated:** October 2025
+**Last Updated:** October 2025  
 **Current Version:** v1.4.0
