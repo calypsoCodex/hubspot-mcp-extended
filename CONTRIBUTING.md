@@ -2,6 +2,12 @@
 
 We welcome contributions to HubSpot MCP Extended! This guide will help you get started with contributing to the project.
 
+**Maintainer**: Juan Pablo Sanchez (Calypso Codex)
+
+## About This Project
+
+This is an independent MCP server implementation built directly from HubSpot's public OpenAPI specifications, providing 106 comprehensive tools for CRM automation. The project is dual-licensed under MIT (for open source use) and a Commercial License (for enterprises requiring support and warranties).
+
 ## Prerequisites
 
 Before contributing, ensure you have the following installed:
@@ -307,8 +313,9 @@ As a reviewer, check for:
 
 - **GitHub Issues** - For bug reports and feature requests
 - **GitHub Discussions** - For questions and community discussion
-- **Security Issues** - Email [security@calypso.top](mailto:security@calypso.top)
+- **Security Issues** - Use [GitHub Security Advisories](https://github.com/calypsoCodex/hubspot-mcp-extended/security/advisories)
 - **Documentation** - Check the `/docs` directory
+- **Commercial License Inquiries** - See [LICENSING.md](LICENSING.md) for contact information
 
 ## Tool Regeneration
 
@@ -329,13 +336,13 @@ If HubSpot updates their APIs or you need to add new endpoints, follow these ste
    # Step 1: Combine base specifications
    node scripts/combine-crm-complete.js
 
-   # Step 2: Add extended specifications
+   # Step 2: Add extended specifications (includes line items)
    node scripts/combine-crm-extended.js
 
-   # Step 3: Generate tools from combined spec
-   node scripts/generate-tools-from-spec.js
+   # Step 3: Generate tools from combined spec (enhanced version)
+   node scripts/generate-tools-from-spec-enhanced.js
 
-   # Step 4: Fix long tool names
+   # Step 4: Fix long tool names for Claude Desktop compatibility
    node scripts/fix-long-tool-names.js
    ```
 
@@ -356,12 +363,13 @@ If HubSpot updates their APIs or you need to add new endpoints, follow these ste
 
 ### Current Tool Count
 
-The project currently exposes **95 HubSpot tools**. If your regeneration produces a different number:
+The project currently exposes **106 HubSpot tools** (including comprehensive support for contacts, companies, deals, tickets, quotes, invoices, and line items). If your regeneration produces a different number:
 
 1. Check if HubSpot has added/removed API endpoints
 2. Verify all specification files are properly included
-3. Update `deploy.sh` expectations if the count legitimately changed
-4. Update all documentation to reflect the new count
+3. Ensure line items endpoints are included (added in v1.3.0)
+4. Update `deploy.sh` expectations if the count legitimately changed
+5. Update all documentation to reflect the new count (README.md, package.json, CHANGELOG.md)
 
 ### Testing Tool Changes
 
@@ -383,8 +391,15 @@ node test-url-construction.js
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+By contributing, you agree that your contributions will be licensed under the MIT License. The project is dual-licensed:
+
+- **MIT License** - For open source community use
+- **Commercial License** - Optional for enterprises (does not affect your contributions)
+
+See [LICENSING.md](LICENSING.md) for details. Your contributions remain MIT-licensed and available to all users.
 
 ---
 
 Thank you for contributing to HubSpot MCP Extended! 🚀
+
+**Questions?** Open a [GitHub Discussion](https://github.com/calypsoCodex/hubspot-mcp-extended/discussions) or check our [documentation](docs/).
