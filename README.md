@@ -1,4 +1,4 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) ![Version](https://img.shields.io/badge/version-1.4.0-blue.svg) ![CI/CD](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg) ![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg) ![codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)
+[![License: Source Available](https://img.shields.io/badge/License-Source%20Available-blue.svg)](https://github.com/calypsoCodex/hubspot-mcp-extended/blob/main/LICENSE) ![Version](https://img.shields.io/badge/version-1.4.0-blue.svg) ![CI/CD](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/ci.yml/badge.svg) ![CodeQL](https://github.com/calypsoCodex/hubspot-mcp-extended/actions/workflows/codeql.yml/badge.svg) ![codecov](https://codecov.io/gh/calypsoCodex/hubspot-mcp-extended/branch/main/graph/badge.svg)
 
 > **Note**: Coverage reporting will be available after setting up Codecov token and app integration.
 
@@ -7,6 +7,14 @@
 Independent MCP server built directly from HubSpot's public OpenAPI specifications, providing comprehensive CRM automation with 106 tools including advanced workflows for invoices and line items.
 
 > **Note**: This is an independent, community-driven implementation and not affiliated with or endorsed by HubSpot. Built using HubSpot's official public OpenAPI specifications.
+
+## 📜 Licensing
+
+This software is **source available** with dual licensing:
+- **Free for non-commercial use** (personal, educational, research, open source projects)
+- **Commercial license required** for business/production use by for-profit organizations
+
+See [LICENSE](LICENSE) for full terms and [LICENSING.md](LICENSING.md) for details on obtaining a commercial license.
 
 ## 🆕 Recent Improvements (v1.4.0)
 
