@@ -8,8 +8,9 @@ Independent MCP server built directly from HubSpot's public OpenAPI specificatio
 
 > **Note**: This is an independent, community-driven implementation and not affiliated with or endorsed by HubSpot. Built using HubSpot's official public OpenAPI specifications.
 
-## 🆕 Recent Improvements (v1.3.1)
+## 🆕 Recent Improvements (v1.4.0)
 
+- ✅ **Dual Licensing Model**: MIT for open source + Commercial license option for enterprise support
 - ✅ **Claude Desktop Parameter Compatibility**: Fixed parameter name mismatch causing "Unable to infer object type" errors
 - ✅ **Line Items API Support**: Added 11 new tools for complete invoice workflow functionality (95→106 tools)
 - ✅ **Smart Parameter Mapping**: Automatic normalization of shortened parameter names (objtype/objectType, objid/objectId)
@@ -20,7 +21,7 @@ Independent MCP server built directly from HubSpot's public OpenAPI specificatio
 
 ### 🔮 Planned Enhancements
 
-- 🔄 **Rate Limit Handling**: Automatic throttling and exponential backoff for HubSpot API limits (planned for v1.4.0)
+- 🔄 **Rate Limit Handling**: Automatic throttling and exponential backoff for HubSpot API limits (planned for v1.5.0)
 
 ## 🚀 Features
 
@@ -86,13 +87,15 @@ cp .env.backup .env
 ./deploy-local.sh  # or ./deploy.sh for Docker
 ```
 
-### Current Version: v1.2.3
+### Current Version: v1.4.0
 
 **Latest improvements:**
 
-- ✅ **Docker Compose Authentication**: Fixed Step 3 setup issues
-- ✅ **RequestBody Support**: All POST tools include proper body parameters (search, batch operations, etc.)
-- ✅ **Enhanced Troubleshooting**: Automated validation scripts and better documentation
+- ✅ **Dual Licensing Model**: MIT for open source + Commercial license option for enterprise support
+- ✅ **Claude Desktop Parameter Compatibility**: Fixed parameter name mismatch issues
+- ✅ **Line Items API Support**: Complete invoice workflow functionality (106 tools total)
+- ✅ **Smart Parameter Mapping**: Automatic normalization of parameter names
+- ✅ **Cross-Platform Support**: Works seamlessly on macOS, Linux, and Windows
 
 ## 🔧 Quick Start
 
