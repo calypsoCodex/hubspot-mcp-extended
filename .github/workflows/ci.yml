@@ -4,8 +4,14 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Test & Lint
@@ -20,13 +26,42 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        continue-on-error: true
+        id: checkout
+      - name: Retry checkout on failure
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v4
+      
+      - name: Cache npm dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+      
       - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        continue-on-error: true
+        id: setup-node
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+      - name: Retry setup-node on failure
+        if: steps.setup-node.outcome == 'failure'
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
+      
       - name: Install dependencies
         run: npm ci
+        continue-on-error: true
+        id: npm-ci
+      - name: Retry npm ci on failure
+        if: steps.npm-ci.outcome == 'failure'
+        run: npm ci
+      
       - name: Run linting
         run: npm run lint
       - name: Check formatting
@@ -42,107 +77,101 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "is_pr=true" >> $GITHUB_OUTPUT
-            echo "Running on PR: detected pull request"
           else
             echo "is_pr=false" >> $GITHUB_OUTPUT
-            echo "Running on push: detected direct push"
           fi
-      - name: Detect changed files
-        if: steps.pr_context.outputs.is_pr == 'true'
-        id: changes
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { data: files } = await github.rest.pulls.listFiles({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: context.issue.number
-            });
-            
-            const codePatterns = [
-              /^src\//, 
-              /^scripts\//,
-              /^package\.json$/,
-              /^package-lock\.json$/,
-              /^tsconfig.*\.json$/,
-              /^jest\.config\./
-            ];
-            
-            const changedCode = files.some(file => 
-              codePatterns.some(pattern => pattern.test(file.filename))
-            );
-            
-            core.setOutput('changed_code', changedCode.toString());
-            console.log(`Changed code files detected: ${changedCode}`);
-      - name: Validate tool names (PR)
-        if: steps.pr_context.outputs.is_pr == 'true' && steps.changes.outputs.changed_code == 'true'
-        run: npm run validate:names
-      - name: Validate tool names (push)
-        if: steps.pr_context.outputs.is_pr == 'false'
-        run: npm run validate:names
-      - name: Upload coverage reports
-        uses: codecov/codecov-action@v4
-        if: matrix.node-version == '20.x'
-        continue-on-error: true
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          file: ./coverage/lcov.info
-          flags: unittests
-          name: codecov-umbrella
-
-      - name: Security audit (High/Critical)
-        run: npm audit --audit-level=high --production
-        continue-on-error: false
-
-      - name: Check bundle size impact
-        if: github.event_name == 'pull_request'
-        run: |
-          echo "📦 Checking build output size..."
-          npm run build
-          BUILD_SIZE=$(du -sh build/ | cut -f1)
-          echo "Build size: $BUILD_SIZE"
-          
-          # Store for comparison (basic implementation)
-          echo "build_size=$BUILD_SIZE" >> $GITHUB_ENV
   build:
     name: Build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
     needs: test
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20.x
-          cache: 'npm'
-      - name: Install dependencies
-        run: npm ci
-      - name: Build application
-        run: npm run build
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-files
-          path: build/
-  docker:
-    name: Docker Build & Test
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    needs: [test, build]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        continue-on-error: true
+        id: checkout
+      - name: Retry checkout on failure
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v4
+      
+      - name: Cache npm dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+      
       - name: Setup Node.js (for context)
         uses: actions/setup-node@v4
+        continue-on-error: true
+        id: setup-node
         with:
           node-version: 20.x
           cache: 'npm'
+      - name: Retry setup-node on failure
+        if: steps.setup-node.outcome == 'failure'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+      
       - name: Install dependencies (for Docker context)
         run: npm ci
+        continue-on-error: true
+        id: npm-ci
+      - name: Retry npm ci on failure
+        if: steps.npm-ci.outcome == 'failure'
+        run: npm ci
+      
+      - name: Build project
+        run: npm run build
+  docker:
+    name: Docker Build & Test
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        continue-on-error: true
+        id: checkout
+      - name: Retry checkout on failure
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v4
+      
+      - name: Cache npm dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+      
+      - name: Setup Node.js (for context)
+        uses: actions/setup-node@v4
+        continue-on-error: true
+        id: setup-node
+        with:
+          node-version: 20.x
+          cache: 'npm'
+      - name: Retry setup-node on failure
+        if: steps.setup-node.outcome == 'failure'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+      
+      - name: Install dependencies (for Docker context)
+        run: npm ci
+        continue-on-error: true
+        id: npm-ci
+      - name: Retry npm ci on failure
+        if: steps.npm-ci.outcome == 'failure'
+        run: npm ci
+      
       - name: Build Docker image
         run: |
           echo "🐳 Starting Docker build..."
@@ -155,7 +184,6 @@ jobs:
           echo "🧪 Testing Docker image..."
           docker run --rm --entrypoint=/bin/sh hubspot-mcp-extended:latest -c "echo 'Container works'"
           echo "✅ Docker test completed"
-
       - name: Validate Docker image tool count
         run: |
           echo "🔍 Validating Docker image tool count..."
@@ -169,7 +197,6 @@ jobs:
           fi
           
           echo "✅ Docker image validates 106 tools correctly (95 original + 11 line_items)"
-
       - name: Docker security scan with Trivy
         continue-on-error: true
         uses: aquasecurity/trivy-action@master

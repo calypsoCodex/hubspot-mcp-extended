@@ -90,6 +90,7 @@ cp .env.backup .env
 ### Current Version: v1.4.0
 
 **Latest improvements:**
+
 - 106 tools (added 11 Line Items API tools)
 - Enhanced parameter compatibility (objtype/objectType auto-mapping)
 - Fixed macOS deployment script (no longer requires GNU coreutils)
@@ -124,6 +125,7 @@ vim .env  # or use your preferred editor
 ```
 
 **What this does:**
+
 - Installs dependencies
 - Builds TypeScript
 - Validates deployment (checks for 106 tools)
@@ -136,6 +138,7 @@ vim .env  # or use your preferred editor
 ```
 
 **What this does:**
+
 - Builds Docker image
 - Starts container with docker compose
 - Validates deployment automatically
@@ -144,6 +147,7 @@ vim .env  # or use your preferred editor
 ### 4. Configure Claude Desktop
 
 Update your Claude Desktop config at:
+
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
 - **Linux**: `~/.config/Claude/claude_desktop_config.json`
@@ -155,9 +159,7 @@ Update your Claude Desktop config at:
   "mcpServers": {
     "hubspot-mcp-extended": {
       "command": "node",
-      "args": [
-        "/ABSOLUTE/PATH/TO/hubspot-mcp-extended/build/index.js"
-      ],
+      "args": ["/ABSOLUTE/PATH/TO/hubspot-mcp-extended/build/index.js"],
       "env": {
         "HUBSPOT_ACCESS_TOKEN": "YOUR_TOKEN_HERE"
       }
@@ -173,14 +175,7 @@ Update your Claude Desktop config at:
   "mcpServers": {
     "hubspot-mcp-extended": {
       "command": "docker",
-      "args": [
-        "exec",
-        "-i",
-        "hubspot-mcp-extended",
-        "node",
-        "build/index.js",
-        "--stdio"
-      ]
+      "args": ["exec", "-i", "hubspot-mcp-extended", "node", "build/index.js", "--stdio"]
     }
   }
 }
@@ -205,6 +200,7 @@ echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "ge
 ### After Successful Deployment
 
 You should see:
+
 - ✅ 106 tools available in Claude Desktop
 - ✅ Tools appear in Claude's MCP tools list
 - ✅ All HubSpot operations accessible through natural language
@@ -231,6 +227,7 @@ echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | docker exec -i hubs
 ```
 
 Claude will:
+
 1. Use `post-crm-v3-objects-objtype-search_search` tool
 2. Construct search with:
    - `objectType: "contacts"` (or `objtype: "contacts"` - both work!)
@@ -246,6 +243,7 @@ Total: $1,700"
 ```
 
 Claude will:
+
 1. Use `post-crm-v3-objects-invoices_invoices` to create invoice
 2. Use `post-crm-v3-objects-line_items-batch-create_create` to add line items
 3. Associate line items with invoice
@@ -257,12 +255,14 @@ Claude will:
 ```
 
 Claude will:
+
 1. Search deals with `post-crm-v3-objects-objtype-search_search`
 2. Batch update with `post-crm-v3-objects-objtype-batch-update_update`
 
 ### Parameter Compatibility Note
 
 **Tools work with both parameter naming conventions:**
+
 - ✅ Short names: `objtype`, `objid` (from tool names)
 - ✅ Full names: `objectType`, `objectId` (from schemas)
 
