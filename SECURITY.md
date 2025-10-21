@@ -11,7 +11,7 @@ We release patches for security vulnerabilities. Which versions are eligible for
 
 ## Reporting a Vulnerability
 
-We take security seriously. If you discover a security vulnerability in this project, please report it to us in one of the following ways:
+We take security seriously. If you discover a security vulnerability in this project, please report it using GitHub Security Advisories:
 
 ### GitHub Security Advisories (Preferred)
 
@@ -23,11 +23,11 @@ We take security seriously. If you discover a security vulnerability in this pro
    - Affected versions
    - Any potential workarounds
 
-### Email Report
+### Alternative: Private Issue
 
-Alternatively, you can report security vulnerabilities by email to:
+If you prefer, you can also report via:
 
-[security@calypso.top](mailto:security@calypso.top)
+- [GitHub Discussions - Security Category](https://github.com/calypsoCodex/hubspot-mcp-extended/discussions)
 
 Please include the following information:
 
@@ -200,10 +200,6 @@ This project includes:
 - **Automated CI/CD security scanning**
 - **Comprehensive secret management policies**
 
-## Contact
-
-For general security questions or concerns, contact us at [security@calypso.top](mailto:security@calypso.top)
-
 ---
 
-_This security policy is effective as of September 2025 and may be updated periodically._
+_This security policy is effective as of October 2025 and may be updated periodically._

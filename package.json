@@ -1,6 +1,6 @@
 {
   "name": "hubspot-mcp-extended",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "Community extension built on HubSpot's MCP, adding 106 tools (incl. invoices and line items) for advanced CRM automation. Docker-first, OpenAPI-derived, MIT license.",
   "private": true,
   "main": "build/index.js",
