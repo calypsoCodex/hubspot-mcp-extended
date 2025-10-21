@@ -4,6 +4,31 @@ All notable changes to the HubSpot MCP Extended Server project will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2025-10-14
+
+### ✨ Added
+
+- **Dual Licensing Model**: Introduced flexible licensing structure
+  - **MIT License**: For open source community use (default)
+  - **Commercial License**: Optional for enterprises requiring support, warranties, and legal protections
+  - Added `LICENSE-COMMERCIAL.md` with commercial terms
+  - Added `LICENSING.md` with comprehensive licensing guide
+  - **No breaking changes**: All existing MIT users unaffected
+
+### 🔒 Security
+
+- **Enhanced Security Documentation**: Expanded vulnerability reporting and security policies
+  - Updated `SECURITY.md` with clearer reporting procedures
+  - Added support and response time expectations
+  - Improved `.gitignore` patterns for secret protection
+  - Enhanced protection for environment files and credentials
+
+### 📚 Documentation
+
+- **Licensing Clarity**: Clear documentation on how to choose between MIT and Commercial licenses
+- **Author Attribution**: Updated to Juan Pablo Sanchez (Calypso Codex)
+- **Repository Description**: Clarified as independent MCP server implementation using HubSpot's official OpenAPI specs
+
 ## [1.3.2] - 2025-10-08
 
 ### 📚 Documentation
