@@ -1,7 +1,7 @@
 {
   "name": "hubspot-mcp-extended",
   "version": "1.4.0",
-  "description": "Independent MCP server implementation using HubSpot's official OpenAPI specs. 106 comprehensive tools for CRM automation including invoices and line items. Docker-first, MIT licensed.",
+  "description": "Independent MCP server implementation using HubSpot's official OpenAPI specs. 106 comprehensive tools for CRM automation including invoices and line items. Source Available - Free for non-commercial use.",
   "private": false,
   "main": "build/index.js",
   "files": [
@@ -62,5 +62,5 @@
     "ai"
   ],
   "author": "Juan Pablo Sanchez (Calypso Codex)",
-  "license": "MIT"
+  "license": "SEE LICENSE IN LICENSE"
 }
