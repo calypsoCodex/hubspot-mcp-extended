@@ -2,6 +2,8 @@
 
 **Goal**: Get HubSpot MCP Extended running in under 5 minutes without Docker!
 
+> **About**: This is an independent MCP server implementation built directly from HubSpot's public OpenAPI specifications, providing 106 comprehensive tools for CRM automation (including invoices and line items).
+
 ## ✅ Prerequisites Check
 
 **Before starting, ensure you have:**
@@ -30,7 +32,7 @@ You can use either a **Private App** or a **Connected App** to get your access t
 
 1. Go to [HubSpot Developer Account](https://app.hubspot.com/)
 2. Navigate to **Settings** → **Integrations** → **Connected Apps**
-3. Select your existing Connected App (e.g., "Salty-Tomato")
+3. Select your existing Connected App
 4. Go to the **Auth** tab
 5. Copy your **Access token** (format: `pat-na1-...`)
 
@@ -52,7 +54,7 @@ cd hubspot-mcp-extended
 - ✅ Creates `.env` file automatically
 - ✅ Installs all dependencies
 - ✅ Builds the project
-- ✅ Validates all 95 tools work
+- ✅ Validates all 106 tools work
 
 ### Step 3: Add Your Token (30 seconds)
 
@@ -70,9 +72,9 @@ HUBSPOT_ACCESS_TOKEN=your-actual-token-from-step-1
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}' | node build/index.js --stdio
 ```
 
-**Expected result**: JSON response with 95 tools listed.
+**Expected result**: JSON response with 106 tools listed.
 
-> **Important**: This command shows that 95 tools are **available**. To actually **use** them (get real data), you need a valid HubSpot API token in step 3.
+> **Important**: This command shows that 106 tools are **available** (contacts, companies, deals, tickets, quotes, invoices, line items, and more). To actually **use** them (get real data), you need a valid HubSpot API token in step 3.
 
 ### Step 5: Connect to Claude Desktop (1 minute)
 
@@ -103,14 +105,14 @@ Add this to your Claude Desktop config file:
 
 ### Step 6: Restart Claude Desktop
 
-Restart Claude Desktop and you should see **95 HubSpot tools** available!
+Restart Claude Desktop and you should see **106 HubSpot tools** available!
 
 ## 🎯 Success Indicators
 
 - ✅ `./deploy-local.sh` shows "LOCAL DEPLOYMENT SUCCESSFUL!"
-- ✅ Test command returns JSON with 95 tools
+- ✅ Test command returns JSON with 106 tools
 - ✅ Claude Desktop shows HubSpot tools in the interface
-- ✅ You can ask Claude: "List my HubSpot contacts"
+- ✅ You can ask Claude: "List my HubSpot contacts" or "Show my invoices"
 
 ## ❓ Having Issues?
 
@@ -128,7 +130,7 @@ Restart Claude Desktop and you should see **95 HubSpot tools** available!
 
 ---
 
-**Time to completion: ~5 minutes** ⏱️
-**Tools available: 95** 🛠️
-**Docker required: No** ❌
+**Time to completion: ~5 minutes** ⏱️  
+**Tools available: 106** 🛠️ (including invoices and line items)  
+**Docker required: No** ❌  
 **Happiness level: High** 😊
