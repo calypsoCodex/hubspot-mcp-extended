@@ -4,7 +4,9 @@
 
 # HubSpot MCP Extended
 
-A secure, production-ready Model Context Protocol (MCP) server with 106 comprehensive HubSpot tools - Professional alternative to the basic HubSpot MCP with complete CRM functionality for AI assistants like Claude Desktop.
+Community-built extension on top of HubSpot's official MCP server, adding advanced workflows (invoices + line items), smart parameter mapping, and Docker-first deployment. Generated from HubSpot's public OpenAPI specifications. MIT licensed.
+
+> **Note**: This project is community-driven and not affiliated with or endorsed by HubSpot. It complements the official HubSpot MCP server for advanced use cases.
 
 ## 🆕 Recent Improvements (v1.3.1)
 
