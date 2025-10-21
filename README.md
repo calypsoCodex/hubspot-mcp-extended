@@ -4,9 +4,9 @@
 
 # HubSpot MCP Extended
 
-Community-built extension on top of HubSpot's official MCP server, adding advanced workflows (invoices + line items), smart parameter mapping, and Docker-first deployment. Generated from HubSpot's public OpenAPI specifications. MIT licensed.
+Independent MCP server built directly from HubSpot's public OpenAPI specifications, providing comprehensive CRM automation with 106 tools including advanced workflows for invoices and line items.
 
-> **Note**: This project is community-driven and not affiliated with or endorsed by HubSpot. It complements the official HubSpot MCP server for advanced use cases.
+> **Note**: This is an independent, community-driven implementation and not affiliated with or endorsed by HubSpot. Built using HubSpot's official public OpenAPI specifications.
 
 ## 🆕 Recent Improvements (v1.3.1)
 
