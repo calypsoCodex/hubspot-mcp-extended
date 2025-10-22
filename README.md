@@ -11,6 +11,7 @@ Independent MCP server built directly from HubSpot's public OpenAPI specificatio
 ## 📜 Licensing
 
 This software is **source available** with dual licensing:
+
 - **Free for non-commercial use** (personal, educational, research, open source projects)
 - **Commercial license required** for business/production use by for-profit organizations
 

@@ -1,1 +1,6 @@
 .github/workflows
+.memex/
+hubspot-crm-complete-spec.json
+hubspot-crm-extended-spec.json
+hubspot-specs/
+REORGANIZATION_SUMMARY.md
