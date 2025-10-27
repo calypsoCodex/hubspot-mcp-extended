@@ -13,7 +13,7 @@ jobs:
     if: contains(github.event.label.name, 'format') || contains(github.event.label.name, 'docs')
     steps:
       - name: Checkout PR branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ github.event.pull_request.head.ref }}
