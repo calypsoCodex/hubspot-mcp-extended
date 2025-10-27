@@ -34,7 +34,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.10.0",
     "axios": "^1.9.0",
-    "dotenv": "^16.4.5",
+    "dotenv": "^17.2.3",
     "json-schema-to-zod": "^2.6.1",
     "openapi-mcp-generator": "^3.2.0",
     "zod": "^3.24.3"
