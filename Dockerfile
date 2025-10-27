@@ -1,5 +1,5 @@
 # Stage 1: Builder - Installs all dependencies and builds the source code
-FROM node:20-slim AS builder
+FROM node:25-slim AS builder
 WORKDIR /usr/src/app
 
 # Copy package files and install all dependencies (including devDependencies)
@@ -16,7 +16,7 @@ RUN npm run build
 RUN npm prune --production
 
 # Stage 2: Production - Creates the final, lean image
-FROM node:20-slim AS production
+FROM node:25-slim AS production
 WORKDIR /usr/src/app
 
 # Set NODE_ENV to production
