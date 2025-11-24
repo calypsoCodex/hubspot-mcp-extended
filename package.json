@@ -32,10 +32,10 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.10.0",
-    "axios": "^1.9.0",
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "axios": "^1.13.2",
     "dotenv": "^16.4.5",
-    "json-schema-to-zod": "^2.6.1",
+    "json-schema-to-zod": "^2.7.0",
     "openapi-mcp-generator": "^3.2.0",
     "zod": "^3.24.3"
   },
